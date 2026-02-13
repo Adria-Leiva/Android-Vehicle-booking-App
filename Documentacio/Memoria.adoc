@@ -1,1 +1,161 @@
-Exemple
+= Sprint 1
+Equip: Grup2
+:toc:
+:icons: font
+
+---
+
+== 📅 Planificació inicial (Primer dia)
+
+Board filtrat pel milestone del Sprint.
+
+image::img/sprint1_board_inicial.png[Board inicial,800]
+
+---
+
+== 📅 Planificació final (Últim dia)
+
+Board final del Sprint.
+
+image::img/sprint1_board_final.png[Board final,800]
+
+---
+
+== 🗓 Daily Stand Up
+
+=== Dia 1 — 13/02/2026
+
+[cols="1,2,2,2,1", options="header"]
+|===
+|Membre
+|Què es va fer ahir
+|Què es farà avui
+|Problemes / preocupacions
+|Hores (Institut/Casa)
+
+|Rubén
+|Validacions
+|Tests
+|Cap
+|2h / 0h
+
+|Adrià
+|CSS
+|Correccions UI
+|Temps just
+|3h / 1h
+
+|Ángel
+|CSS
+|Correccions UI
+|Temps just
+|3h / 1h
+|===
+
+
+=== Dia 2 — 16/02/2026
+
+[cols="1,2,2,2,1", options="header"]
+|===
+|Membre
+|Què es va fer ahir
+|Què es farà avui
+|Problemes / preocupacions
+|Hores (Institut/Casa)
+
+|Rubén
+|Validacions
+|Tests
+|Cap
+|2h / 0h
+
+|Adrià
+|CSS
+|Correccions UI
+|Temps just
+|3h / 1h
+
+|Ángel
+|CSS
+|Correccions UI
+|Temps just
+|3h / 1h
+|===
+
+
+=== Dia 3 — 17/02/2026
+
+[cols="1,2,2,2,1", options="header"]
+|===
+|Membre
+|Què es va fer ahir
+|Què es farà avui
+|Problemes / preocupacions
+|Hores (Institut/Casa)
+
+|Rubén
+|Validacions
+|Tests
+|Cap
+|2h / 0h
+
+|Adrià
+|CSS
+|Correccions UI
+|Temps just
+|3h / 1h
+
+|Ángel
+|CSS
+|Correccions UI
+|Temps just
+|3h / 1h
+|===
+
+
+---
+
+== 🔁 Retrospective Meeting
+
+=== 👤 Rubén López
+
+==== ✅ Aspectes positius
+* 
+* 
+
+==== ⚠️ Aspectes a millorar
+* 
+* 
+
+==== 🎯 Accions concretes
+* 
+* 
+
+=== 👤 Adrià Leiva
+
+==== ✅ Aspectes positius
+* 
+* 
+
+==== ⚠️ Aspectes a millorar
+* 
+* 
+
+==== 🎯 Accions concretes
+* 
+* 
+
+=== 👤 Ángel Jurado
+
+==== ✅ Aspectes positius
+* 
+* 
+
+==== ⚠️ Aspectes a millorar
+* 
+
+==== 🎯 Accions concretes
+* 
+* 
+
+
