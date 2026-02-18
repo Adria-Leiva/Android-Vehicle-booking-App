@@ -1,0 +1,200 @@
+
+📦 MiApp/
+├── 📂 core/                      # Capa Core - Compartido entre features
+│   ├── 📂 models/                 # Modelos globales
+│   │   ├── ApiResponse.kt        # Respuesta estándar de API
+│   │   ├── Error.kt              # Modelo de error global
+│   │   └── Pagination.kt         # Paginación compartida
+│   │
+│   ├── 📂 utils/                  # Utilidades comunes
+│   │   ├── Extensions.kt         # Extension functions
+│   │   ├── Constants.kt          # Constantes globales
+│   │   └── DateFormatter.kt      # Formateo de fechas
+│   │
+│   ├── 📂 network/                # Configuración de red
+│   │   ├── ApiClient.kt          # Cliente Retrofit
+│   │   ├── ApiInterceptor.kt     # Interceptor (auth, logging)
+│   │   └── NetworkMonitor.kt     # Monitor de conexión
+│   │
+│   ├── 📂 auth/                    # Autenticación global
+│   │   ├── SessionManager.kt     # Gestión de sesión
+│   │   ├── TokenProvider.kt      # Manejo de tokens
+│   │   └── Authenticator.kt      # Autenticador para Retrofit
+│   │
+│   └── 📂 validation/              # Validaciones comunes
+│       ├── EmailValidator.kt     # Validación de email
+│       ├── PasswordValidator.kt  # Validación de contraseña
+│       └── PhoneValidator.kt     # Validación de teléfono
+│
+├── 📂 features/                    # Todas las features
+│   │
+│   ├── 📂 auth/                    # FEATURE: Autenticación
+│   │   ├── 📂 data/
+│   │   │   ├── 📂 sources/
+│   │   │   │   └── 📂 remote/
+│   │   │   │       ├── AuthApi.kt           # Endpoints: login, register
+│   │   │   │       └── AuthDto.kt           # Data Transfer Objects
+│   │   │   └── 📂 repositories/
+│   │   │       └── AuthRepositoryImpl.kt    # Implementación concreta
+│   │   │
+│   │   ├── 📂 domain/
+│   │   │   ├── 📂 models/
+│   │   │   │   ├── User.kt                  # Modelo de dominio (puro)
+│   │   │   │   └── AuthResult.kt            # Resultado de autenticación
+│   │   │   ├── 📂 repositories/
+│   │   │   │   └── AuthRepository.kt        # Interfaz del repositorio
+│   │   │   └── 📂 usecases/
+│   │   │       ├── LoginUseCase.kt          # Caso de uso: login
+│   │   │       ├── RegisterUseCase.kt       # Caso de uso: registro
+│   │   │       ├── LogoutUseCase.kt         # Caso de uso: logout
+│   │   │       └── ForgotPasswordUseCase.kt # Caso de uso: recuperar contraseña
+│   │   │
+│   │   └── 📂 presentation/
+│   │       ├── 📂 models/
+│   │       │   └── UserUiModel.kt           # Modelo para la UI (con campos de UI)
+│   │       ├── 📂 viewmodels/
+│   │       │   ├── LoginViewModel.kt
+│   │       │   ├── RegisterViewModel.kt
+│   │       │   └── ProfileViewModel.kt
+│   │       ├── 📂 state/
+│   │       │   ├── LoginUiState.kt
+│   │       │   ├── RegisterUiState.kt
+│   │       │   └── ProfileUiState.kt
+│   │       └── 📂 screens/
+│   │           ├── 📂 login/
+│   │           │   └── LoginScreen.kt
+│   │           ├── 📂 register/
+│   │           │   └── RegisterScreen.kt
+│   │           ├── 📂 password_recovery/
+│   │           │   └── PasswordRecoveryScreen.kt
+│   │           └── 📂 profile/
+│   │               └── ProfileScreen.kt
+│   │
+│   ├── 📂 categories/              # FEATURE: Categorías
+│   │   ├── 📂 data/
+│   │   │   ├── 📂 sources/
+│   │   │   │   └── 📂 remote/
+│   │   │   │       ├── CategoryApi.kt
+│   │   │   │       └── CategoryDto.kt
+│   │   │   └── 📂 repositories/
+│   │   │       └── CategoryRepositoryImpl.kt
+│   │   │
+│   │   ├── 📂 domain/
+│   │   │   ├── 📂 models/
+│   │   │   │   └── Category.kt
+│   │   │   ├── 📂 repositories/
+│   │   │   │   └── CategoryRepository.kt
+│   │   │   └── 📂 usecases/
+│   │   │       ├── GetCategoriesUseCase.kt
+│   │   │       ├── CreateCategoryUseCase.kt
+│   │   │       ├── UpdateCategoryUseCase.kt
+│   │   │       └── DeleteCategoryUseCase.kt
+│   │   │
+│   │   └── 📂 presentation/
+│   │       ├── 📂 models/
+│   │       │   └── CategoryUiModel.kt
+│   │       ├── 📂 viewmodels/
+│   │       │   ├── CategoriesViewModel.kt
+│   │       │   └── CategoryDetailViewModel.kt
+│   │       ├── 📂 state/
+│   │       │   ├── CategoriesUiState.kt
+│   │       │   └── CategoryDetailUiState.kt
+│   │       └── 📂 screens/
+│   │           ├── CategoriesScreen.kt
+│   │           ├── CategoryDetailScreen.kt
+│   │           └── CreateCategoryScreen.kt
+│   │
+│   ├── 📂 items/                    # FEATURE: Items/Productos
+│   │   ├── 📂 data/
+│   │   │   ├── 📂 sources/
+│   │   │   │   └── 📂 remote/
+│   │   │   │       ├── ItemApi.kt
+│   │   │   │       └── ItemDto.kt
+│   │   │   └── 📂 repositories/
+│   │   │       └── ItemRepositoryImpl.kt
+│   │   │
+│   │   ├── 📂 domain/
+│   │   │   ├── 📂 models/
+│   │   │   │   └── Item.kt
+│   │   │   ├── 📂 repositories/
+│   │   │   │   └── ItemRepository.kt
+│   │   │   └── 📂 usecases/
+│   │   │       ├── GetItemsUseCase.kt
+│   │   │       ├── GetItemByIdUseCase.kt
+│   │   │       ├── CreateItemUseCase.kt
+│   │   │       ├── UpdateItemUseCase.kt
+│   │   │       └── DeleteItemUseCase.kt
+│   │   │
+│   │   └── 📂 presentation/
+│   │       ├── 📂 models/
+│   │       │   └── ItemUiModel.kt
+│   │       ├── 📂 viewmodels/
+│   │       │   ├── ItemsViewModel.kt
+│   │       │   └── ItemDetailViewModel.kt
+│   │       ├── 📂 state/
+│   │       │   ├── ItemsUiState.kt
+│   │       │   └── ItemDetailUiState.kt
+│   │       └── 📂 screens/
+│   │           ├── ItemsScreen.kt
+│   │           ├── ItemDetailScreen.kt
+│   │           └── CreateItemScreen.kt
+│   │
+│   └── 📂 comments/                 # FEATURE: Comentarios
+│       ├── 📂 data/
+│       │   ├── 📂 sources/
+│       │   │   └── 📂 remote/
+│       │   │       ├── CommentApi.kt
+│       │   │       └── CommentDto.kt
+│       │   └── 📂 repositories/
+│       │       └── CommentRepositoryImpl.kt
+│       │
+│       ├── 📂 domain/
+│       │   ├── 📂 models/
+│       │   │   └── Comment.kt
+│       │   ├── 📂 repositories/
+│       │   │   └── CommentRepository.kt
+│       │   └── 📂 usecases/
+│       │       ├── GetCommentsUseCase.kt
+│       │       ├── CreateCommentUseCase.kt
+│       │       ├── UpdateCommentUseCase.kt
+│       │       └── DeleteCommentUseCase.kt
+│       │
+│       └── 📂 presentation/
+│           ├── 📂 models/
+│           │   └── CommentUiModel.kt
+│           ├── 📂 viewmodels/
+│           │   └── CommentsViewModel.kt
+│           ├── 📂 state/
+│           │   └── CommentsUiState.kt
+│           └── 📂 screens/
+│               └── CommentsScreen.kt
+│
+├── 📂 navigation/                    # Navegación global
+│   ├── NavGraph.kt                  # Gráfo de navegación principal
+│   ├── BottomNavigationBar.kt       # Barra de navegación inferior
+│   ├── AuthNavGraph.kt              # Navegación de autenticación
+│   ├── MainNavGraph.kt              # Navegación principal (logged in)
+│   └── Screen.kt                    # Destinos de navegación (sealed class)
+│
+├── 📂 di/                            # Inyección de dependencias (si usas Dagger/Hilt)
+│   ├── NetworkModule.kt             # Módulo para Retrofit, OkHttp
+│   ├── RepositoryModule.kt          # Módulo para repositorios
+│   ├── UseCaseModule.kt             # Módulo para casos de uso
+│   └── ViewModelModule.kt           # Módulo para ViewModels
+│
+├── 📂 main/                          # Punto de entrada
+│   ├── MainActivity.kt              # Actividad principal
+│   └── 📂 screens/
+│       └── MainScreen.kt            # Pantalla inicial con BottomNavigation
+│
+└── 📂 common/                        # (Opcional) Si necesitas algo fuera de core
+    ├── 📂 theme/                      # Tema de la app
+    │   ├── Theme.kt
+    │   ├── Color.kt
+    │   ├── Type.kt
+    │   └── Shape.kt
+    └── 📂 components/                 # Componentes UI reutilizables
+        ├── CustomButton.kt
+        ├── CustomTextField.kt
+        ├── LoadingIndicator.kt
+        └── ErrorMessage.kt
