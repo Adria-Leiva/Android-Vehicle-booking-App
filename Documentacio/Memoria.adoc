@@ -34,10 +34,10 @@ image::img/sprint1_board_final.png[Board final,800]
 |Hores (Institut/Casa)
 
 |Rubén
-|Validacions
-|Tests
-|Cap
-|2h / 0h
+|Teoria
+|Creacio de la estructura del proyecte
+|Entendre com fer el projecte i les necesitats que hem de fer 
+|1h / 0h
 
 |Adrià
 |CSS
@@ -64,10 +64,10 @@ image::img/sprint1_board_final.png[Board final,800]
 |Hores (Institut/Casa)
 
 |Rubén
-|Validacions
-|Tests
-|Cap
-|2h / 0h
+|Creacio de la estructura del proyecte
+|Acabar d'organitzar el projecte
+|Seguir mirant teoria per poder fer el projecte
+|0h / 2h
 
 |Adrià
 |CSS
@@ -83,7 +83,7 @@ image::img/sprint1_board_final.png[Board final,800]
 |===
 
 
-=== Dia 3 — 17/02/2026
+=== Dia 3 — 18/02/2026
 
 [cols="1,2,2,2,1", options="header"]
 |===
@@ -94,10 +94,10 @@ image::img/sprint1_board_final.png[Board final,800]
 |Hores (Institut/Casa)
 
 |Rubén
-|Validacions
-|Tests
-|Cap
-|2h / 0h
+|Acabar d'organitzar el projecte
+|Començar amb les funcionalitats de Login/Logout
+|Com poder fer l'estructura del projecte.
+|3h / 0h
 
 |Adrià
 |CSS
