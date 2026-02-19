@@ -12,7 +12,7 @@ Board filtrat pel milestone del Sprint.
 == Rubén
 image::img/Captura_de_pantalla_2026-02-19_135253.png[Board inicial,800]
 == Adrià 
-image::img/Issue_board_inicial_sprint1.png[Board inicial,800]
+image::img/Issue_board_inici_sprint1.png[Board inicial,800]
 ---
 
 == 📅 Planificació final (Últim dia)
