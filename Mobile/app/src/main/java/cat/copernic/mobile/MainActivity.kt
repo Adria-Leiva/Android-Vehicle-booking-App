@@ -6,12 +6,24 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import cat.copernic.mobile.features.auth.ui.ForgotPasswordScreen
+import cat.copernic.mobile.features.auth.ui.LoginScreen
+import cat.copernic.mobile.features.profile.ui.LogoutScreen
+import cat.copernic.mobile.features.profile.ui.EditProfileScreen
 import androidx.compose.ui.tooling.preview.Preview
 import cat.copernic.mobile.model.*
 import cat.copernic.mobile.features.reservation.ui.screens.LlistatReservesScreen
 import java.math.BigDecimal
 import java.time.LocalDate
 
+object AuthRoutes {
+    const val LOGIN = "login"
+    const val FORGOT_PASSWORD = "forgot_password"
+    const val EDIT_PROFILE = "edit_profile"
+    const val LOGOUT = "logout"
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -71,5 +83,11 @@ fun LlistatReservesPreview() {
     // Asegúrate de usar el nombre de tu tema (ej. AppAlquilerTheme)
     MaterialTheme {
         LlistatReservesScreen(llistaReserves = llistaMocada)
+        composable(AuthRoutes.LOGOUT) {
+            LogoutScreen(
+                onConfirmLogout = { navController.navigate(AuthRoutes.LOGIN) },
+                onCancel = { navController.navigate(AuthRoutes.EDIT_PROFILE) }
+            )
+        }
     }
 }

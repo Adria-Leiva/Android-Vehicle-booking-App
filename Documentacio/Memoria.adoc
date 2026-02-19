@@ -9,7 +9,8 @@ Equip: Grup2
 
 Board filtrat pel milestone del Sprint.
 
-image::img/sprint1_board_inicial.png[Board inicial,800]
+== Rubén
+image::img/Captura_de_pantalla_2026-02-19_135253.png[Board inicial,800]
 
 ---
 
@@ -17,7 +18,8 @@ image::img/sprint1_board_inicial.png[Board inicial,800]
 
 Board final del Sprint.
 
-image::img/sprint1_board_final.png[Board final,800]
+== Rubén
+image::img/Captura_de_pantalla_2026-02-19_135336.png[Board final,800]
 
 ---
 
@@ -112,50 +114,52 @@ image::img/sprint1_board_final.png[Board final,800]
 |3h / 1h
 |===
 
+=== Dia 4 — 19/02/2026
 
+[cols="1,2,2,2,1", options="header"]
+|===
+|Membre
+|Què es va fer ahir
+|Què es farà avui
+|Problemes / preocupacions
+|Hores (Institut/Casa)
+
+|Rubén
+|Començar amb les funcionalitats de Login/Logout
+|Fer les pantalles assignades i acabar la documentació
+|Com poder fer que el backend i el front estiguin conectats
+|4h / 1h
+
+|Adrià
+|CSS
+|Correccions UI
+|Temps just
+|3h / 1h
+
+|Ángel
+|CSS
+|Correccions UI
+|Temps just
+|3h / 1h
+|===
 ---
 
 == 🔁 Retrospective Meeting
 
-=== 👤 Rubén López
 
 ==== ✅ Aspectes positius
-* 
-* 
+* Bona comunicació i Ambient de treball
+* Bona organització del projecte per poder treballar mes efectivament
 
 ==== ⚠️ Aspectes a millorar
-* 
-* 
+* Fer l'estructura del projecte ha costat una mica fins que no ho teniem tot clar.
+
 
 ==== 🎯 Accions concretes
-* 
-* 
+* La toma de decisions de tots 
+* Pregubtar mes als professors en cas de dudes
+*
 
-=== 👤 Adrià Leiva
 
-==== ✅ Aspectes positius
-* 
-* 
-
-==== ⚠️ Aspectes a millorar
-* 
-* 
-
-==== 🎯 Accions concretes
-* 
-* 
-
-=== 👤 Ángel Jurado
-
-==== ✅ Aspectes positius
-* 
-* 
-
-==== ⚠️ Aspectes a millorar
-* 
-
-==== 🎯 Accions concretes
-* 
-* 
 
 
