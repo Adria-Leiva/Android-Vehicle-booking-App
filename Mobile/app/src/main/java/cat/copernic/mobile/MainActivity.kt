@@ -1,47 +1,50 @@
 package cat.copernic.mobile
 
-import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import cat.copernic.mobile.ui.theme.MobileTheme
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import cat.copernic.mobile.features.auth.ui.ForgotPasswordScreen
+import cat.copernic.mobile.features.auth.ui.LoginScreen
+import cat.copernic.mobile.features.profile.ui.LogoutScreen
+import cat.copernic.mobile.features.profile.ui.EditProfileScreen
 
-class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            MobileTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-            }
+object AuthRoutes {
+    const val LOGIN = "login"
+    const val FORGOT_PASSWORD = "forgot_password"
+    const val EDIT_PROFILE = "edit_profile"
+    const val LOGOUT = "logout"
+}
+
+@Composable
+fun AuthNavGraph(navController: NavHostController) {
+    NavHost(navController = navController, startDestination = AuthRoutes.LOGIN) {
+
+        composable(AuthRoutes.LOGIN) {
+            LoginScreen(
+                onForgotPassword = { navController.navigate(AuthRoutes.FORGOT_PASSWORD) },
+                onLoginSuccess = { navController.navigate(AuthRoutes.EDIT_PROFILE) }
+            )
         }
-    }
-}
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
+        composable(AuthRoutes.FORGOT_PASSWORD) {
+            ForgotPasswordScreen(
+                onBackToLogin = { navController.navigate(AuthRoutes.LOGIN) }
+            )
+        }
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    MobileTheme {
-        Greeting("Android")
+        composable(AuthRoutes.EDIT_PROFILE) {
+            EditProfileScreen(
+                onBack = { navController.navigate(AuthRoutes.LOGOUT) },
+                onLogout = { navController.navigate(AuthRoutes.LOGOUT) }
+            )
+        }
+
+        composable(AuthRoutes.LOGOUT) {
+            LogoutScreen(
+                onConfirmLogout = { navController.navigate(AuthRoutes.LOGIN) },
+                onCancel = { navController.navigate(AuthRoutes.EDIT_PROFILE) }
+            )
+        }
     }
 }
