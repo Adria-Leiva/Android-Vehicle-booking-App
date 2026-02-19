@@ -12,7 +12,7 @@ Board filtrat pel milestone del Sprint.
 == Rubén
 image::img/Captura_de_pantalla_2026-02-19_135253.png[Board inicial,800]
 == Adrià 
-image::img/Issue_board_inici_sprint1.png[Board inicial,800]
+image::img/Issue_board_inici_sprint1.png[Board inicial,400]
 ---
 
 == 📅 Planificació final (Últim dia)
@@ -23,7 +23,7 @@ Board final del Sprint.
 image::img/Captura_de_pantalla_2026-02-19_135336.png[Board final,800]
 
 == Adrià 
-image::img/Issue_board_final_sprint1.png[Board final,800]
+image::img/Issue_board_final_sprint1.png[Board final,600]
 ---
 
 == 🗓 Daily Stand Up
