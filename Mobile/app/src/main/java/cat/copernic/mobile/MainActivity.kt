@@ -1,101 +1,50 @@
 package cat.copernic.mobile
 
-import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import cat.copernic.mobile.features.vehicles.ui.VehicleDetailScreen
-import cat.copernic.mobile.features.vehicles.ui.VehicleListScreen
-import cat.copernic.mobile.ui.theme.MobileTheme
+import androidx.compose.runtime.Composable
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import cat.copernic.mobile.features.auth.ui.ForgotPasswordScreen
+import cat.copernic.mobile.features.auth.ui.LoginScreen
+import cat.copernic.mobile.features.profile.ui.LogoutScreen
+import cat.copernic.mobile.features.profile.ui.EditProfileScreen
 
-class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            MobileTheme {
-                MainScreen()
-            }
-        }
-    }
+object AuthRoutes {
+    const val LOGIN = "login"
+    const val FORGOT_PASSWORD = "forgot_password"
+    const val EDIT_PROFILE = "edit_profile"
+    const val LOGOUT = "logout"
 }
 
 @Composable
-fun MainScreen() {
-    // Estats per controlar la navegació
-    var currentScreen by remember { mutableStateOf(Screen.HOME) }
-    var selectedVehicleId by remember { mutableStateOf<String?>(null) }
+fun AuthNavGraph(navController: NavHostController) {
+    NavHost(navController = navController, startDestination = AuthRoutes.LOGIN) {
 
-    Scaffold(
-        modifier = Modifier.fillMaxSize()
-    ) { innerPadding ->
-        when (currentScreen) {
-            Screen.HOME -> {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Button(
-                        onClick = { currentScreen = Screen.VEHICLE_LIST },
-                        modifier = Modifier.padding(16.dp)
-                    ) {
-                        Text("Veure llistat de vehicles")
-                    }
-                }
-            }
-
-            Screen.VEHICLE_LIST -> {
-                VehicleListScreen(
-                    onVehicleClick = { vehicleId ->
-                        // Quan cliquem un vehicle, guardem l'ID i anem al detall
-                        selectedVehicleId = vehicleId
-                        currentScreen = Screen.VEHICLE_DETAIL
-                    },
-                    onBackPressed = {
-                        // Tornem a la pantalla inicial
-                        currentScreen = Screen.HOME
-                    },
-                    modifier = Modifier.padding(innerPadding)
-                )
-            }
-
-            Screen.VEHICLE_DETAIL -> {
-                selectedVehicleId?.let { vehicleId ->
-                    VehicleDetailScreen(
-                        vehicleId = vehicleId,
-                        onBackPressed = {
-                            // Tornem a la llista de vehicles
-                            currentScreen = Screen.VEHICLE_LIST
-                            selectedVehicleId = null
-                        },
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-            }
+        composable(AuthRoutes.LOGIN) {
+            LoginScreen(
+                onForgotPassword = { navController.navigate(AuthRoutes.FORGOT_PASSWORD) },
+                onLoginSuccess = { navController.navigate(AuthRoutes.EDIT_PROFILE) }
+            )
         }
-    }
-}
 
-// Enum per controlar les pantalles
-enum class Screen {
-    HOME,
-    VEHICLE_LIST,
-    VEHICLE_DETAIL
-}
+        composable(AuthRoutes.FORGOT_PASSWORD) {
+            ForgotPasswordScreen(
+                onBackToLogin = { navController.navigate(AuthRoutes.LOGIN) }
+            )
+        }
 
-@Preview(showBackground = true)
-@Composable
-fun MainScreenPreview() {
-    MobileTheme {
-        MainScreen()
+        composable(AuthRoutes.EDIT_PROFILE) {
+            EditProfileScreen(
+                onBack = { navController.navigate(AuthRoutes.LOGOUT) },
+                onLogout = { navController.navigate(AuthRoutes.LOGOUT) }
+            )
+        }
+
+        composable(AuthRoutes.LOGOUT) {
+            LogoutScreen(
+                onConfirmLogout = { navController.navigate(AuthRoutes.LOGIN) },
+                onCancel = { navController.navigate(AuthRoutes.EDIT_PROFILE) }
+            )
+        }
     }
 }
