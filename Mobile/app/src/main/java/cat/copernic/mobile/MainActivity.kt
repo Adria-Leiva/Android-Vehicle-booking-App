@@ -7,13 +7,13 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import cat.copernic.mobile.features.auth.ui.ForgotPasswordScreen
 import cat.copernic.mobile.features.auth.ui.LoginScreen
 import cat.copernic.mobile.features.profile.ui.LogoutScreen
 import cat.copernic.mobile.features.profile.ui.EditProfileScreen
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
 import cat.copernic.mobile.model.*
 import cat.copernic.mobile.features.reservation.ui.screens.LlistatReservesScreen
 import java.math.BigDecimal
@@ -24,6 +24,7 @@ object AuthRoutes {
     const val FORGOT_PASSWORD = "forgot_password"
     const val EDIT_PROFILE = "edit_profile"
     const val LOGOUT = "logout"
+}
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -62,10 +63,11 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun LlistatReservesPreview() {
-    // 1. Creamos datos de prueba (Mocks) idénticos a los reales
+
     val reservaPrueba = Reserva(
         idReserva = 123L,
         dataInici = LocalDate.now(),
@@ -79,10 +81,36 @@ fun LlistatReservesPreview() {
     )
     val llistaMocada = listOf(reservaPrueba, reservaPrueba.copy(idReserva = 124L))
 
-    // 2. Envolvemos la pantalla en el tema de tu app
-    // Asegúrate de usar el nombre de tu tema (ej. AppAlquilerTheme)
     MaterialTheme {
         LlistatReservesScreen(llistaReserves = llistaMocada)
+
+    }
+}
+
+@Composable
+fun AuthNavGraph(navController: NavHostController) {
+    NavHost(navController = navController, startDestination = AuthRoutes.LOGIN) {
+
+        composable(AuthRoutes.LOGIN) {
+            LoginScreen(
+                onForgotPassword = { navController.navigate(AuthRoutes.FORGOT_PASSWORD) },
+                onLoginSuccess = { navController.navigate(AuthRoutes.EDIT_PROFILE) }
+            )
+        }
+
+        composable(AuthRoutes.FORGOT_PASSWORD) {
+            ForgotPasswordScreen(
+                onBackToLogin = { navController.navigate(AuthRoutes.LOGIN) }
+            )
+        }
+
+        composable(AuthRoutes.EDIT_PROFILE) {
+            EditProfileScreen(
+                onBack = { navController.navigate(AuthRoutes.LOGOUT) },
+                onLogout = { navController.navigate(AuthRoutes.LOGOUT) }
+            )
+        }
+
         composable(AuthRoutes.LOGOUT) {
             LogoutScreen(
                 onConfirmLogout = { navController.navigate(AuthRoutes.LOGIN) },
