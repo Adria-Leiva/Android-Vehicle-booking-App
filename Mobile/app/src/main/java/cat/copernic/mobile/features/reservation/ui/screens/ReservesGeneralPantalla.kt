@@ -10,6 +10,14 @@ import androidx.compose.ui.unit.dp
 import cat.copernic.mobile.model.Reserva
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDownward
+import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.tooling.preview.Preview
 import cat.copernic.mobile.model.Vehicle
 import java.math.BigDecimal
@@ -21,24 +29,53 @@ import java.util.Date
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LlistatReservesScreen(llistaReserves: List<Reserva>) {
+    // 1. Creamos un estado para recordar si el orden es ascendente o descendente
+    var isAscending by remember { mutableStateOf(true) }
+
+    // 2. Ordenamos la lista basándonos en ese estado
+    // Usamos 'dataInici' para la ordenación
+    val llistaOrdenada = remember(llistaReserves, isAscending) {
+        if (isAscending) {
+            llistaReserves.sortedBy { it.dataInici }
+        } else {
+            llistaReserves.sortedByDescending { it.dataInici }
+        }
+    }
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("Les meves reserves") })
+            TopAppBar(
+                title = { Text("Les meves reserves") },
+                // 3. 'actions' coloca elementos a la derecha del título
+                actions = {
+                    IconButton(onClick = { isAscending = !isAscending }) {
+                        Icon(
+                            imageVector = if (isAscending) Icons.Default.ArrowUpward else Icons.Default.ArrowDownward,
+                            contentDescription = if (isAscending) "Ordre Ascendent" else "Ordre Descendent"
+                        )
+                    }
+                }
+            )
         }
     ) { paddingValues ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-        ) {
-            items(llistaReserves) { reserva ->
-                ItemReserva(reserva = reserva)
+        if (llistaOrdenada.isEmpty()) {
+            // Opcional: Mostrar mensaje si no hay reservas
+            Box(modifier = Modifier.fillMaxSize().padding(paddingValues), contentAlignment = Alignment.Center) {
+                Text("No hi ha reserves disponibles")
+            }
+        } else {
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues)
+            ) {
+                items(llistaOrdenada) { reserva ->
+                    ItemReserva(reserva = reserva)
+                }
             }
         }
     }
 }
-
 
 @Preview(
     showBackground = true,

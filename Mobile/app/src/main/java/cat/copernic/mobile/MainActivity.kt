@@ -3,6 +3,7 @@ package cat.copernic.mobile
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
@@ -14,6 +15,7 @@ import java.time.LocalDate
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
 
         // Datos de prueba (Mocks)
         val llistaDeProba = listOf(
@@ -23,11 +25,25 @@ class MainActivity : ComponentActivity() {
                 dataFi = LocalDate.now().plusDays(5),
                 importTotal = BigDecimal("250.00"),
                 vehicle = Vehicle(matricula = "1234-ABC", motor = "Híbrid", color = "Blanc")
+            ),
+            Reserva(
+                idReserva = 51L,
+                dataInici = LocalDate.now(),
+                dataFi = LocalDate.now().plusDays(4),
+                importTotal = BigDecimal("250.00"),
+                vehicle = Vehicle(matricula = "1234-ABC", motor = "Híbrid", color = "Blanc")
+            ),
+            Reserva(
+                idReserva = 51L,
+                dataInici = LocalDate.now(),
+                dataFi = LocalDate.now().plusDays(6),
+                importTotal = BigDecimal("250.00"),
+                vehicle = Vehicle(matricula = "1234-ABC", motor = "Híbrid", color = "Blanc")
             )
         )
 
         setContent {
-            // Reemplaza 'MiAppTheme' por el nombre de tu tema
+
             MaterialTheme {
                 LlistatReservesScreen(llistaReserves = llistaDeProba)
             }
