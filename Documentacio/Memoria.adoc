@@ -16,7 +16,7 @@ image::img/Captura_de_pantalla_2026-02-19_135253.png[Board inicial,800]
 image::img/Issue_board_inici_sprint1.png[Board inicial,400]
 
 == Ángel
-image::img/issues_angel_inicial.png[Board inicial,400]
+image::img/issues_angel_inicial.png[Board inicial,600]
 ---
 
 == 📅 Planificació final (Últim dia)
