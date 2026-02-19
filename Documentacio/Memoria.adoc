@@ -11,7 +11,8 @@ Board filtrat pel milestone del Sprint.
 
 == Rubén
 image::img/Captura_de_pantalla_2026-02-19_135253.png[Board inicial,800]
-
+== Adrià 
+image::img/Issue_board_inicial_sprint1.png[Board inicial,800]
 ---
 
 == 📅 Planificació final (Últim dia)
@@ -21,6 +22,8 @@ Board final del Sprint.
 == Rubén
 image::img/Captura_de_pantalla_2026-02-19_135336.png[Board final,800]
 
+== Adrià 
+image::img/Issue_board_final_sprint1.png[Board final,800]
 ---
 
 == 🗓 Daily Stand Up
@@ -42,10 +45,10 @@ image::img/Captura_de_pantalla_2026-02-19_135336.png[Board final,800]
 |1h / 0h
 
 |Adrià
-|CSS
-|Correccions UI
-|Temps just
-|3h / 1h
+|Teoria
+|Llegir l'enunciat, repartir les tasques de cadascun, estructura bàsica del projecte.
+|Acabar de fer l'estructura del projecte
+|3h
 
 |Ángel
 |CSS
@@ -72,10 +75,10 @@ image::img/Captura_de_pantalla_2026-02-19_135336.png[Board final,800]
 |0h / 2h
 
 |Adrià
-|CSS
-|Correccions UI
-|Temps just
-|3h / 1h
+|Creació bàsica estructura del projecte
+|Mirar la teoria per entendre JetpackCompose
+|Començar a fer alguna tasca d'un epic
+|0h / 2h
 
 |Ángel
 |CSS
@@ -102,10 +105,10 @@ image::img/Captura_de_pantalla_2026-02-19_135336.png[Board final,800]
 |3h / 0h
 
 |Adrià
-|CSS
-|Correccions UI
-|Temps just
-|3h / 1h
+|Mirar la teoria per entendre JetpackCompose
+|Entendre l'arquitectura que ens demanen en el projecte
+|Començar a fer alguna tasca dels RFs
+|3h / 0h
 
 |Ángel
 |CSS
@@ -131,10 +134,10 @@ image::img/Captura_de_pantalla_2026-02-19_135336.png[Board final,800]
 |4h / 1h
 
 |Adrià
-|CSS
-|Correccions UI
+|Entendre l'arquitectura que ens demanen en el projecte
+|Pantalles dels RFs assignats, acabar l'estructura segons arquitectura demanada.
 |Temps just
-|3h / 1h
+|4h / 3h
 
 |Ángel
 |CSS
@@ -156,8 +159,8 @@ image::img/Captura_de_pantalla_2026-02-19_135336.png[Board final,800]
 
 
 ==== 🎯 Accions concretes
-* La toma de decisions de tots 
-* Pregubtar mes als professors en cas de dudes
+* La presa de decisions de tots 
+* Preguntar mes als professors en cas de dudes
 *
 
 
