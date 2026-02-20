@@ -16,11 +16,11 @@ fun LogoutScreen(onConfirmLogout: () -> Unit, onCancel: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text("¿Deseas cerrar sesión?", style = MaterialTheme.typography.headlineMedium)
+        Text("¿Do you want to log out??", style = MaterialTheme.typography.headlineMedium)
         Spacer(modifier = Modifier.height(20.dp))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-            Button(onClick = onConfirmLogout) { Text("Sí, cerrar sesión") }
-            OutlinedButton(onClick = onCancel) { Text("Cancelar") }
+            Button(onClick = onConfirmLogout) { Text("Yes, Logout") }
+            OutlinedButton(onClick = onCancel) { Text("Cancel") }
         }
     }
 }

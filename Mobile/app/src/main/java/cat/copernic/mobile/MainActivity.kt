@@ -1,9 +1,11 @@
 package cat.copernic.mobile
 
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.RequiresApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
@@ -17,6 +19,7 @@ import androidx.navigation.compose.composable
 import cat.copernic.mobile.model.*
 import cat.copernic.mobile.features.reservation.ui.screens.LlistatReservesScreen
 import java.math.BigDecimal
+import androidx.navigation.compose.rememberNavController
 import java.time.LocalDate
 
 object AuthRoutes {
@@ -26,6 +29,7 @@ object AuthRoutes {
     const val LOGOUT = "logout"
 }
 class MainActivity : ComponentActivity() {
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -58,12 +62,17 @@ class MainActivity : ComponentActivity() {
         setContent {
 
             MaterialTheme {
-                LlistatReservesScreen(llistaReserves = llistaDeProba)
+               // LlistatReservesScreen(llistaReserves = llistaDeProba)
+
+                val navController = rememberNavController()
+
+                AuthNavGraph(navController)
             }
         }
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun LlistatReservesPreview() {
@@ -86,6 +95,7 @@ fun LlistatReservesPreview() {
 
     }
 }
+
 
 @Composable
 fun AuthNavGraph(navController: NavHostController) {

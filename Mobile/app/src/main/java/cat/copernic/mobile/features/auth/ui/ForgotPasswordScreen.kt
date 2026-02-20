@@ -21,14 +21,14 @@ fun ForgotPasswordScreen(onBackToLogin: () -> Unit) {
             .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text("Recuperar Contraseña", style = MaterialTheme.typography.headlineMedium)
+        Text("Recover Password", style = MaterialTheme.typography.headlineMedium)
         Spacer(modifier = Modifier.height(20.dp))
 
         // Campo de email
         OutlinedTextField(
             value = email,
             onValueChange = { email = it },
-            label = { Text("Correo electrónico") },
+            label = { Text("Mail") },
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -40,10 +40,10 @@ fun ForgotPasswordScreen(onBackToLogin: () -> Unit) {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Button(onClick = { /* Simular envío de correo */ }) {
-                Text("Enviar correo")
+                Text("Send Mail")
             }
             OutlinedButton(onClick = onBackToLogin) {
-                Text("Volver")
+                Text("Back")
             }
         }
     }
