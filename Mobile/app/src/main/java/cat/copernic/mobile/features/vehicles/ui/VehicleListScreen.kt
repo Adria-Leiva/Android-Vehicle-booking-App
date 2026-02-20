@@ -16,40 +16,20 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import cat.copernic.mobile.R
+import cat.copernic.mobile.model.Vehicle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun VehicleListScreen(
     onVehicleClick: (String) -> Unit,
     onBackPressed: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    viewModel: VehicleViewModel = viewModel(),
+
 ) {
-    val vehicles = remember {
-        listOf(
-            VehicleListItem(
-                id = "1",
-                marca = "Toyota",
-                model = "Corolla",
-                preuPerHora = 25.0,
-                imageRes = R.drawable.toyota_corolla
-            ),
-            VehicleListItem(
-                id = "2",
-                marca = "Honda",
-                model = "Civic",
-                preuPerHora = 28.0,
-                imageRes = R.drawable.honda_civic
-            ),
-            VehicleListItem(
-                id = "3",
-                marca = "Seat",
-                model = "Leon",
-                preuPerHora = 30.0,
-                imageRes = R.drawable.seat_ibiza
-            )
-        )
-    }
+    val uiState by viewModel.uiState.collectAsState()
 
     Scaffold(
         topBar = {
@@ -57,24 +37,52 @@ fun VehicleListScreen(
                 title = { Text("Vehicles") },
                 navigationIcon = {
                     IconButton(onClick = onBackPressed) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Tornar")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
                 }
             )
         }
     ) { paddingValues ->
-        LazyColumn(
-            modifier = modifier
-                .fillMaxSize()
-                .padding(paddingValues),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            items(vehicles) { vehicle ->
-                VehicleCard(
-                    vehicle = vehicle,
-                    onClick = { onVehicleClick(vehicle.id) }
-                )
+        when {
+            uiState.isLoading -> {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
+            }
+
+            uiState.error != null -> {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("Error: ${uiState.error}")
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Button(onClick = { viewModel.loadVehicles() }) {
+                            Text("Retry")
+                        }
+                    }
+                }
+            }
+
+            else -> {
+                LazyColumn(
+                    modifier = modifier
+                        .fillMaxSize()
+                        .padding(paddingValues),
+                    contentPadding = PaddingValues(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(uiState.vehicles) { vehicle ->
+                        VehicleCard(
+                            vehicle = vehicle,
+                            onClick = { onVehicleClick(vehicle.matricula ?: "") }
+                        )
+                    }
+                }
             }
         }
     }
@@ -82,7 +90,7 @@ fun VehicleListScreen(
 
 @Composable
 fun VehicleCard(
-    vehicle: VehicleListItem,
+    vehicle: Vehicle,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -97,10 +105,10 @@ fun VehicleCard(
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Foto a l'esquerra
+            // Vehicle image
             Image(
-                painter = painterResource(id = vehicle.imageRes),
-                contentDescription = "Foto del vehicle",
+                painter = painterResource(id = R.drawable.ic_launcher_foreground),
+                contentDescription = "Vehicle photo",
                 modifier = Modifier
                     .size(80.dp)
                     .clip(RoundedCornerShape(8.dp)),
@@ -109,22 +117,22 @@ fun VehicleCard(
 
             Spacer(modifier = Modifier.width(16.dp))
 
-            // Informació del vehicle
+            // Vehicle information
             Column(
                 modifier = Modifier.weight(1f)
             ) {
                 Text(
-                    text = "${vehicle.marca} ${vehicle.model}",
+                    text = "${vehicle.marca ?: ""} ${vehicle.model ?: ""}",
                     style = MaterialTheme.typography.titleMedium
                 )
                 Text(
-                    text = "${vehicle.preuPerHora}€/hora",
+                    text = "${vehicle.preuHora}€/hour",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
             }
 
-            // Fletxa
+            // Arrow
             Text(
                 text = ">",
                 style = MaterialTheme.typography.titleMedium,
@@ -133,14 +141,6 @@ fun VehicleCard(
         }
     }
 }
-
-data class VehicleListItem(
-    val id: String,
-    val marca: String,
-    val model: String,
-    val preuPerHora: Double,
-    val imageRes: Int
-)
 
 @Preview(showBackground = true)
 @Composable

@@ -11,17 +11,19 @@ import java.math.BigDecimal
  * All field names must match the backend Vehicle entity exactly.
  */
 data class VehicleDto(
-    val matricula: String,
-    val tipusVehicle: TipusVehicle,
-    val estatVehicle: EstatVehicle,
-    val motor: String,
-    val potencia: String,
-    val color: String,
-    val limitQuilometratge: Int,
-    val preuHora: BigDecimal,
-    val fiancaEstandard: BigDecimal,
-    val minDiesLloguer: Int,
-    val maxDiesLloguer: Int,
+    val matricula: String?,
+    val tipusVehicle: TipusVehicle?,       // Will be converted from backend enum
+    val estatVehicle: EstatVehicle?,       // Will be converted from backend enum
+    val marca: String?,
+    val model: String?,
+    val motor: String?,
+    val potencia: String?,
+    val color: String?,
+    val limitQuilometratge: Int?,
+    val preuHora: BigDecimal?,
+    val fiancaEstandard: BigDecimal?,
+    val minDiesLloguer: Int?,
+    val maxDiesLloguer: Int?,
     val comentarisPrivats: String?,
     val rutaDocumentacioPrivada: String?
 ) {
@@ -36,6 +38,8 @@ data class VehicleDto(
             matricula = this.matricula,
             tipusVehicle = this.tipusVehicle,
             estatVehicle = this.estatVehicle,
+            marca = this.marca,
+            model = this.model,
             motor = this.motor,
             potencia = this.potencia,
             color = this.color,
