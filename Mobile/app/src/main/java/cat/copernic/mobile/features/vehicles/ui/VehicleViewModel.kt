@@ -14,8 +14,14 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 /**
- * UI STATE FOR VEHICLE LIST SCREEN.
- * Represents the different states the screen can be in.
+ * UI STATE FOR VEHICLE SCREENS.
+ * Represents the different states that vehicle screens can be in.
+ * Used by both list and detail screens to manage UI presentation.
+ *
+ * @property isLoading Indicates if data is currently being loaded
+ * @property vehicles List of vehicles for the list screen
+ * @property vehicle Single vehicle for the detail screen
+ * @property error Error message if something went wrong
  */
 data class VehicleListUiState(
     val isLoading: Boolean = false,
@@ -27,40 +33,47 @@ data class VehicleListUiState(
 /**
  * VIEWMODEL FOR VEHICLE SCREENS.
  * Manages UI state and handles data loading from repository.
+ * Follows MVVM pattern by exposing state flows that screens can observe.
+ * Handles asynchronous operations using coroutines.
  */
 class VehicleViewModel : ViewModel() {
 
-    // RETROFIT INSTANCE CREATION
+    // retrofit instance to communicate with the backend api
     private val retrofit = Retrofit.Builder()
-        .baseUrl("http://10.0.2.2:8080/") // Default emulator localhost
-        .addConverterFactory(GsonConverterFactory.create())
+        .baseUrl("http://10.0.2.2:8080/") // 10.0.2.2 is the emulator's localhost address
+        .addConverterFactory(GsonConverterFactory.create()) // converts json to kotlin objects
         .build()
-
-    // API AND REPOSITORY INITIALIZATION
     private val api = retrofit.create(VehicleApi::class.java)
     private val repository = VehicleRepository(api)
-
-    // UI STATE
     private val _uiState = MutableStateFlow(VehicleListUiState(isLoading = true))
     val uiState: StateFlow<VehicleListUiState> = _uiState.asStateFlow()
 
+    // loads vehicles as soon as the viewmodel is created
     init {
         loadVehicles()
     }
 
     /**
      * LOADS ALL VEHICLES FROM REPOSITORY.
-     * Updates UI state based on success or failure.
+     * This function is called during initialization and when user requests refresh.
+     *
+     * Updates UI state throughout the loading process:
+     * - Sets loading state to true before network call
+     * - On success: updates vehicles list and sets loading to false
+     * - On failure: sets error message and sets loading to false
+     *
+     * Uses viewModelScope to ensure coroutine is cancelled when ViewModel is destroyed.
      */
     fun loadVehicles() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, error = null) }
 
             try {
-                val vehicles = repository.getVehicles()
-                _uiState.update { it.copy(isLoading = false, vehicles = vehicles) }
-            } catch (e: Exception) {
-                _uiState.update {
+                val vehicles = repository.getVehicles() // fetch vehicles from the repository
+                _uiState.update { it.copy(isLoading = false, vehicles = vehicles) } // update ui with the retrieved vehicles
+            }
+            catch (e: Exception) {
+                _uiState.update { // show error message if something went wrong
                     it.copy(
                         isLoading = false,
                         error = e.message ?: "Unknown error occurred"
@@ -78,13 +91,15 @@ class VehicleViewModel : ViewModel() {
      */
     fun loadVehicleById(matricula: String) {
         viewModelScope.launch {
+            // show loading indicator and clear previous vehicle data
             _uiState.update { it.copy(isLoading = true, error = null, vehicle = null) }
 
-            try {
+            try { // fetch specific vehicle from the repository
                 val vehicle = repository.getVehicleById(matricula)
-                _uiState.update { it.copy(isLoading = false, vehicle = vehicle) }
-            } catch (e: Exception) {
-                _uiState.update {
+                _uiState.update { it.copy(isLoading = false, vehicle = vehicle) } // update ui with the retrieved vehicle
+            }
+            catch (e: Exception) {
+                _uiState.update { // show error message if something went wrong
                     it.copy(
                         isLoading = false,
                         error = e.message ?: "Unknown error occurred"

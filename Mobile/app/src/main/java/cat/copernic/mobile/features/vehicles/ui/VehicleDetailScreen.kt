@@ -32,16 +32,17 @@ import java.math.BigDecimal
  *
  * @param vehicleId The unique identifier (matricula) of the vehicle to display
  * @param onBackPressed Callback function when back button is pressed
- * @param viewModel ViewModel that provides the vehicle data
  * @param modifier Modifier for styling and layout
+ * @param viewModel ViewModel that provides the vehicle data
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun VehicleDetailScreen(
     vehicleId: String,
     onBackPressed: () -> Unit,
-    viewModel: VehicleViewModel = viewModel(),
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    viewModel: VehicleViewModel = viewModel()
+
 ) {
     // COLLECT UI STATE FROM VIEWMODEL
     val uiState by viewModel.uiState.collectAsState()
@@ -72,9 +73,9 @@ fun VehicleDetailScreen(
             )
         }
     ) { paddingValues ->
-        // HANDLE DIFFERENT UI STATES
-        when {
-            // LOADING STATE - Show progress indicator
+        when { // When expression to handle loading, error, and success states
+
+            // Displayed while data is being fetched from the repository
             uiState.isLoading -> {
                 Box(
                     modifier = Modifier.fillMaxSize(),
@@ -84,7 +85,7 @@ fun VehicleDetailScreen(
                 }
             }
 
-            // ERROR STATE - Show error message with retry button
+            // Displayed when an exception occurs during data loading
             uiState.error != null -> {
                 Box(
                     modifier = Modifier.fillMaxSize(),
@@ -93,6 +94,7 @@ fun VehicleDetailScreen(
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("Error: ${uiState.error}")
                         Spacer(modifier = Modifier.height(8.dp))
+                        // Retry button calls loadVehicleById again
                         Button(onClick = { viewModel.loadVehicleById(vehicleId) }) {
                             Text("Retry")
                         }
@@ -100,7 +102,7 @@ fun VehicleDetailScreen(
                 }
             }
 
-            // SUCCESS STATE - Vehicle data loaded, display content
+            // Displayed when vehicle data is successfully retrieved
             uiState.vehicle != null -> {
                 VehicleDetailContent(
                     vehicle = uiState.vehicle!!,
@@ -123,20 +125,19 @@ fun VehicleDetailContent(
     vehicle: Vehicle,
     modifier: Modifier = Modifier
 ) {
-    // SCROLLABLE COLUMN FOR LONG CONTENT
+    // Allows users to scroll when content exceeds screen height
     Column(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
     ) {
-        // VEHICLE IMAGE SECTION
+        // Centered box containing the vehicle image
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
             contentAlignment = Alignment.Center
         ) {
-            // TEMPORARY PLACEHOLDER IMAGE
             // TODO: Replace with actual image loading from URL (Coil/Glide)
             Image(
                 painter = painterResource(id = R.drawable.ic_launcher_foreground),
@@ -150,11 +151,11 @@ fun VehicleDetailContent(
             )
         }
 
-        // CONTENT SECTION WITH PADDING
+        // Contains all text information about the vehicle
         Column(
             modifier = Modifier.padding(16.dp)
         ) {
-            // PRICE CARD - Displays hourly rate and deposit
+            // Uses primary container color for visual emphasis
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
@@ -183,7 +184,7 @@ fun VehicleDetailContent(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // TECHNICAL SPECIFICATIONS SECTION
+            // Displays vehicle technical details
             Text(
                 text = "Specifications",
                 style = MaterialTheme.typography.titleLarge
@@ -191,7 +192,7 @@ fun VehicleDetailContent(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // SPECIFICATIONS CARD
+            // Uses DetailRow composable for consistent formatting
             Card(
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -209,7 +210,7 @@ fun VehicleDetailContent(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // RENTAL LIMITS SECTION
+            // Displays rental policy information
             Text(
                 text = "Rental limits",
                 style = MaterialTheme.typography.titleLarge
@@ -217,7 +218,7 @@ fun VehicleDetailContent(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // LIMITS CARD
+            // Shows minimum days, maximum days, and kilometer limits
             Card(
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -233,8 +234,8 @@ fun VehicleDetailContent(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // BOOK BUTTON
             // TODO: Implement navigation to booking creation screen
+            // Will navigate to the booking flow when implemented
             Button(
                 onClick = { },
                 modifier = Modifier.fillMaxWidth()
@@ -248,6 +249,7 @@ fun VehicleDetailContent(
 /**
  * DETAIL ROW COMPOSABLE.
  * Reusable component for displaying a label-value pair in a row.
+ * Used throughout the detail screen for consistent formatting.
  *
  * @param label The label text
  * @param value The value text
@@ -279,12 +281,13 @@ fun DetailRow(
 /**
  * PREVIEW FOR VEHICLE DETAIL SCREEN.
  * Displays a preview of the screen with sample data in Android Studio.
+ * Allows developers to see UI changes without running the app.
  */
 @Preview(showBackground = true)
 @Composable
 fun VehicleDetailScreenPreview() {
     MaterialTheme {
-        // CREATE SAMPLE VEHICLE DATA FOR PREVIEW
+        // Hardcoded values for preview purposes only
         val previewVehicle = Vehicle(
             matricula = "1234ABC",
             tipusVehicle = TipusVehicle.COTXE,
@@ -303,7 +306,7 @@ fun VehicleDetailScreenPreview() {
             rutaDocumentacioPrivada = null
         )
 
-        // DISPLAY CONTENT DIRECTLY WITH SAMPLE DATA
+        // Uses VehicleDetailContent directly to avoid ViewModel dependency in preview
         VehicleDetailContent(
             vehicle = previewVehicle,
             modifier = Modifier
