@@ -9,16 +9,28 @@ Equip: Grup2
 
 Board filtrat pel milestone del Sprint.
 
-image::img/sprint1_board_inicial.png[Board inicial,800]
+== Rubén
+image::img/Captura_de_pantalla_2026-02-19_135253.png[Board inicial,800] 
 
+== Adrià 
+image::img/Issue_board_inici_sprint1.png[Board inicial,400]
+
+== Ángel
+image::img/issues_angel_inicial.png[Board inicial,600]
 ---
 
 == 📅 Planificació final (Últim dia)
 
 Board final del Sprint.
 
-image::img/sprint1_board_final.png[Board final,800]
+== Rubén
+image::img/Captura_de_pantalla_2026-02-19_135336.png[Board final,800]
 
+== Adrià 
+image::img/Issue_board_final_sprint1.png[Board final,600]
+
+== Ángel
+image::img/issues_angel_final.png[Board final,600]
 ---
 
 == 🗓 Daily Stand Up
@@ -40,16 +52,16 @@ image::img/sprint1_board_final.png[Board final,800]
 |1h / 0h
 
 |Adrià
-|CSS
-|Correccions UI
-|Temps just
-|3h / 1h
+|Teoria
+|Llegir l'enunciat, repartir les tasques de cadascun, estructura bàsica del projecte.
+|Acabar de fer l'estructura del projecte
+|3h
 
 |Ángel
-|CSS
-|Correccions UI
-|Temps just
-|3h / 1h
+|Teoria
+|Llegir l'enunciat, entendre el projecte i planificar-ho tot.
+|Entendre-ho tot bé.
+|2h / 3h
 |===
 
 
@@ -70,16 +82,16 @@ image::img/sprint1_board_final.png[Board final,800]
 |0h / 2h
 
 |Adrià
-|CSS
-|Correccions UI
-|Temps just
-|3h / 1h
+|Creació bàsica estructura del projecte
+|Mirar la teoria per entendre JetpackCompose
+|Començar a fer alguna tasca d'un epic
+|0h / 2h
 
 |Ángel
-|CSS
-|Correccions UI
-|Temps just
-|3h / 1h
+|Creació de l'estructura del projecte.
+|Seguir mirant teoria.
+|No saber com començar.
+|2h
 |===
 
 
@@ -100,62 +112,64 @@ image::img/sprint1_board_final.png[Board final,800]
 |3h / 0h
 
 |Adrià
-|CSS
-|Correccions UI
-|Temps just
-|3h / 1h
+|Mirar la teoria per entendre JetpackCompose
+|Entendre l'arquitectura que ens demanen en el projecte
+|Començar a fer alguna tasca dels RFs
+|3h / 0h
 
 |Ángel
-|CSS
-|Correccions UI
-|Temps just
-|3h / 1h
+|Estructura del projecte.
+|Entendre l'arquitectura del projecte.
+|Arquitectura difícil d'entendre. Ha costat.
+|3h
 |===
 
+=== Dia 4 — 19/02/2026
 
+[cols="1,2,2,2,1", options="header"]
+|===
+|Membre
+|Què es va fer ahir
+|Què es farà avui
+|Problemes / preocupacions
+|Hores (Institut/Casa)
+
+|Rubén
+|Començar amb les funcionalitats de Login/Logout
+|Fer les pantalles assignades i acabar la documentació
+|Com poder fer que el backend i el front estiguin conectats
+|4h / 1h
+
+|Adrià
+|Entendre l'arquitectura que ens demanen en el projecte
+|Pantalles dels RFs assignats, acabar l'estructura segons arquitectura demanada.
+|Temps just
+|4h / 3h
+
+|Ángel
+|Entendre tota l'arquitectura.
+|Començar les primeres pantalles i entendre com funciona del tot els issues. Acabar les pantalles de llistar vehicles i detalls de vehicles.
+|Molta dificultat en no saber bé com començar a programar.
+|5h
+|===
 ---
 
 == 🔁 Retrospective Meeting
 
-=== 👤 Rubén López
 
 ==== ✅ Aspectes positius
-* 
-* 
+* Bona comunicació i Ambient de treball
+* Bona organització del projecte per poder treballar mes efectivament
 
 ==== ⚠️ Aspectes a millorar
-* 
-* 
+* Fer l'estructura del projecte ha costat una mica fins que no ho teniem tot clar.
+
 
 ==== 🎯 Accions concretes
-* 
-* 
+* La presa de decisions de tots 
+* Preguntar mes als professors en cas de dudes
+*
 
-=== 👤 Adrià Leiva
 
-==== ✅ Aspectes positius
-* 
-* 
-
-==== ⚠️ Aspectes a millorar
-* 
-* 
-
-==== 🎯 Accions concretes
-* 
-* 
-
-=== 👤 Ángel Jurado
-
-==== ✅ Aspectes positius
-* 
-* 
-
-==== ⚠️ Aspectes a millorar
-* 
-
-==== 🎯 Accions concretes
-* 
-* 
 
 
