@@ -1,83 +1,32 @@
-package cat.copernic.mobile.model;
+package cat.copernic.mobile.model
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+open class Usuari(
+    var email: String = "",
+    var password: String = "",
+    var rol: UserRole = UserRole.NONE
+) {
 
-public class Usuari{
+    // Constructor secundario con email
+    constructor(email: String) : this(email, "", UserRole.NONE)
 
-
-    private String email;
-
-
-    private String password;
-
-
-    private UserRole rol = UserRole.NONE;
-
-    // Constructor con campos
-    public Usuari(String email) {
-        this.email = email;
+    // Retorna roles del usuario como lista
+    fun getAuthorities(): List<UserRole> {
+        return listOf(rol)
     }
 
-    public Usuari() {}
+    fun getUsername(): String = email
 
-    public void setEmail(String email) {
-        this.email = email;
+    override fun toString(): String {
+        return "Usuari(email=$email, password=$password, rol=$rol)"
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is Usuari) return false
+        return email == other.email
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(email);
-    }
-
-
-    public List<UserRole> getAuthorities() {
-
-        List<UserRole> roles = new ArrayList<>();
-
-        roles.add(this.getRol());
-
-        return roles;
-    }
-
-    public String getPassword() {
-        return this.password;
-    }
-
-    public String getUsername() {
-        return this.email;
-    }
-
-    public UserRole getRol() {
-        return rol;
-    }
-
-    public void setRol(UserRole rol) {
-        this.rol = rol;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Usuari usuari = (Usuari) o;
-        return Objects.equals(email, usuari.email);
-    }
-
-    @Override
-    public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("Usuari{");
-        sb.append("email=").append(email);
-        sb.append(", password=").append(password);
-        sb.append(", rol=").append(rol);
-        sb.append('}');
-        return sb.toString();
+    override fun hashCode(): Int {
+        return email.hashCode()
     }
 }
-
