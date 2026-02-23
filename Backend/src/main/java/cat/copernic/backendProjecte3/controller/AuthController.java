@@ -57,4 +57,5 @@ public class AuthController {
         // Con token real borraríamos sesión, pero aquí solo devolvemos 200
         return ResponseEntity.ok().build();
     }
+    
 }
