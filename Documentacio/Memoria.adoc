@@ -170,6 +170,70 @@ image::img/issues_angel_final.png[Board final,600]
 * Preguntar mes als professors en cas de dudes
 *
 
+== Sprint 2
+== Imatges Boards Inicials
+== Imatges Boards Finals 
+
+== 🗓 Daily Stand Up
+
+=== Dia 1 — 20/02/2026
+
+[cols="1,2,2,2,1", options="header"]
+|===
+|Membre
+|Què es va fer ahir
+|Què es farà avui
+|Problemes / preocupacions
+|Hores (Institut/Casa)
+
+|Rubén
+|Teoria
+|Creacio de la estructura del proyecte
+|Entendre com fer el projecte i les necesitats que hem de fer 
+|1h / 0h
+
+|Adrià
+|Pantalles dels RFs assignats, acabar l'estructura segons arquitectura demanada.
+|Revisió del sprint + repartir tasques del nou sprint + començar a implementar retrofit.
+|
+|5h
+
+|Ángel
+|Teoria
+|Llegir l'enunciat, entendre el projecte i planificar-ho tot.
+|Entendre-ho tot bé.
+|2h / 3h
+|===
+
+=== Dia 2 — 23/02/2026
+
+[cols="1,2,2,2,1", options="header"]
+|===
+|Membre
+|Què es va fer ahir
+|Què es farà avui
+|Problemes / preocupacions
+|Hores (Institut/Casa)
+
+|Rubén
+|Teoria
+|Creacio de la estructura del proyecte
+|Entendre com fer el projecte i les necesitats que hem de fer 
+|1h / 0h
+
+|Adrià
+|Revisió del sprint + repartir tasques del nou sprint + començar a implementar retrofit
+|Acabar els RFS de llistar reseves + fer l'ordenació de les reserves per dates.
+|No acabo d'entendre que fa cada capa i he ficat codi on no tocava.
+|6h
+
+|Ángel
+|Teoria
+|Llegir l'enunciat, entendre el projecte i planificar-ho tot.
+|Entendre-ho tot bé.
+|2h / 3h
+|===
+
 
 
 
