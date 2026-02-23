@@ -1,4 +1,4 @@
-package cat.copernic.mobile.features.vehicles.ui
+package cat.copernic.mobile.features.vehicles.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

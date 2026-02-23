@@ -9,6 +9,8 @@ import java.math.BigDecimal
  * @param matricula Unique vehicle license plate
  * @param tipusVehicle Type of vehicle from backend enum
  * @param estatVehicle Current status from backend enum
+ * @param marca Vehicle brand
+ * @param model Vehicle model
  * @param motor Engine type or specifications
  * @param potencia Power output in CV
  * @param color Vehicle color
@@ -21,20 +23,19 @@ import java.math.BigDecimal
  * @param rutaDocumentacioPrivada Path to private documentation files
  */
 data class Vehicle(
-    val matricula: String?,
-    val tipusVehicle: TipusVehicle?,       // Will be converted from backend enum
-    val estatVehicle: EstatVehicle?,       // Will be converted from backend enum
-    val marca: String?,
-    val model: String?,
-    val motor: String?,
-    val potencia: String?,
-    val color: String?,
-    val limitQuilometratge: Int?,
-    val preuHora: BigDecimal?,
-    val fiancaEstandard: BigDecimal?,
-    val minDiesLloguer: Int?,
-    val maxDiesLloguer: Int?,
-    val comentarisPrivats: String?,
-    val rutaDocumentacioPrivada: String?
+    val matricula: String,
+    val tipusVehicle: TipusVehicle = TipusVehicle.COTXE,
+    val estatVehicle: EstatVehicle = EstatVehicle.ALTA,
+    val marca: String = "",
+    val model: String = "",
+    val motor: String = "",
+    val potencia: String = "",
+    val color: String = "",
+    val limitQuilometratge: Int = 0,
+    val preuHora: BigDecimal = BigDecimal.ZERO,
+    val fiancaEstandard: BigDecimal = BigDecimal.ZERO,
+    val minDiesLloguer: Int = 1,
+    val maxDiesLloguer: Int = 30,
+    val comentarisPrivats: String? = null,
+    val rutaDocumentacioPrivada: String? = null
 )
-

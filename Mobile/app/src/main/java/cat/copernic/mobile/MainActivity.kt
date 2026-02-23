@@ -4,6 +4,45 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Modifier
+import cat.copernic.mobile.features.vehicles.ui.VehicleListScreen
+import cat.copernic.mobile.ui.theme.MobileTheme
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            MobileTheme {
+                Surface(
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    VehicleListScreen(
+                        onVehicleClick = { vehicleId ->
+                            // De momento solo mostramos el ID en consola
+                            println("Vehículo seleccionado: $vehicleId")
+                            // Aquí luego navegarás al detalle
+                        },
+                        onBackPressed = {
+                            // En la pantalla principal, back sale de la app
+                            finish()
+                        }
+                    )
+                }
+            }
+        }
+    }
+}
+
+
+/*package cat.copernic.mobile
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
@@ -119,3 +158,4 @@ fun AuthNavGraph(navController: NavHostController) {
         }
     }
 }
+*/

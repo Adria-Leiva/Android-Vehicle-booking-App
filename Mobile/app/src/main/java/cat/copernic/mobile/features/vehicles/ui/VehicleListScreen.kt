@@ -18,6 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cat.copernic.mobile.R
+import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 import cat.copernic.mobile.model.Vehicle
 
 /**
@@ -100,7 +101,7 @@ fun VehicleListScreen(
                     items(uiState.vehicles) { vehicle ->
                         VehicleCard(
                             vehicle = vehicle,
-                            onClick = { onVehicleClick(vehicle.matricula ?: "") }
+                            onClick = { onVehicleClick(vehicle.matricula) }
                         )
                     }
                 }
@@ -152,7 +153,7 @@ fun VehicleCard(
             ) {
                 // Vehicle brand and model with null safety
                 Text(
-                    text = "${vehicle.marca ?: ""} ${vehicle.model ?: ""}",
+                    text = "${vehicle.marca} ${vehicle.model}",
                     style = MaterialTheme.typography.titleMedium
                 )
                 // Hourly price in primary color for emphasis

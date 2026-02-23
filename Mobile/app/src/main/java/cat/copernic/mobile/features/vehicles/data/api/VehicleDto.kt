@@ -12,8 +12,8 @@ import java.math.BigDecimal
  */
 data class VehicleDto(
     val matricula: String?,
-    val tipusVehicle: TipusVehicle?,       // Will be converted from backend enum
-    val estatVehicle: EstatVehicle?,       // Will be converted from backend enum
+    val tipusVehicle: TipusVehicle?,       // backend enum converted to kotlin enum
+    val estatVehicle: EstatVehicle?,       // backend enum converted to kotlin enum
     val marca: String?,
     val model: String?,
     val motor: String?,
@@ -29,25 +29,26 @@ data class VehicleDto(
 ) {
     /**
      * CONVERTS THIS DTO TO A DOMAIN MODEL VEHICLE.
-     * Used to transform API response data into the pure domain model.
+     * Uses Elvis operator (?:) to provide default values for nullable fields.
+     * This ensures the domain model always has non-null values.
      *
-     * @return Vehicle domain model with the same data
+     * @return Vehicle domain model with default values for null fields
      */
     fun toVehicle(): Vehicle {
         return Vehicle(
-            matricula = this.matricula,
-            tipusVehicle = this.tipusVehicle,
-            estatVehicle = this.estatVehicle,
-            marca = this.marca,
-            model = this.model,
-            motor = this.motor,
-            potencia = this.potencia,
-            color = this.color,
-            limitQuilometratge = this.limitQuilometratge,
-            preuHora = this.preuHora,
-            fiancaEstandard = this.fiancaEstandard,
-            minDiesLloguer = this.minDiesLloguer,
-            maxDiesLloguer = this.maxDiesLloguer,
+            matricula = this.matricula ?: "",
+            tipusVehicle = this.tipusVehicle ?: TipusVehicle.COTXE,
+            estatVehicle = this.estatVehicle ?: EstatVehicle.ALTA,
+            marca = this.marca ?: "",
+            model = this.model ?: "",
+            motor = this.motor ?: "",
+            potencia = this.potencia ?: "",
+            color = this.color ?: "",
+            limitQuilometratge = this.limitQuilometratge ?: 0,
+            preuHora = this.preuHora ?: BigDecimal.ZERO,
+            fiancaEstandard = this.fiancaEstandard ?: BigDecimal.ZERO,
+            minDiesLloguer = this.minDiesLloguer ?: 1,
+            maxDiesLloguer = this.maxDiesLloguer ?: 30,
             comentarisPrivats = this.comentarisPrivats,
             rutaDocumentacioPrivada = this.rutaDocumentacioPrivada
         )

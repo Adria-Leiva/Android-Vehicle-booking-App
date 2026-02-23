@@ -20,6 +20,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cat.copernic.mobile.R
+import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 import cat.copernic.mobile.model.Vehicle
 import cat.copernic.mobile.model.TipusVehicle
 import cat.copernic.mobile.model.EstatVehicle
@@ -59,7 +60,7 @@ fun VehicleDetailScreen(
             TopAppBar(
                 title = {
                     Text(uiState.vehicle?.let { // Display vehicle brand and model, or placeholder if not loaded
-                        "${it.marca ?: ""} ${it.model ?: ""}"
+                        "${it.marca} ${it.model}"
                     } ?: "Vehicle Detail")
                 },
                 navigationIcon = {
@@ -201,9 +202,9 @@ fun VehicleDetailContent(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     DetailRow("Vehicle type", vehicle.tipusVehicle.toString())
-                    DetailRow("Engine", vehicle.motor ?: "")
-                    DetailRow("Power", vehicle.potencia ?: "")
-                    DetailRow("Color", vehicle.color ?: "")
+                    DetailRow("Engine", vehicle.motor)
+                    DetailRow("Power", vehicle.potencia)
+                    DetailRow("Color", vehicle.color)
                     DetailRow("Status", vehicle.estatVehicle.toString())
                 }
             }
