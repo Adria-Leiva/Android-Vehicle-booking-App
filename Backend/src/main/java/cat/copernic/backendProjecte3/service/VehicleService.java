@@ -35,6 +35,22 @@ public class VehicleService {
         return vehicleRepo.findAll();
     }
 
+    /**
+     * OBTÉ TOTS ELS VEHICLES ACTIUS.
+     * Només retorna vehicles amb estat = ALTA.
+     * 
+     * @return Llista de vehicles actius
+     */
+    public List<Vehicle> obtenirTotsActius() {
+        return vehicleRepo.findAllActive();
+    }
+
+    /**
+     * OBTÉ UN VEHICLE PER MATRÍCULA.
+     * 
+     * @param matricula Matrícula del vehicle
+     * @return Vehicle trobat
+     */
     public Vehicle obtenirPerId(String matricula) {
         return vehicleRepo.findById(matricula)
                 .orElseThrow(() -> new RuntimeException("Vehicle no trobat: " + matricula));

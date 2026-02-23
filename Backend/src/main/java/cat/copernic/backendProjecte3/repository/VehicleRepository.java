@@ -41,4 +41,12 @@ public interface VehicleRepository extends JpaRepository<Vehicle, String> {
             @Param("tipus") TipusVehicle tipus,
             @Param("codiPostal") String codiPostal
     );
+
+    /**
+     * Filtra els vehicles per estat = 'ALTA' directament a la base de dades.
+     * @return Llista de vehicles actius
+     */
+    @Query("SELECT v FROM Vehicle v WHERE v.estatVehicle = 'ALTA'")
+    List<Vehicle> findAllActive();
 }
+

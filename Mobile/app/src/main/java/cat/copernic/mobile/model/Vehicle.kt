@@ -7,6 +7,7 @@ import java.math.BigDecimal
  * This is a pure Kotlin data class that matches the backend Vehicle entity structure.
  *
  * @param matricula Unique vehicle license plate
+ * @param nom Name of vehicle
  * @param tipusVehicle Type of vehicle from backend enum
  * @param estatVehicle Current status from backend enum
  * @param marca Vehicle brand
@@ -24,6 +25,7 @@ import java.math.BigDecimal
  */
 data class Vehicle(
     val matricula: String,
+    val nom: String,
     val tipusVehicle: TipusVehicle = TipusVehicle.COTXE,
     val estatVehicle: EstatVehicle = EstatVehicle.ALTA,
     val marca: String = "",

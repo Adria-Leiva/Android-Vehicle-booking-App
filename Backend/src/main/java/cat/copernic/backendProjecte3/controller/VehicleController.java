@@ -13,20 +13,21 @@ import java.util.List;
  * Gestiona les peticions HTTP relacionades amb els vehicles.
  */
 @RestController
-@RequestMapping("/vehicles")
+@RequestMapping("/vehicles")    
 public class VehicleController {
 
     @Autowired
     private VehicleService vehicleService;
 
     /**
-     * OBTÉ TOTS ELS VEHICLES.
+     * OBTÉ TOTS ELS VEHICLES ACTIUS.
+     * Només retorna vehicles amb estat = ALTA.
      * 
-     * @return Llista de tots els vehicles
+     * @return Llista de vehicles actius
      */
     @GetMapping
     public List<Vehicle> getAllVehicles() {
-        return vehicleService.obtenirTots();
+        return vehicleService.obtenirTotsActius();
     }
 
     /**

@@ -10,6 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 @Entity
 @Table(name = "client")
 @PrimaryKeyJoinColumn(name = "client_email")
@@ -30,6 +32,7 @@ public class Client extends Usuari{
     @Column(columnDefinition = "VARCHAR(20) DEFAULT 'NORMAL'")
     private Reputacio reputacio;
     
+    @JsonIgnore
     @OneToMany(
         mappedBy = "client", 
         cascade = CascadeType.ALL

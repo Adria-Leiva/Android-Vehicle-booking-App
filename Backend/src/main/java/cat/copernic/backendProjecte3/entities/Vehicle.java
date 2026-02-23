@@ -28,6 +28,8 @@ public class Vehicle {
     @Enumerated(EnumType.STRING)
     private EstatVehicle estatVehicle;
 
+    private String nom;
+
     private String motor;
 
     private String potencia;
@@ -169,6 +171,15 @@ public class Vehicle {
         this.estatVehicle = estatVehicle;
     }
 
+    // GETTER I SETTER PEL NOU CAMP nom
+    public String getNom() {
+        return nom;
+    }
+
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
+
     @Override
     public int hashCode() {
         int hash = 5;
@@ -197,6 +208,7 @@ public class Vehicle {
         sb.append("Vehicle{");
         sb.append("matricula=").append(matricula);
         sb.append(", tipusVehicle=").append(tipusVehicle);
+        sb.append(", nom=").append(nom);  // AFEGIT NOM AL toString
         sb.append(", motor=").append(motor);
         sb.append(", potencia=").append(potencia);
         sb.append(", color=").append(color);
@@ -211,7 +223,4 @@ public class Vehicle {
         sb.append('}');
         return sb.toString();
     }
-    
-    
-   
 }

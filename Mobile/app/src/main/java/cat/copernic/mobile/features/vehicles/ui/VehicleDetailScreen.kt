@@ -286,31 +286,4 @@ fun DetailRow(
  */
 @Preview(showBackground = true)
 @Composable
-fun VehicleDetailScreenPreview() {
-    MaterialTheme {
-        // Hardcoded values for preview purposes only
-        val previewVehicle = Vehicle(
-            matricula = "1234ABC",
-            tipusVehicle = TipusVehicle.COTXE,
-            estatVehicle = EstatVehicle.ALTA,
-            marca = "Toyota",
-            model = "Corolla",
-            motor = "2.0 TDI",
-            potencia = "150 CV",
-            color = "White",
-            limitQuilometratge = 200,
-            preuHora = BigDecimal("25.00"),
-            fiancaEstandard = BigDecimal("500.00"),
-            minDiesLloguer = 1,
-            maxDiesLloguer = 30,
-            comentarisPrivats = null,
-            rutaDocumentacioPrivada = null
-        )
-
-        // Uses VehicleDetailContent directly to avoid ViewModel dependency in preview
-        VehicleDetailContent(
-            vehicle = previewVehicle,
-            modifier = Modifier
-        )
-    }
-}
+fun VehicleDetailScreenPreview() {}

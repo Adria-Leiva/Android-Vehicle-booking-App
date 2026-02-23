@@ -12,6 +12,7 @@ import java.math.BigDecimal
  */
 data class VehicleDto(
     val matricula: String?,
+    val nom: String?,
     val tipusVehicle: TipusVehicle?,       // backend enum converted to kotlin enum
     val estatVehicle: EstatVehicle?,       // backend enum converted to kotlin enum
     val marca: String?,
@@ -37,6 +38,7 @@ data class VehicleDto(
     fun toVehicle(): Vehicle {
         return Vehicle(
             matricula = this.matricula ?: "",
+            nom = this.nom ?: "",
             tipusVehicle = this.tipusVehicle ?: TipusVehicle.COTXE,
             estatVehicle = this.estatVehicle ?: EstatVehicle.ALTA,
             marca = this.marca ?: "",

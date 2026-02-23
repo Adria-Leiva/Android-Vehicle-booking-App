@@ -1,36 +1,45 @@
 package cat.copernic.mobile.features.vehicles.ui
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Error
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Sort
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cat.copernic.mobile.R
 import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 import cat.copernic.mobile.model.Vehicle
 
+
 /**
- * VEHICLE LIST SCREEN COMPOSABLE.
- * Displays a scrollable list of all available vehicles.
- * Handles loading, error, and content states.
- * Uses Material Design 3 components for consistent UI.
+ * VEHICLE LIST SCREEN
+ * Displays a list of vehicles from the ViewModel.
+ * Handles loading, error, and success UI states.
+ * Allows sorting vehicles by price.
  *
- * @param onVehicleClick Callback function when a vehicle card is clicked
- * @param onBackPressed Callback function when back button is pressed
- * @param modifier Modifier for styling and layout
- * @param viewModel ViewModel that provides the vehicle data and UI state
+ * @param onVehicleClick Called when a vehicle is clicked.
+ * @param onBackPressed Called when back button is pressed.
+ * @param modifier UI modifier.
+ * @param viewModel Provides UI state.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -39,65 +48,87 @@ fun VehicleListScreen(
     onBackPressed: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: VehicleViewModel = viewModel()
-
 ) {
-    // Observes changes to the UI state flow and triggers recomposition when state changes
+
     val uiState by viewModel.uiState.collectAsState()
 
-    // Includes TopAppBar and content area with proper system UI padding
+    // Controls price sorting order
+    var isAscending by remember { mutableStateOf(true) }
+
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Vehicles") },
+                title = { Text("Vehicles", fontWeight = FontWeight.SemiBold) },
+
+                // Back button
                 navigationIcon = {
-                    // Back button icon that returns to previous screen
                     IconButton(onClick = onBackPressed) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
+                },
+
+                // Sort button
+                actions = {
+                    AssistChip(
+                        onClick = { isAscending = !isAscending },
+                        label = { Text(if (isAscending) "Price ↑" else "Price ↓") },
+                        leadingIcon = {
+                            Icon(Icons.Default.Sort, contentDescription = "Sort vehicles")
+                        }
+                    )
                 }
             )
         }
     ) { paddingValues ->
-        // When expression to display appropriate UI based on current state
+
         when {
-            // Displayed while data is being fetched from repository
+
+            // Loading state
             uiState.isLoading -> {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator()
                 }
             }
 
-            // Displayed when an exception occurs during data loading
+            // Error state
             uiState.error != null -> {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("Error: ${uiState.error}")
-                        Spacer(modifier = Modifier.height(8.dp))
 
-                        // Retry button calls loadVehicles again
+                        Icon(
+                            Icons.Default.Error,
+                            contentDescription = "Error icon",
+                            tint = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.size(48.dp)
+                        )
+
+                        Spacer(Modifier.height(8.dp))
+                        Text("Error loading vehicles", color = MaterialTheme.colorScheme.error)
+
+                        Spacer(Modifier.height(8.dp))
+
+                        // Retry button
                         Button(onClick = { viewModel.loadVehicles() }) {
+                            Icon(Icons.Default.Refresh, contentDescription = "Retry")
+                            Spacer(Modifier.width(8.dp))
                             Text("Retry")
                         }
                     }
                 }
             }
 
-            // Shows LazyColumn with vehicle cards or empty list
+            // Success state
             else -> {
                 LazyColumn(
-                    modifier = modifier
+                    modifier = Modifier
                         .fillMaxSize()
-                        .padding(paddingValues),
-                    contentPadding = PaddingValues(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                        .padding(paddingValues)
+                        .padding(horizontal = 16.dp),
+                    contentPadding = PaddingValues(vertical = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    // Each vehicle becomes a card in the list
+
+                    // Show every vehicle
                     items(uiState.vehicles) { vehicle ->
                         VehicleCard(
                             vehicle = vehicle,
@@ -110,14 +141,15 @@ fun VehicleListScreen(
     }
 }
 
+
 /**
- * VEHICLE CARD COMPOSABLE.
- * Displays a single vehicle in a card format within the list.
- * Shows vehicle image, brand, model, and hourly price.
+ * VEHICLE CARD COMPONENT
+ * Shows vehicle image, specs, license plate, and hourly price.
+ * Used inside the vehicle list.
  *
- * @param vehicle The vehicle data to display
- * @param onClick Callback function when the card is clicked
- * @param modifier Modifier for styling and layout
+ * @param vehicle Vehicle domain model.
+ * @param onClick Called when card is pressed.
+ * @param modifier UI modifier.
  */
 @Composable
 fun VehicleCard(
@@ -125,61 +157,145 @@ fun VehicleCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+
     Card(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            // Temporary placeholder image (80x80 dp) with rounded corners
+
+        Column {
+
+            // Vehicle image at top of card
             Image(
-                painter = painterResource(id = R.drawable.ic_launcher_foreground),
+                painter = painterResource(id = R.drawable.toyota_corolla),
                 contentDescription = "Vehicle photo",
                 modifier = Modifier
-                    .size(80.dp)
-                    .clip(RoundedCornerShape(8.dp)),
+                    .fillMaxWidth()
+                    .height(180.dp)
+                    .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)),
                 contentScale = ContentScale.Crop
             )
 
-            Spacer(modifier = Modifier.width(16.dp))
-
             Column(
-                modifier = Modifier.weight(1f)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f))
+                    .padding(16.dp)
             ) {
-                // Vehicle brand and model with null safety
+
+                // Brand + Model
                 Text(
                     text = "${vehicle.marca} ${vehicle.model}",
-                    style = MaterialTheme.typography.titleMedium
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
-                // Hourly price in primary color for emphasis
-                Text(
-                    text = "${vehicle.preuHora}€/hour",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.primary
-                )
-            }
 
-            // Visual cue that card is clickable for more details
-            Text(
-                text = ">",
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary
-            )
+                Spacer(Modifier.height(8.dp))
+
+                // License plate inside colored box
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
+                ) {
+                    Text(
+                        text = vehicle.matricula,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+
+                Spacer(Modifier.height(12.dp))
+
+                // Vehicle specs row
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+
+                    // Engine info
+                    Column {
+                        Text("Engine", style = MaterialTheme.typography.labelSmall)
+                        Text(
+                            vehicle.motor ?: "N/A",
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+
+                    // Custom name
+                    Column {
+                        Text("Name", style = MaterialTheme.typography.labelSmall)
+                        Text(
+                            vehicle.nom ?: "N/A",
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.Bold // REQUIRED BOLD
+                        )
+                    }
+
+                    // Power info
+                    Column {
+                        Text("Power", style = MaterialTheme.typography.labelSmall)
+                        Text(
+                            "${vehicle.potencia ?: "N/A"} HP",
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+
+                Spacer(Modifier.height(16.dp))
+
+                // Price and button row
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+
+                    // Hourly price
+                    Text(
+                        text = "${vehicle.preuHora} €/h",
+                        fontSize = 28.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+
+                    // Details button
+                    Surface(
+                        shape = RoundedCornerShape(15.dp),
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.height(48.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 20.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "View Details",
+                                color = Color.White,
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 16.sp
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text("›", color = Color.White, fontSize = 24.sp)
+                        }
+                    }
+                }
+            }
         }
     }
 }
 
+
 /**
- * PREVIEW FOR VEHICLE LIST SCREEN.
- * Displays a preview of the screen in Android Studio.
- *
- * Note: Preview shows only the UI structure without real data.
- * Actual functionality requires running the app with backend connection.
+ * PREVIEW FUNCTION
+ * Shows a preview inside Android Studio without running the app.
  */
 @Preview(showBackground = true)
 @Composable
