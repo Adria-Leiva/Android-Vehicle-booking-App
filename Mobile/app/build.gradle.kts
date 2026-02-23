@@ -51,6 +51,14 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     implementation(libs.androidx.navigation.runtime.ktx)
     implementation(libs.navigation.compose)
+
+    // Retrofit
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    // Converter GSON (para pasar de JSON a Data Class)
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    //temporal log retrofit
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+
     // implementation(libs.androidx.tracing.perfetto.handshake)
     //implementation(libs.androidx.tracing.perfetto) // versión oficial
     testImplementation(libs.junit)
