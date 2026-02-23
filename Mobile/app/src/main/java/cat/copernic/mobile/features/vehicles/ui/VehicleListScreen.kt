@@ -16,7 +16,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -157,16 +156,14 @@ fun VehicleCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-
     Card(
-        onClick = onClick,
+        onClick = onClick,  // ← ESTO también funciona si clicas fuera del botón
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
-
         Column {
-            // VEHICLE IMAGE SECTION
+            // Vehicle image
             Image(
                 painter = painterResource(id = R.drawable.toyota_corolla),
                 contentDescription = "Vehicle photo",
@@ -177,14 +174,13 @@ fun VehicleCard(
                 contentScale = ContentScale.Crop
             )
 
-            // VEHICLE INFO SECTION
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f))
                     .padding(16.dp)
             ) {
-                // Brand and model
+                // Brand + Model
                 Text(
                     text = "${vehicle.marca} ${vehicle.model}",
                     style = MaterialTheme.typography.titleLarge,
@@ -195,7 +191,7 @@ fun VehicleCard(
 
                 Spacer(Modifier.height(8.dp))
 
-                // License plate with colored background
+                // License plate
                 Surface(
                     shape = RoundedCornerShape(10.dp),
                     color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
@@ -211,12 +207,11 @@ fun VehicleCard(
 
                 Spacer(Modifier.height(12.dp))
 
-                // Vehicle specifications row (3 columns)
+                // Specs row
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    // Engine info column
                     Column {
                         Text("Engine", style = MaterialTheme.typography.labelSmall)
                         Text(
@@ -225,8 +220,6 @@ fun VehicleCard(
                             fontWeight = FontWeight.Bold
                         )
                     }
-
-                    // Custom name column
                     Column {
                         Text("Name", style = MaterialTheme.typography.labelSmall)
                         Text(
@@ -235,8 +228,6 @@ fun VehicleCard(
                             fontWeight = FontWeight.Bold
                         )
                     }
-
-                    // Power info column
                     Column {
                         Text("Power", style = MaterialTheme.typography.labelSmall)
                         Text(
@@ -249,13 +240,13 @@ fun VehicleCard(
 
                 Spacer(Modifier.height(16.dp))
 
-                // Price and action button row
+                // Price and button row
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    // Hourly price (large and prominent)
+                    // Hourly price
                     Text(
                         text = "${vehicle.preuHora} €/h",
                         fontSize = 28.sp,
@@ -263,25 +254,25 @@ fun VehicleCard(
                         color = MaterialTheme.colorScheme.primary
                     )
 
-                    // View details button
-                    Surface(
+                    // Details button
+                    Button(
+                        onClick = onClick,
+                        modifier = Modifier.height(48.dp),
                         shape = RoundedCornerShape(15.dp),
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.height(48.dp)
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary
+                        )
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 20.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
                                 text = "View Details",
-                                color = Color.White,
                                 fontWeight = FontWeight.SemiBold,
                                 fontSize = 16.sp
                             )
                             Spacer(Modifier.width(6.dp))
-                            // Right arrow indicator
-                            Text("›", color = Color.White, fontSize = 24.sp)
+                            Text("›", fontSize = 24.sp)
                         }
                     }
                 }
