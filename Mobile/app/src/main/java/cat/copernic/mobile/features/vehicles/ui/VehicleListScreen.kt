@@ -8,9 +8,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Sort
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -28,7 +28,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import cat.copernic.mobile.R
 import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 import cat.copernic.mobile.model.Vehicle
-
 
 /**
  * VEHICLE LIST SCREEN
@@ -50,61 +49,64 @@ fun VehicleListScreen(
     viewModel: VehicleViewModel = viewModel()
 ) {
 
+    // Collect UI state from ViewModel (loading, vehicles, error)
     val uiState by viewModel.uiState.collectAsState()
 
-    // Controls price sorting order
-    var isAscending by remember { mutableStateOf(true) }
+    // Collect sort order state (true = ascending, false = descending)
+    val isAscending by viewModel.sortAscending.collectAsState()
+
+    // Collect pre-sorted vehicles list from ViewModel
+    val sortedVehicles by viewModel.sortedVehicles.collectAsState()
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text("Vehicles", fontWeight = FontWeight.SemiBold) },
 
-                // Back button
+                // Back button navigation
                 navigationIcon = {
                     IconButton(onClick = onBackPressed) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
                 },
 
-                // Sort button
+                // Sort button in top bar
                 actions = {
                     AssistChip(
-                        onClick = { isAscending = !isAscending },
+                        // Toggle sort order when clicked
+                        onClick = { viewModel.toggleSortOrder() },
+                        // Show current sort direction with arrow
                         label = { Text(if (isAscending) "Price ↑" else "Price ↓") },
                         leadingIcon = {
-                            Icon(Icons.Default.Sort, contentDescription = "Sort vehicles")
+                            Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = "Sort vehicles")
                         }
                     )
                 }
             )
         }
     ) { paddingValues ->
-
+        // Handle different UI states
         when {
-
-            // Loading state
+            // Loading state - show circular progress indicator
             uiState.isLoading -> {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator()
                 }
             }
 
-            // Error state
+            // Error state - show error message with retry button
             uiState.error != null -> {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-
+                        // Error icon
                         Icon(
                             Icons.Default.Error,
                             contentDescription = "Error icon",
                             tint = MaterialTheme.colorScheme.error,
                             modifier = Modifier.size(48.dp)
                         )
-
                         Spacer(Modifier.height(8.dp))
                         Text("Error loading vehicles", color = MaterialTheme.colorScheme.error)
-
                         Spacer(Modifier.height(8.dp))
 
                         // Retry button
@@ -117,7 +119,7 @@ fun VehicleListScreen(
                 }
             }
 
-            // Success state
+            // Success state - display vehicle list
             else -> {
                 LazyColumn(
                     modifier = Modifier
@@ -127,9 +129,8 @@ fun VehicleListScreen(
                     contentPadding = PaddingValues(vertical = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-
-                    // Show every vehicle
-                    items(uiState.vehicles) { vehicle ->
+                    // Display pre-sorted vehicles from ViewModel
+                    items(sortedVehicles) { vehicle ->
                         VehicleCard(
                             vehicle = vehicle,
                             onClick = { onVehicleClick(vehicle.matricula) }
@@ -140,7 +141,6 @@ fun VehicleListScreen(
         }
     }
 }
-
 
 /**
  * VEHICLE CARD COMPONENT
@@ -166,8 +166,7 @@ fun VehicleCard(
     ) {
 
         Column {
-
-            // Vehicle image at top of card
+            // VEHICLE IMAGE SECTION
             Image(
                 painter = painterResource(id = R.drawable.toyota_corolla),
                 contentDescription = "Vehicle photo",
@@ -178,14 +177,14 @@ fun VehicleCard(
                 contentScale = ContentScale.Crop
             )
 
+            // VEHICLE INFO SECTION
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f))
                     .padding(16.dp)
             ) {
-
-                // Brand + Model
+                // Brand and model
                 Text(
                     text = "${vehicle.marca} ${vehicle.model}",
                     style = MaterialTheme.typography.titleLarge,
@@ -196,7 +195,7 @@ fun VehicleCard(
 
                 Spacer(Modifier.height(8.dp))
 
-                // License plate inside colored box
+                // License plate with colored background
                 Surface(
                     shape = RoundedCornerShape(10.dp),
                     color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
@@ -212,37 +211,36 @@ fun VehicleCard(
 
                 Spacer(Modifier.height(12.dp))
 
-                // Vehicle specs row
+                // Vehicle specifications row (3 columns)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-
-                    // Engine info
+                    // Engine info column
                     Column {
                         Text("Engine", style = MaterialTheme.typography.labelSmall)
                         Text(
-                            vehicle.motor ?: "N/A",
+                            vehicle.motor,
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Bold
                         )
                     }
 
-                    // Custom name
+                    // Custom name column
                     Column {
                         Text("Name", style = MaterialTheme.typography.labelSmall)
                         Text(
-                            vehicle.nom ?: "N/A",
+                            vehicle.nom,
                             style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.Bold // REQUIRED BOLD
+                            fontWeight = FontWeight.Bold
                         )
                     }
 
-                    // Power info
+                    // Power info column
                     Column {
                         Text("Power", style = MaterialTheme.typography.labelSmall)
                         Text(
-                            "${vehicle.potencia ?: "N/A"} HP",
+                            "${vehicle.potencia} HP",
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Bold
                         )
@@ -251,14 +249,13 @@ fun VehicleCard(
 
                 Spacer(Modifier.height(16.dp))
 
-                // Price and button row
+                // Price and action button row
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-
-                    // Hourly price
+                    // Hourly price (large and prominent)
                     Text(
                         text = "${vehicle.preuHora} €/h",
                         fontSize = 28.sp,
@@ -266,7 +263,7 @@ fun VehicleCard(
                         color = MaterialTheme.colorScheme.primary
                     )
 
-                    // Details button
+                    // View details button
                     Surface(
                         shape = RoundedCornerShape(15.dp),
                         color = MaterialTheme.colorScheme.primary,
@@ -283,6 +280,7 @@ fun VehicleCard(
                                 fontSize = 16.sp
                             )
                             Spacer(Modifier.width(6.dp))
+                            // Right arrow indicator
                             Text("›", color = Color.White, fontSize = 24.sp)
                         }
                     }
@@ -291,7 +289,6 @@ fun VehicleCard(
         }
     }
 }
-
 
 /**
  * PREVIEW FUNCTION
