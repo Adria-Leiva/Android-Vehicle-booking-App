@@ -51,6 +51,10 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     implementation(libs.androidx.navigation.runtime.ktx)
     implementation(libs.navigation.compose)
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    implementation(libs.androidx.tracing.perfetto.handshake)
+    implementation(libs.play.services.cast.framework)
     // implementation(libs.androidx.tracing.perfetto.handshake)
     //implementation(libs.androidx.tracing.perfetto) // versión oficial
     testImplementation(libs.junit)

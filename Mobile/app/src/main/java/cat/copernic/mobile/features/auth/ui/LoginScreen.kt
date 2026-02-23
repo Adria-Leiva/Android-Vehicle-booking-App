@@ -13,12 +13,22 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun LoginScreen(
+    viewModel: LoginViewModel,
     onForgotPassword: () -> Unit,
     onLoginSuccess: () -> Unit
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var passwordVisible by remember { mutableStateOf(false) } // controla mostrar/ocultar
+    var passwordVisible by remember { mutableStateOf(false) }
+
+    val loginSuccess by viewModel.loginState.collectAsState()
+    val errorMessage by viewModel.errorMessage.collectAsState()
+
+    LaunchedEffect(loginSuccess) {
+        if (loginSuccess) {
+            onLoginSuccess()
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -26,44 +36,65 @@ fun LoginScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.Center
     ) {
-        Text(text = "Login", style = MaterialTheme.typography.headlineMedium)
-        Spacer(modifier = Modifier.height(16.dp))
+        Text("Login", style = MaterialTheme.typography.headlineMedium)
+        Spacer(Modifier.height(16.dp))
 
-        // Campo email
+        // Email
         OutlinedTextField(
             value = email,
-            onValueChange = { email = it },
+            onValueChange = {
+                email = it
+                viewModel.clearErrorMessage() // Limpia mensaje de error al escribir
+            },
             label = { Text("Email") },
             modifier = Modifier.fillMaxWidth()
         )
-        Spacer(modifier = Modifier.height(8.dp))
 
-        // Campo password con mostrar/ocultar
+        Spacer(Modifier.height(8.dp))
+
+        // Password
         OutlinedTextField(
             value = password,
-            onValueChange = { password = it },
+            onValueChange = {
+                password = it
+                viewModel.clearErrorMessage() // Limpia mensaje de error al escribir
+            },
             label = { Text("Password") },
             modifier = Modifier.fillMaxWidth(),
-            visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+            visualTransformation =
+                if (passwordVisible) VisualTransformation.None
+                else PasswordVisualTransformation(),
             trailingIcon = {
-                val image = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff
                 IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                    Icon(imageVector = image, contentDescription = "Toggle password visibility")
+                    Icon(
+                        imageVector = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
+                        contentDescription = "Toggle password visibility"
+                    )
                 }
             }
         )
-        Spacer(modifier = Modifier.height(16.dp))
 
-        // Botón login
+        // Mostrar mensaje de error si existe
+        if (!errorMessage.isNullOrEmpty()) {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = errorMessage!!,
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
+
+        Spacer(Modifier.height(16.dp))
+
         Button(
-            onClick = onLoginSuccess,
+            onClick = { viewModel.login(email, password) },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Login")
         }
-        Spacer(modifier = Modifier.height(8.dp))
 
-        // Forgot password
+        Spacer(Modifier.height(8.dp))
+
         TextButton(onClick = onForgotPassword) {
             Text("Forgot Password?")
         }
