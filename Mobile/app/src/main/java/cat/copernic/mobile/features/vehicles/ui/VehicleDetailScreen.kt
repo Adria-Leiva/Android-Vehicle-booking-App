@@ -158,7 +158,8 @@ fun VehicleDetailContent(
                     .fillMaxSize()
                     .padding(16.dp)
                     .clip(RoundedCornerShape(20.dp))
-                    .border(2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f), RoundedCornerShape(20.dp)),
+                    .border(2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f),
+                        RoundedCornerShape(20.dp)),
                 contentScale = ContentScale.Crop
             )
         }

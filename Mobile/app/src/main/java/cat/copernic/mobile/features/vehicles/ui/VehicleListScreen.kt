@@ -77,7 +77,8 @@ fun VehicleListScreen(
                         // Show current sort direction with arrow
                         label = { Text(if (isAscending) "Price ↑" else "Price ↓") },
                         leadingIcon = {
-                            Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = "Sort vehicles")
+                            Icon(Icons.AutoMirrored.Filled.Sort,
+                                contentDescription = "Sort vehicles")
                         }
                     )
                 }
