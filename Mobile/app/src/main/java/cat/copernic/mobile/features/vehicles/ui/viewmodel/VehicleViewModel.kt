@@ -5,20 +5,16 @@ import androidx.lifecycle.viewModelScope
 import cat.copernic.mobile.features.vehicles.data.api.VehicleApi
 import cat.copernic.mobile.features.vehicles.data.repository.VehicleRepository
 import cat.copernic.mobile.model.Vehicle
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 /**
  * UI STATE FOR VEHICLE SCREENS.
- * Represents the different states that vehicle screens can be in.
- * Used by both list and detail screens to manage UI presentation.
+ * Represents all possible states of the vehicle list/detail screens.
  *
- * @property isLoading Indicates if data is currently being loaded
+ * @property isLoading Indicates if data is being fetched
  * @property vehicles List of vehicles for the list screen
  * @property vehicle Single vehicle for the detail screen
  * @property error Error message if something went wrong
@@ -32,49 +28,71 @@ data class VehicleListUiState(
 
 /**
  * VIEWMODEL FOR VEHICLE SCREENS.
- * Manages UI state and handles data loading from repository.
- * Follows MVVM pattern by exposing state flows that screens can observe.
- * Handles asynchronous operations using coroutines.
+ * Manages UI state, handles data loading from repository, and provides sorted vehicle lists.
+ * Follows MVVM pattern by exposing StateFlows that screens can observe.
+ * Uses coroutines for asynchronous operations.
  */
 class VehicleViewModel : ViewModel() {
 
-    //En un futur es canviarà per l'import de la classe corresponent.
-    // retrofit instance to communicate with the backend api
+    // Retrofit instance for API communication
+    // 10.0.2.2 is the special alias to localhost for Android emulator
     private val retrofit = Retrofit.Builder()
-        .baseUrl("http://10.0.2.2:8080/") // 10.0.2.2 is the emulator's localhost address
-        .addConverterFactory(GsonConverterFactory.create()) // converts json to kotlin objects
+        .baseUrl("http://10.0.2.2:8080/")
+        .addConverterFactory(GsonConverterFactory.create())
         .build()
+
+    // API service and repository initialization
     private val api = retrofit.create(VehicleApi::class.java)
     private val repository = VehicleRepository(api)
+
+    // UI State - private mutable for updates, public read-only for UI
     private val _uiState = MutableStateFlow(VehicleListUiState(isLoading = true))
     val uiState: StateFlow<VehicleListUiState> = _uiState.asStateFlow()
 
-    // loads vehicles as soon as the viewmodel is created
+    // Sort order state - true = ascending, false = descending
+    private val _sortAscending = MutableStateFlow(true)
+    val sortAscending: StateFlow<Boolean> = _sortAscending.asStateFlow()
+
+    // SORTED VEHICLES - Combines UI state and sort order
+    // Automatically recalculates when either vehicles or sort order changes
+    val sortedVehicles: StateFlow<List<Vehicle>> = combine(
+        _uiState,
+        _sortAscending
+    ) { uiState, ascending ->
+        // Sort vehicles by price according to current order
+        if (ascending) {
+            uiState.vehicles.sortedBy { it.preuHora }
+        } else {
+            uiState.vehicles.sortedByDescending { it.preuHora }
+        }
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000), // Keeps flow active while observed
+        initialValue = emptyList() // Empty list until data loads
+    )
+
+    // Initialize by loading vehicles when ViewModel is created
     init {
         loadVehicles()
     }
 
     /**
      * LOADS ALL VEHICLES FROM REPOSITORY.
-     * This function is called during initialization and when user requests refresh.
-     *
-     * Updates UI state throughout the loading process:
-     * - Sets loading state to true before network call
-     * - On success: updates vehicles list and sets loading to false
-     * - On failure: sets error message and sets loading to false
-     *
-     * Uses viewModelScope to ensure coroutine is cancelled when ViewModel is destroyed.
+     * Called during initialization and when user requests refresh.
+     * Updates UI state throughout the loading process.
      */
     fun loadVehicles() {
         viewModelScope.launch {
+            // Show loading indicator and clear previous errors
             _uiState.update { it.copy(isLoading = true, error = null) }
-
             try {
-                val vehicles = repository.getVehicles() // fetch vehicles from the repository
-                _uiState.update { it.copy(isLoading = false, vehicles = vehicles) } // update ui with the retrieved vehicles
-            }
-            catch (e: Exception) {
-                _uiState.update { // show error message if something went wrong
+                // Fetch vehicles from repository
+                val vehicles = repository.getVehicles()
+                // Update UI with retrieved vehicles
+                _uiState.update { it.copy(isLoading = false, vehicles = vehicles) }
+            } catch (e: Exception) {
+                // Show error message if something went wrong
+                _uiState.update {
                     it.copy(
                         isLoading = false,
                         error = e.message ?: "Unknown error occurred"
@@ -86,21 +104,22 @@ class VehicleViewModel : ViewModel() {
 
     /**
      * LOADS A SINGLE VEHICLE BY ID FROM REPOSITORY.
-     * Updates UI state based on success or failure.
+     * Used by the detail screen to display specific vehicle information.
      *
      * @param matricula The vehicle license plate identifier
      */
     fun loadVehicleById(matricula: String) {
         viewModelScope.launch {
-            // show loading indicator and clear previous vehicle data
+            // Show loading indicator and clear previous vehicle data
             _uiState.update { it.copy(isLoading = true, error = null, vehicle = null) }
-
-            try { // fetch specific vehicle from the repository
+            try {
+                // Fetch specific vehicle from repository
                 val vehicle = repository.getVehicleById(matricula)
-                _uiState.update { it.copy(isLoading = false, vehicle = vehicle) } // update ui with the retrieved vehicle
-            }
-            catch (e: Exception) {
-                _uiState.update { // show error message if something went wrong
+                // Update UI with retrieved vehicle
+                _uiState.update { it.copy(isLoading = false, vehicle = vehicle) }
+            } catch (e: Exception) {
+                // Show error message if something went wrong
+                _uiState.update {
                     it.copy(
                         isLoading = false,
                         error = e.message ?: "Unknown error occurred"
@@ -108,5 +127,14 @@ class VehicleViewModel : ViewModel() {
                 }
             }
         }
+    }
+
+    /**
+     * TOGGLES THE SORT ORDER BETWEEN ASCENDING AND DESCENDING.
+     * Called when user clicks the sort button in the UI.
+     * Triggers automatic recalculation of sortedVehicles.
+     */
+    fun toggleSortOrder() {
+        _sortAscending.update { !it }
     }
 }
