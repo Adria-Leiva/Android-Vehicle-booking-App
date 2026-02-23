@@ -43,28 +43,27 @@ fun VehicleDetailScreen(
     onBackPressed: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: VehicleViewModel = viewModel()
-
 ) {
-    // COLLECT UI STATE FROM VIEWMODEL
+    // Collect UI state from ViewModel
     val uiState by viewModel.uiState.collectAsState()
 
-    // LOAD VEHICLE DETAILS WHEN SCREEN APPEARS
+    // Load vehicle details when screen appears
     LaunchedEffect(vehicleId) {
         viewModel.loadVehicleById(vehicleId)
     }
 
-    // SCAFFOLD PROVIDES BASIC SCREEN STRUCTURE
+    // Scaffold provides basic screen structure
     Scaffold(
         topBar = {
-            // TOP APP BAR WITH BACK NAVIGATION
+            // Top app bar with back navigation
             TopAppBar(
                 title = {
-                    Text(uiState.vehicle?.let { // Display vehicle brand and model, or placeholder if not loaded
+                    Text(uiState.vehicle?.let {
                         "${it.marca} ${it.model}"
                     } ?: "Vehicle Detail")
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBackPressed) { // Back button icon
+                    IconButton(onClick = onBackPressed) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back"
@@ -74,9 +73,9 @@ fun VehicleDetailScreen(
             )
         }
     ) { paddingValues ->
-        when { // When expression to handle loading, error, and success states
-
-            // Displayed while data is being fetched from the repository
+        // Handle different UI states
+        when {
+            // Loading state
             uiState.isLoading -> {
                 Box(
                     modifier = Modifier.fillMaxSize(),
@@ -86,7 +85,7 @@ fun VehicleDetailScreen(
                 }
             }
 
-            // Displayed when an exception occurs during data loading
+            // Error state
             uiState.error != null -> {
                 Box(
                     modifier = Modifier.fillMaxSize(),
@@ -95,7 +94,6 @@ fun VehicleDetailScreen(
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("Error: ${uiState.error}")
                         Spacer(modifier = Modifier.height(8.dp))
-                        // Retry button calls loadVehicleById again
                         Button(onClick = { viewModel.loadVehicleById(vehicleId) }) {
                             Text("Retry")
                         }
@@ -103,7 +101,7 @@ fun VehicleDetailScreen(
                 }
             }
 
-            // Displayed when vehicle data is successfully retrieved
+            // Success state
             uiState.vehicle != null -> {
                 VehicleDetailContent(
                     vehicle = uiState.vehicle!!,
@@ -126,13 +124,13 @@ fun VehicleDetailContent(
     vehicle: Vehicle,
     modifier: Modifier = Modifier
 ) {
-    // Allows users to scroll when content exceeds screen height
+    // Scrollable column for long content
     Column(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
     ) {
-        // Centered box containing the vehicle image
+        // Vehicle image section
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -144,19 +142,19 @@ fun VehicleDetailContent(
                 painter = painterResource(id = R.drawable.ic_launcher_foreground),
                 contentDescription = "Vehicle photo",
                 modifier = Modifier
-                    .fillMaxWidth(0.8f)           // 80% of screen width
-                    .aspectRatio(1f)                // Square aspect ratio
-                    .clip(RoundedCornerShape(16.dp)) // Rounded corners
-                    .border(2.dp, Color.Gray, RoundedCornerShape(16.dp)), // Gray border
-                contentScale = ContentScale.Crop    // Crop image to fill space
+                    .fillMaxWidth(0.8f)
+                    .aspectRatio(1f)
+                    .clip(RoundedCornerShape(16.dp))
+                    .border(2.dp, Color.Gray, RoundedCornerShape(16.dp)),
+                contentScale = ContentScale.Crop
             )
         }
 
-        // Contains all text information about the vehicle
+        // Content section with padding
         Column(
             modifier = Modifier.padding(16.dp)
         ) {
-            // Uses primary container color for visual emphasis
+            // Price card
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
@@ -185,7 +183,7 @@ fun VehicleDetailContent(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Displays vehicle technical details
+            // Technical specifications
             Text(
                 text = "Specifications",
                 style = MaterialTheme.typography.titleLarge
@@ -193,7 +191,7 @@ fun VehicleDetailContent(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Uses DetailRow composable for consistent formatting
+            // Specifications card
             Card(
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -211,7 +209,7 @@ fun VehicleDetailContent(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Displays rental policy information
+            // Rental limits
             Text(
                 text = "Rental limits",
                 style = MaterialTheme.typography.titleLarge
@@ -219,7 +217,7 @@ fun VehicleDetailContent(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Shows minimum days, maximum days, and kilometer limits
+            // Limits card
             Card(
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -235,10 +233,9 @@ fun VehicleDetailContent(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // TODO: Implement navigation to booking creation screen
-            // Will navigate to the booking flow when implemented
+            // Book button
             Button(
-                onClick = { },
+                onClick = { /* Navigate to booking creation */ },
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Book now")
@@ -250,7 +247,6 @@ fun VehicleDetailContent(
 /**
  * DETAIL ROW COMPOSABLE.
  * Reusable component for displaying a label-value pair in a row.
- * Used throughout the detail screen for consistent formatting.
  *
  * @param label The label text
  * @param value The value text
@@ -281,9 +277,36 @@ fun DetailRow(
 
 /**
  * PREVIEW FOR VEHICLE DETAIL SCREEN.
- * Displays a preview of the screen with sample data in Android Studio.
- * Allows developers to see UI changes without running the app.
+ * Shows a preview in Android Studio without running the app.
+ * This uses sample data and does NOT connect to the database.
  */
-@Preview(showBackground = true)
+/*@Preview(showBackground = true)
 @Composable
-fun VehicleDetailScreenPreview() {}
+fun VehicleDetailScreenPreview() {
+    MaterialTheme {
+        // Sample data for preview only
+        val previewVehicle = Vehicle(
+            matricula = "1234ABC",
+            tipusVehicle = TipusVehicle.COTXE,
+            estatVehicle = EstatVehicle.ALTA,
+            marca = "Toyota",
+            model = "Corolla",
+            motor = "2.0 Hybrid",
+            potencia = "140 CV",
+            color = "White",
+            limitQuilometratge = 200,
+            preuHora = BigDecimal("25.00"),
+            fiancaEstandard = BigDecimal("500.00"),
+            minDiesLloguer = 1,
+            maxDiesLloguer = 30,
+            comentarisPrivats = null,
+            rutaDocumentacioPrivada = null
+        )
+
+        // Display content with sample data
+        VehicleDetailContent(
+            vehicle = previewVehicle,
+            modifier = Modifier
+        )
+    }
+}*/
