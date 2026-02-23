@@ -12,6 +12,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 @Entity
 @Table(name = "vehicle")
 public class Vehicle {
@@ -50,6 +52,7 @@ public class Vehicle {
     private String rutaDocumentacioPrivada;
 
     @OneToMany(mappedBy = "vehicle")
+    @JsonIgnore
     private List<Reserva> reservas = new ArrayList<>();
 
     public Vehicle() {}

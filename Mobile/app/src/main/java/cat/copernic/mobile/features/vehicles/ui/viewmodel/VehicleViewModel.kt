@@ -38,6 +38,7 @@ data class VehicleListUiState(
  */
 class VehicleViewModel : ViewModel() {
 
+    //En un futur es canviarà per l'import de la classe corresponent.
     // retrofit instance to communicate with the backend api
     private val retrofit = Retrofit.Builder()
         .baseUrl("http://10.0.2.2:8080/") // 10.0.2.2 is the emulator's localhost address

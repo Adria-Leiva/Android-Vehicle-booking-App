@@ -1,0 +1,63 @@
+package cat.copernic.backendProjecte3.controller;
+
+import cat.copernic.backendProjecte3.entities.Vehicle;
+import cat.copernic.backendProjecte3.service.VehicleService;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+/**
+ * CONTROLADOR REST PER A VEHICLES.
+ * Gestiona les peticions HTTP relacionades amb els vehicles.
+ */
+@RestController
+@RequestMapping("/vehicles")
+public class VehicleController {
+
+    @Autowired
+    private VehicleService vehicleService;
+
+    /**
+     * OBTÉ TOTS ELS VEHICLES.
+     * 
+     * @return Llista de tots els vehicles
+     */
+    @GetMapping
+    public List<Vehicle> getAllVehicles() {
+        return vehicleService.obtenirTots();
+    }
+
+    /**
+     * OBTÉ UN VEHICLE PER LA SEVA MATRÍCULA.
+     * 
+     * @param matricula Matrícula del vehicle
+     * @return Vehicle trobat
+     */
+    @GetMapping("/{matricula}")
+    public Vehicle getVehicleById(@PathVariable String matricula) {
+        return vehicleService.obtenirPerId(matricula);
+    }
+
+    /**
+     * CREA UN NOU VEHICLE.
+     * 
+     * @param vehicle Dades del vehicle a crear
+     * @return Vehicle creat
+     */
+    @PostMapping
+    public Vehicle createVehicle(@RequestBody Vehicle vehicle) {
+        return vehicleService.guardarVehicle(vehicle);
+    }
+
+    /**
+     * ELIMINA UN VEHICLE PER LA SEVA MATRÍCULA.
+     * 
+     * @param matricula Matrícula del vehicle a eliminar
+     */
+    @DeleteMapping("/{matricula}")
+    public void deleteVehicle(@PathVariable String matricula) {
+        vehicleService.eliminarVehicle(matricula);
+    }
+}
