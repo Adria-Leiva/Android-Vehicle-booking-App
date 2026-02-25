@@ -220,7 +220,7 @@ image::img/Ruben_Sprint2Inici.png[Board inicial,800]
 |Hores (Institut/Casa)
 
 |Rubén
-|Teoria
+|Fer el retrofitInstance per poder conectar amb el backend + començar funcionalitat login i logout
 |Creacio de la estructura del proyecte
 |Entendre com fer el projecte i les necesitats que hem de fer 
 |1h / 0h
