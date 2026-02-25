@@ -5,6 +5,7 @@ plugins {
 
 android {
     namespace = "cat.copernic.mobile"
+
     compileSdk {
         version = release(36)
     }
@@ -28,12 +29,15 @@ android {
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+
         // Activar desugaring de librerías Java
         isCoreLibraryDesugaringEnabled = true
     }
+
     buildFeatures {
         compose = true
     }
@@ -64,6 +68,8 @@ dependencies {
     // implementation(libs.play.services.cast.framework)
     // implementation(libs.androidx.tracing.perfetto.handshake)
     // implementation(libs.androidx.tracing.perfetto) // versión oficial
+
+    implementation("javax.inject:javax.inject:1")
 
     testImplementation(libs.junit)
 
