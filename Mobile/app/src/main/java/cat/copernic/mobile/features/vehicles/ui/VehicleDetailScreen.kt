@@ -1,6 +1,7 @@
 package cat.copernic.mobile.features.vehicles.ui
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -8,253 +9,363 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Error
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import cat.copernic.mobile.R
+import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
+import cat.copernic.mobile.model.Vehicle
+import cat.copernic.mobile.model.TipusVehicle
+import cat.copernic.mobile.model.EstatVehicle
+import java.math.BigDecimal
 
+/**
+ * VEHICLE DETAIL SCREEN
+ * Displays detailed information about a specific vehicle.
+ * Handles loading, error, and success UI states.
+ *
+ * @param vehicleId The unique identifier (matricula) of the vehicle to display
+ * @param onBackPressed Callback function when back button is pressed
+ * @param modifier UI modifier
+ * @param viewModel Provides UI state
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun VehicleDetailScreen(
     vehicleId: String,
     onBackPressed: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    viewModel: VehicleViewModel = viewModel()
 ) {
-    val vehicle = remember(vehicleId) {
-        when (vehicleId) {
-            "1" -> VehicleDetail(
-                id = "1",
-                marca = "Toyota",
-                model = "Corolla",
-                variant = "Híbrid",
-                potencia = "140 CV",
-                combustible = "Híbrid",
-                transmisio = "Automàtica",
-                color = "Blanc",
-                preuPerHora = 25.0,
-                fianca = 500.0,
-                minDies = 1,
-                maxDies = 30,
-                limitKm = 200,
-                imageRes = R.drawable.toyota_corolla
-            )
-            "2" -> VehicleDetail(
-                id = "2",
-                marca = "Honda",
-                model = "Civic",
-                variant = "Sport",
-                potencia = "130 CV",
-                combustible = "Gasolina",
-                transmisio = "Manual",
-                color = "Blanc",
-                preuPerHora = 28.0,
-                fianca = 550.0,
-                minDies = 1,
-                maxDies = 25,
-                limitKm = 220,
-                imageRes = R.drawable.honda_civic
-            )
-            else -> VehicleDetail(
-                id = "3",
-                marca = "Seat",
-                model = "Leon",
-                variant = "TSI",
-                potencia = "150 CV",
-                combustible = "Gasolina",
-                transmisio = "Manual",
-                color = "Negre",
-                preuPerHora = 30.0,
-                fianca = 600.0,
-                minDies = 2,
-                maxDies = 20,
-                limitKm = 250,
-                imageRes = R.drawable.seat_ibiza
-            )
-        }
+    // Collect UI state from ViewModel
+    val uiState by viewModel.uiState.collectAsState()
+
+    // Load vehicle details when screen appears
+    LaunchedEffect(vehicleId) {
+        viewModel.loadVehicleById(vehicleId)
     }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("${vehicle.marca} ${vehicle.model}") },
+                title = {
+                    Text(
+                        text = uiState.vehicle?.let { "${it.marca} ${it.model}" } ?: "Vehicle Detail",
+                        fontWeight = FontWeight.SemiBold
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onBackPressed) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Tornar"
+                            contentDescription = "Back"
                         )
                     }
                 }
             )
         }
     ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .verticalScroll(rememberScrollState())
-        ) {
-            // Foto flexible que s'adapta a l'amplada de la pantalla
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Image(
-                    painter = painterResource(id = vehicle.imageRes),
-                    contentDescription = "Foto del vehicle",
-                    modifier = Modifier
-                        .fillMaxWidth(0.8f)  // Ocupa el 80% de l'amplada
-                        .aspectRatio(1f)      // Manté proporció quadrada
-                        .clip(RoundedCornerShape(16.dp))
-                        .border(2.dp, Color.Gray, RoundedCornerShape(16.dp)),
-                    contentScale = ContentScale.Crop
-                )
+        // Handle different UI states
+        when {
+            // Loading state
+            uiState.isLoading -> {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
             }
 
-            Column(
-                modifier = Modifier.padding(16.dp)
-            ) {
-                // Preu
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer
-                    )
+            // Error state
+            uiState.error != null -> {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp)
-                    ) {
-                        Text(
-                            text = "Preu per hora",
-                            style = MaterialTheme.typography.labelLarge
-                        )
-                        Text(
-                            text = "${vehicle.preuPerHora}€",
-                            style = MaterialTheme.typography.headlineMedium,
-                            color = MaterialTheme.colorScheme.primary
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(
+                            Icons.Default.Error,
+                            contentDescription = "Error icon",
+                            tint = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.size(48.dp)
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "Fiança: ${vehicle.fianca}€",
-                            style = MaterialTheme.typography.bodyLarge
+                            text = "Error: ${uiState.error}",
+                            color = MaterialTheme.colorScheme.error
                         )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Button(onClick = { viewModel.loadVehicleById(vehicleId) }) {
+                            Icon(Icons.Default.Refresh, contentDescription = "Retry")
+                            Spacer(Modifier.width(8.dp))
+                            Text("Retry")
+                        }
                     }
                 }
+            }
 
-                Spacer(modifier = Modifier.height(16.dp))
-
-                // Característiques
-                Text(
-                    text = "Característiques",
-                    style = MaterialTheme.typography.titleLarge
+            // Success state
+            uiState.vehicle != null -> {
+                VehicleDetailContent(
+                    vehicle = uiState.vehicle!!,
+                    modifier = Modifier.padding(paddingValues)
                 )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                Card(
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        DetailRow("Variant", vehicle.variant)
-                        DetailRow("Potència", vehicle.potencia)
-                        DetailRow("Combustible", vehicle.combustible)
-                        DetailRow("Transmissió", vehicle.transmisio)
-                        DetailRow("Color", vehicle.color)
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                // Límits
-                Text(
-                    text = "Límits de lloguer",
-                    style = MaterialTheme.typography.titleLarge
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                Card(
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        DetailRow("Mínim", "${vehicle.minDies} dies")
-                        DetailRow("Màxim", "${vehicle.maxDies} dies")
-                        DetailRow("Límit km/dia", vehicle.limitKm.toString())
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                // Botó reservar
-                Button(
-                    onClick = { /* TODO: Navegar a reserva */ },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("Reservar")
-                }
             }
         }
     }
 }
 
+/**
+ * VEHICLE DETAIL CONTENT
+ * Displays the actual vehicle information in a scrollable column.
+ *
+ * @param vehicle The vehicle data to display
+ * @param modifier UI modifier
+ */
 @Composable
-fun DetailRow(label: String, value: String) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween
+fun VehicleDetailContent(
+    vehicle: Vehicle,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
     ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Text(
-            text = value,
-            style = MaterialTheme.typography.bodyMedium,
-            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
-        )
+        // Vehicle image with background similar to card header
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(280.dp)
+                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f))
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.toyota_corolla),
+                contentDescription = "Vehicle photo",
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp)
+                    .clip(RoundedCornerShape(20.dp))
+                    .border(2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f),
+                        RoundedCornerShape(20.dp)),
+                contentScale = ContentScale.Crop
+            )
+        }
+
+        // Content section
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f))
+                .padding(16.dp)
+        ) {
+            // License plate card
+            Surface(
+                shape = RoundedCornerShape(15.dp),
+                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.1f),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = vehicle.matricula,
+                    modifier = Modifier.padding(16.dp),
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Price card
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(15.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)
+                )
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column {
+                        Text(
+                            text = "Price per hour",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Text(
+                            text = "${vehicle.preuHora}€",
+                            fontSize = 32.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer
+                    ) {
+                        Text(
+                            text = "Deposit: ${vehicle.fiancaEstandard}€",
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            // Specifications section
+            Text(
+                text = "Specifications",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // Specs cards grid
+            Column(
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                DetailCard("Vehicle type", vehicle.tipusVehicle.toString())
+                DetailCard("Engine", vehicle.motor)
+                DetailCard("Power", vehicle.potencia)
+                DetailCard("Color", vehicle.color)
+                DetailCard("Status", vehicle.estatVehicle.toString())
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            // Rental limits section
+            Text(
+                text = "Rental limits",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // Limits cards
+            Column(
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                DetailCard("Minimum days", "${vehicle.minDiesLloguer} days")
+                DetailCard("Maximum days", "${vehicle.maxDiesLloguer} days")
+                DetailCard("Kilometer limit", "${vehicle.limitQuilometratge} km/day")
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // Book button
+            Button(
+                onClick = { /* Navigate to booking creation */ },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp),
+                shape = RoundedCornerShape(15.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary
+                )
+            ) {
+                Text(
+                    text = "Book Now",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+        }
     }
 }
 
-data class VehicleDetail(
-    val id: String,
-    val marca: String,
-    val model: String,
-    val variant: String,
-    val potencia: String,
-    val combustible: String,
-    val transmisio: String,
-    val color: String,
-    val preuPerHora: Double,
-    val fianca: Double,
-    val minDies: Int,
-    val maxDies: Int,
-    val limitKm: Int,
-    val imageRes: Int
-)
+/**
+ * DETAIL CARD COMPONENT
+ * Reusable card for displaying a label-value pair.
+ * Matches the style of vehicle cards in the list.
+ *
+ * @param label The label text
+ * @param value The value text
+ */
+@Composable
+fun DetailCard(
+    label: String,
+    value: String
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+        )
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Text(
+                text = value,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold
+            )
+        }
+    }
+}
 
+/**
+ * PREVIEW FUNCTION
+ * Shows a preview inside Android Studio without running the app.
+ */
 @Preview(showBackground = true)
 @Composable
 fun VehicleDetailScreenPreview() {
     MaterialTheme {
-        VehicleDetailScreen(
-            vehicleId = "1",
-            onBackPressed = {}
+        val previewVehicle = Vehicle(
+            matricula = "9988GTI",
+            nom = "Toyota Corolla Hybrid",
+            tipusVehicle = TipusVehicle.COTXE,
+            estatVehicle = EstatVehicle.ALTA,
+            marca = "Toyota",
+            model = "Corolla",
+            motor = "2.0 Hybrid",
+            potencia = "140 CV",
+            color = "Blanc Perla",
+            limitQuilometratge = 250,
+            preuHora = BigDecimal("25.00"),
+            fiancaEstandard = BigDecimal("500.00"),
+            minDiesLloguer = 1,
+            maxDiesLloguer = 30,
+            comentarisPrivats = "Vehicle en perfecte estat, disponible immediatament",
+            rutaDocumentacioPrivada = "/documents/vehicles/9988GTI"
+        )
+
+        VehicleDetailContent(
+            vehicle = previewVehicle,
+            modifier = Modifier
         )
     }
 }

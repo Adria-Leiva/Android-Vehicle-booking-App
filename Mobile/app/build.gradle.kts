@@ -5,6 +5,7 @@ plugins {
 
 android {
     namespace = "cat.copernic.mobile"
+
     compileSdk {
         version = release(36)
     }
@@ -28,12 +29,15 @@ android {
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
-        // 🔹 Activar desugaring de librerías Java
+
+        // Activar desugaring de librerías Java
         isCoreLibraryDesugaringEnabled = true
     }
+
     buildFeatures {
         compose = true
     }
@@ -51,19 +55,31 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     implementation(libs.androidx.navigation.runtime.ktx)
     implementation(libs.navigation.compose)
+    // implementation(libs.androidx.ui)
+
+    // RETROFIT FOR NETWORK CALLS
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+
+    // OKHTTP LOGGING INTERCEPTOR FOR DEBUGGING
+    implementation("com.squareup.okhttp3:logging-interceptor:4.11.0")
+
     implementation(libs.androidx.tracing.perfetto.handshake)
-    implementation(libs.play.services.cast.framework)
+    // implementation(libs.play.services.cast.framework)
     // implementation(libs.androidx.tracing.perfetto.handshake)
-    //implementation(libs.androidx.tracing.perfetto) // versión oficial
+    // implementation(libs.androidx.tracing.perfetto) // versión oficial
+
+    implementation("javax.inject:javax.inject:1")
+
     testImplementation(libs.junit)
+
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 }

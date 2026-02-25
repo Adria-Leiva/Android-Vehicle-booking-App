@@ -77,7 +77,7 @@ fun LlistatReservesScreen(llistaReserves: List<Reserva>) {
     }
 }
 
-@Preview(
+/*@Preview(
     showBackground = true,
     showSystemUi = true,
     name = "Pantalla Completa de Reserves"
@@ -128,7 +128,7 @@ fun LlistatReservesScreenPreview() {
     MaterialTheme {
         LlistatReservesScreen(llistaReserves = reservesDeProva)
     }
-}
+}*/
 
 
 
