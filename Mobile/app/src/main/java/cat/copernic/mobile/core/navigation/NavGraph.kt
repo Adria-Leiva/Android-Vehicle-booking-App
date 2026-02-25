@@ -6,7 +6,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import cat.copernic.mobile.features.auth.ui.ForgotPasswordScreen
 import cat.copernic.mobile.features.auth.ui.LoginScreen
-import cat.copernic.mobile.features.profile.ui.LogoutScreen
+import cat.copernic.mobile.features.auth.ui.LoginViewModel
 import cat.copernic.mobile.features.profile.ui.EditProfileScreen
 import cat.copernic.mobile.features.profile.ui.LogoutScreen
 
@@ -18,11 +18,15 @@ object AuthRoutes {
 }
 
 @Composable
-fun AuthNavGraph(navController: NavHostController) {
+fun AuthNavGraph(
+    navController: NavHostController,
+    loginViewModel: LoginViewModel
+) {
     NavHost(navController = navController, startDestination = AuthRoutes.LOGIN) {
 
         composable(AuthRoutes.LOGIN) {
             LoginScreen(
+                viewModel = loginViewModel,
                 onForgotPassword = { navController.navigate(AuthRoutes.FORGOT_PASSWORD) },
                 onLoginSuccess = { navController.navigate(AuthRoutes.EDIT_PROFILE) }
             )
@@ -33,14 +37,24 @@ fun AuthNavGraph(navController: NavHostController) {
         }
 
         composable(AuthRoutes.EDIT_PROFILE) {
-            EditProfileScreen(onBack = { navController.navigate(AuthRoutes.LOGIN) },
-                onLogout = { navController.navigate(AuthRoutes.LOGOUT) })
+            EditProfileScreen(
+                onBack = { navController.navigate(AuthRoutes.LOGIN) },
+                onLogout = { navController.navigate(AuthRoutes.LOGOUT) }
+            )
         }
 
         composable(AuthRoutes.LOGOUT) {
             LogoutScreen(
-                onConfirmLogout = { navController.navigate(AuthRoutes.LOGIN) },
-                onCancel = { navController.navigate(AuthRoutes.EDIT_PROFILE) }
+                viewModel = loginViewModel,
+                onConfirm = {
+                    loginViewModel.logout()
+                    navController.navigate(AuthRoutes.LOGIN) {
+                        popUpTo(AuthRoutes.LOGIN) { inclusive = true }
+                    }
+                },
+                onCancel = {
+                    navController.popBackStack()
+                }
             )
         }
     }

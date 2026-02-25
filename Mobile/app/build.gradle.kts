@@ -51,7 +51,7 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     implementation(libs.androidx.navigation.runtime.ktx)
     implementation(libs.navigation.compose)
-    implementation(libs.androidx.ui)
+    // implementation(libs.androidx.ui)
 
     // RETROFIT FOR NETWORK CALLS
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
@@ -60,12 +60,20 @@ dependencies {
     // OKHTTP LOGGING INTERCEPTOR FOR DEBUGGING
     implementation("com.squareup.okhttp3:logging-interceptor:4.11.0")
 
+    implementation(libs.androidx.tracing.perfetto.handshake)
+    // implementation(libs.play.services.cast.framework)
+    // implementation(libs.androidx.tracing.perfetto.handshake)
+    // implementation(libs.androidx.tracing.perfetto) // versión oficial
+
     testImplementation(libs.junit)
+
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 }
