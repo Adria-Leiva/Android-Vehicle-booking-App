@@ -227,9 +227,9 @@ image::img/Ruben_Sprint2Inici.png[Board inicial,800]
 
 |Adrià
 |Revisió del sprint + repartir tasques del nou sprint + començar a implementar retrofit
-|Acabar els RFS de llistar reseves + fer l'ordenació de les reserves per dates.
-|No acabo d'entendre que fa cada capa i he ficat codi on no tocava.
-|6h
+|Acabar d'ordenar el codi a on toca i comprobar que funciona com abans.
+|M'ha costat entendre que va a cada lloc i com funciona retrofit.
+|3h/ 0h
 
 |Ángel
 |Teoria
