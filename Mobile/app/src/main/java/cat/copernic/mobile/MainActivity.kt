@@ -47,14 +47,14 @@ class MainActivity : ComponentActivity() {
                 dataInici = LocalDate.now(),
                 dataFi = LocalDate.now().plusDays(5),
                 importTotal = BigDecimal("250.00"),
-                vehicle = Vehicle(matricula = "1234-ABC", motor = "Híbrid", color = "Blanc")
+                vehicle = Vehicle(matricula = "1234-ABC", motor = "Híbrid", nom = "Toyota Corolla", color = "Blanc")
             ),
             Reserva(
                 idReserva = 52L,
                 dataInici = LocalDate.now(),
                 dataFi = LocalDate.now().plusDays(4),
                 importTotal = BigDecimal("200.00"),
-                vehicle = Vehicle(matricula = "1234-ABC", motor = "Híbrid", color = "Blanc")
+                vehicle = Vehicle(matricula = "1234-ABC", motor = "Híbrid", nom = "Peugeot", color = "Blanc")
             )
         )
 
@@ -80,7 +80,7 @@ fun LlistatReservesPreview() {
         dataInici = LocalDate.now(),
         dataFi = LocalDate.now().plusDays(4),
         importTotal = BigDecimal("180.50"),
-        vehicle = Vehicle(matricula = "9999-ABC", motor = "Elèctric", color = "Vermell")
+        vehicle = Vehicle(matricula = "9999-ABC", motor = "Elèctric", nom = "Opel", color = "Vermell")
     )
     val llistaMocada = listOf(reservaPrueba, reservaPrueba.copy(idReserva = 124L))
 
