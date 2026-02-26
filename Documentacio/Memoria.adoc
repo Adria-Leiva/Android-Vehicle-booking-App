@@ -193,7 +193,7 @@ image::img/issues_angel_inicial_sprint2.png[Board inicial,600]
 Board final del Sprint.
 
 == Rubén
-image::img/Captura_de_pantalla_2026-02-19_135336.png[Board final,800]
+image::img/Ruben_Sprint2Final.png[Board final,800]
 
 == Adrià 
 image::img/Issue_board_final_sprint1.png[Board final,600]
@@ -273,10 +273,10 @@ image::img/issues_angel_final_sprint2.png[Board final,600]
 |Hores (Institut/Casa)
 
 |Rubén
-|x
-|x
-|x
-|xh
+|Creacio de la estructura del proyecte
+|Acabar les pantalles de Login i Logout amb les seves funcionalitats.
+|Mirar com poder fer-ho amb text pla
+|3h
 
 |Adrià
 |x
@@ -302,10 +302,10 @@ image::img/issues_angel_final_sprint2.png[Board final,600]
 |Hores (Institut/Casa)
 
 |Rubén
-|x
-|x
-|x
-|xh
+|Acabar les pantalles de Login i Logout amb les seves funcionalitats.
+|Començar l'apartat de Registre 
+|Correjir el logout perque no es faci amb tokens i compliqui el projecte
+|3h
 
 |Adrià
 |x
@@ -331,10 +331,10 @@ image::img/issues_angel_final_sprint2.png[Board final,600]
 |Hores (Institut/Casa)
 
 |Rubén
-|x
-|x
-|x
-|xh
+|Començar l'apartat de Registre 
+|Seguir fent l'apartat de Registre i fer la documentació
+|Veure com poder implementar el tema de les nacions al Android Studio.
+|3h/1h
 
 |Adrià
 |x
@@ -354,44 +354,17 @@ image::img/issues_angel_final_sprint2.png[Board final,600]
 
 
 ==== ✅ Aspectes positius
-* X
+* Bona organització a l'hora de fer comits i merges
+* Bon ambient de treball
 
 ==== ⚠️ Aspectes a millorar
-* X
+* Fer les revisions tots junts abans de pujar alguna cosa per fer-ho mes facil
 
 
 ==== 🎯 Accions concretes
-* X
+* Consultar als professors en cas de dudes 
+* No tindre por a cometre errors en les nostres rames.
 
 ---
-
-
-
-
-
-
-
-
-
-
-
-
-
----
-
-== 🔁 Retrospective Meeting
-
-
-==== ✅ Aspectes positius
-* Bona comunicació i Ambient de treball
-* Bona organització del projecte per poder treballar mes efectivament
-
-==== ⚠️ Aspectes a millorar
-* Fer l'estructura del projecte ha costat una mica fins que no ho teniem tot clar.
-
-
-==== 🎯 Accions concretes
-* La presa de decisions de tots 
-* Preguntar mes als professors en cas de dudes
 
 ---
