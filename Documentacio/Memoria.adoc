@@ -168,15 +168,19 @@ image::img/issues_angel_final.png[Board final,600]
 ==== 🎯 Accions concretes
 * La presa de decisions de tots 
 * Preguntar mes als professors en cas de dudes
-*
+
+---
 
 == Sprint 2
 == Imatges Boards Inicials
+== Rubén
+image::img/Ruben_Sprint2Inici.png[Board inicial,800] 
+
 == Imatges Boards Finals 
 
 == 🗓 Daily Stand Up
 
-=== Dia 1 — 20/02/2026
+=== Dia 1 — 23/02/2026
 
 [cols="1,2,2,2,1", options="header"]
 |===
@@ -187,10 +191,10 @@ image::img/issues_angel_final.png[Board final,600]
 |Hores (Institut/Casa)
 
 |Rubén
-|Teoria
-|Creacio de la estructura del proyecte
-|Entendre com fer el projecte i les necesitats que hem de fer 
-|1h / 0h
+|Fer les pantalles assignades i acabar la documentació
+|Fer el retrofitInstance per poder conectar amb el backend + començar funcionalitat login i logout
+|Mirar com fer ve el retrofit perque estigui tot ben conectat.
+|6h / 2h
 
 |Adrià
 |Pantalles dels RFs assignats, acabar l'estructura segons arquitectura demanada.
@@ -205,7 +209,7 @@ image::img/issues_angel_final.png[Board final,600]
 |2h / 3h
 |===
 
-=== Dia 2 — 23/02/2026
+=== Dia 2 — 25/02/2026
 
 [cols="1,2,2,2,1", options="header"]
 |===
@@ -216,16 +220,16 @@ image::img/issues_angel_final.png[Board final,600]
 |Hores (Institut/Casa)
 
 |Rubén
-|Teoria
+|Fer el retrofitInstance per poder conectar amb el backend + començar funcionalitat login i logout
 |Creacio de la estructura del proyecte
 |Entendre com fer el projecte i les necesitats que hem de fer 
 |1h / 0h
 
 |Adrià
 |Revisió del sprint + repartir tasques del nou sprint + començar a implementar retrofit
-|Acabar els RFS de llistar reseves + fer l'ordenació de les reserves per dates.
-|No acabo d'entendre que fa cada capa i he ficat codi on no tocava.
-|6h
+|Acabar d'ordenar el codi a on toca i comprobar que funciona com abans.
+|M'ha costat entendre que va a cada lloc i com funciona retrofit.
+|3h/ 0h
 
 |Ángel
 |Teoria
