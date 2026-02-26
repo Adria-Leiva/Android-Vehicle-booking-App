@@ -171,16 +171,40 @@ image::img/issues_angel_final.png[Board final,600]
 
 ---
 
-== Sprint 2
-== Imatges Boards Inicials
+= Sprint 2
+---
+
+== 📅 Planificació inicial (Primer dia)
+
+Board filtrat pel milestone del Sprint.
+
 == Rubén
 image::img/Ruben_Sprint2Inici.png[Board inicial,800] 
 
-== Imatges Boards Finals 
+== Adrià 
+image::img/Issue_board_inici_sprint1.png[Board inicial,400]
+
+== Ángel
+image::img/issues_angel_inicial_sprint2.png[Board inicial,600]
+---
+
+== 📅 Planificació final (Últim dia)
+
+Board final del Sprint.
+
+== Rubén
+image::img/Captura_de_pantalla_2026-02-19_135336.png[Board final,800]
+
+== Adrià 
+image::img/Issue_board_final_sprint1.png[Board final,600]
+
+== Ángel
+image::img/issues_angel_final_sprint2.png[Board final,600]
+---
 
 == 🗓 Daily Stand Up
 
-=== Dia 1 — 23/02/2026
+=== Dia 1 — 20/02/2026
 
 [cols="1,2,2,2,1", options="header"]
 |===
@@ -203,13 +227,13 @@ image::img/Ruben_Sprint2Inici.png[Board inicial,800]
 |5h
 
 |Ángel
-|Teoria
-|Llegir l'enunciat, entendre el projecte i planificar-ho tot.
+|Primeres pantalles sense funcionalitat.
+|Estudiar el retrofit i poder entendre com cridar al backend.
 |Entendre-ho tot bé.
-|2h / 3h
+|4h / 5h
 |===
 
-=== Dia 2 — 25/02/2026
+=== Dia 2 — 23/02/2026
 
 [cols="1,2,2,2,1", options="header"]
 |===
@@ -232,12 +256,142 @@ image::img/Ruben_Sprint2Inici.png[Board inicial,800]
 |3h/ 0h
 
 |Ángel
-|Teoria
-|Llegir l'enunciat, entendre el projecte i planificar-ho tot.
-|Entendre-ho tot bé.
-|2h / 3h
+|Estudiar el retrofit.
+|Començar a picar codi de la pantalla de llistar vehicles i intentar que funcioni.
+|Cap.
+|6h
 |===
 
+=== Dia 3 — 24/02/2026
+
+[cols="1,2,2,2,1", options="header"]
+|===
+|Membre
+|Què es va fer ahir
+|Què es farà avui
+|Problemes / preocupacions
+|Hores (Institut/Casa)
+
+|Rubén
+|x
+|x
+|x
+|xh
+
+|Adrià
+|x
+|x
+|x
+|xh
+
+|Ángel
+|Pantalla de llistar vehicles feta. Falten les altres.
+|Entendre perque no ha funcionat.
+|No aconseguir que funcioni tot o que hi hagi dificultat de entendre-ho.
+|3h
+|===
+
+=== Dia 4 — 25/02/2026
+
+[cols="1,2,2,2,1", options="header"]
+|===
+|Membre
+|Què es va fer ahir
+|Què es farà avui
+|Problemes / preocupacions
+|Hores (Institut/Casa)
+
+|Rubén
+|x
+|x
+|x
+|xh
+
+|Adrià
+|x
+|x
+|x
+|xh
+
+|Ángel
+|Pantalla llistar i gran part de les altres pantalles fetes.
+|Acabar totes les pantalles i que funcionin.
+|Que no funcionin bé.
+|3h
+|===
+
+=== Dia 5 — 26/02/2026
+
+[cols="1,2,2,2,1", options="header"]
+|===
+|Membre
+|Què es va fer ahir
+|Què es farà avui
+|Problemes / preocupacions
+|Hores (Institut/Casa)
+
+|Rubén
+|x
+|x
+|x
+|xh
+
+|Adrià
+|x
+|x
+|x
+|xh
+
+|Ángel
+|Totes les pantalles fetes en diferents classes.
+|Codis comentats correctament i canvis de detalls. Comprovacions de què tot funcioni correctament.
+|Por de no entendre del tot el codi, encara que s'entén tot.
+|4h
+|===
+---
+
+== 🔁 Retrospective Meeting
+
+
+==== ✅ Aspectes positius
+* X
+
+==== ⚠️ Aspectes a millorar
+* X
+
+
+==== 🎯 Accions concretes
+* X
+
+---
 
 
 
+
+
+
+
+
+
+
+
+
+
+---
+
+== 🔁 Retrospective Meeting
+
+
+==== ✅ Aspectes positius
+* Bona comunicació i Ambient de treball
+* Bona organització del projecte per poder treballar mes efectivament
+
+==== ⚠️ Aspectes a millorar
+* Fer l'estructura del projecte ha costat una mica fins que no ho teniem tot clar.
+
+
+==== 🎯 Accions concretes
+* La presa de decisions de tots 
+* Preguntar mes als professors en cas de dudes
+
+---
