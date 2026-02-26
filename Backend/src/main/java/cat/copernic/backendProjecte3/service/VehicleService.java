@@ -71,6 +71,17 @@ public class VehicleService {
         return vehicleRepo.findDisponibles(inici, fi, tipus, codiPostal);
     }
 
+    /**
+     * CERCA VEHICLES DISPONIBLES EN UN RANG DE DATES.
+     * Retorna vehicles en estat ALTA que no tenen reserves que es solapin amb el període.
+     * 
+     * @param inici Data d'inici del període
+     * @param fi Data de fi del període
+     * @return Llista de vehicles disponibles
+     */
+    public List<Vehicle> obtenirDisponiblesPerDates(LocalDate inici, LocalDate fi) {
+        return vehicleRepo.findAvailableVehicles(inici, fi);
+    }
 
     @Transactional
     public void donarDeBaixaVehicle(String matricula) {

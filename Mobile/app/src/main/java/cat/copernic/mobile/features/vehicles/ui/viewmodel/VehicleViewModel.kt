@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.time.LocalDate
 
 /**
  * UI STATE FOR VEHICLE SCREENS.
@@ -136,5 +137,37 @@ class VehicleViewModel : ViewModel() {
      */
     fun toggleSortOrder() {
         _sortAscending.update { !it }
+    }
+
+    /**
+     * LOADS AVAILABLE VEHICLES FOR A DATE RANGE.
+     * Calls repository to get vehicles available between start and end dates.
+     * Updates UI state based on success or failure.
+     *
+     * @param startDate Start of rental period
+     * @param endDate End of rental period
+     */
+    fun loadAvailableVehicles(startDate: LocalDate, endDate: LocalDate) {
+        // Launch coroutine in ViewModel scope
+        viewModelScope.launch {
+            // Show loading indicator and clear previous errors
+            _uiState.update { it.copy(isLoading = true, error = null) }
+
+            try {
+                // Fetch available vehicles from repository for the date range
+                val vehicles = repository.retrieveAvailableVehicles(startDate, endDate)
+
+                // Update UI with retrieved vehicles
+                _uiState.update { it.copy(isLoading = false, vehicles = vehicles) }
+            }
+            catch (e: Exception) {
+                _uiState.update { // Show error message
+                    it.copy(
+                        isLoading = false,
+                        error = e.message ?: "Error loading available vehicles"
+                    )
+                }
+            }
+        }
     }
 }

@@ -77,7 +77,7 @@ fun LlistatReservesScreen(llistaReserves: List<Reserva>) {
     }
 }
 
-/*@Preview(
+@Preview(
     showBackground = true,
     showSystemUi = true,
     name = "Pantalla Completa de Reserves"
@@ -91,14 +91,14 @@ fun LlistatReservesScreenPreview() {
             dataInici = LocalDate.now(),
             dataFi = LocalDate.now().plusDays(3),
             importTotal = BigDecimal("150.00"),
-            vehicle = Vehicle(matricula = "1234-ABC", motor = "Híbrid", color = "Blanc")
+            vehicle = Vehicle(matricula = "1234-ABC", motor = "Híbrid", nom = "", color = "Negre")
         ),
         Reserva(
             idReserva = 102L,
             dataInici = LocalDate.now().plusDays(5),
             dataFi = LocalDate.now().plusDays(10),
             importTotal = BigDecimal("420.00"),
-            vehicle = Vehicle(matricula = "5678-GHT", motor = "Elèctric", color = "Negre")
+            vehicle = Vehicle(matricula = "5678-GHT", motor = "Elèctric", nom = "", color = "Negre")
         ),
         // Puc afegir más per provar el scroll del LazyColumn
         Reserva(
@@ -106,21 +106,21 @@ fun LlistatReservesScreenPreview() {
             dataInici = LocalDate.now().plusDays(5),
             dataFi = LocalDate.now().plusDays(10),
             importTotal = BigDecimal("420.00"),
-            vehicle = Vehicle(matricula = "5678-GHT", motor = "Elèctric", color = "Negre")
+            vehicle = Vehicle(matricula = "5678-GHT", motor = "Elèctric", nom = "", color = "Negre")
         ),
         Reserva(
             idReserva = 102L,
             dataInici = LocalDate.now().plusDays(5),
             dataFi = LocalDate.now().plusDays(10),
             importTotal = BigDecimal("420.00"),
-            vehicle = Vehicle(matricula = "5678-GHT", motor = "Elèctric", color = "Negre")
+            vehicle = Vehicle(matricula = "5678-GHT", motor = "Elèctric", nom = "", color = "Negre")
         ),
         Reserva(
             idReserva = 102L,
             dataInici = LocalDate.now().plusDays(5),
             dataFi = LocalDate.now().plusDays(10),
             importTotal = BigDecimal("420.00"),
-            vehicle = Vehicle(matricula = "5678-GHT", motor = "Elèctric", color = "Negre")
+            vehicle = Vehicle(matricula = "5678-GHT", motor = "Elèctric", nom = "", color = "Negre")
         ),
     )
 
@@ -128,7 +128,7 @@ fun LlistatReservesScreenPreview() {
     MaterialTheme {
         LlistatReservesScreen(llistaReserves = reservesDeProva)
     }
-}*/
+}
 
 
 
@@ -172,7 +172,7 @@ fun ItemReserva(reserva: Reserva) {
     }
 }
 
-/*
+
 @Preview(showBackground = true, name = "Vista Previa Tarjeta")
 @Composable
 fun ItemReservaPreview() {
@@ -183,11 +183,11 @@ fun ItemReservaPreview() {
         dataInici = LocalDate.now(),
         dataFi = LocalDate.now().plusDays(2),
         importTotal = BigDecimal("120.00"),
-        vehicle = Vehicle(matricula = "1234-BBB", color = "Negre", motor = "Gasoil")
+        vehicle = Vehicle(matricula = "1234-BBB", motor = "Gasoil", nom = "", color = "Negre")
     )
 
     MaterialTheme {
         // Llamamos a la función pasándole el objeto de ejemplo
         ItemReserva(reserva = reservaDeEjemplo)
     }
-}*/
+}
