@@ -6,6 +6,7 @@ import cat.copernic.backendProjecte3.service.VehicleService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 /**
@@ -28,6 +29,19 @@ public class VehicleController {
     @GetMapping
     public List<Vehicle> getAllVehicles() {
         return vehicleService.obtenirTotsActius();
+    }
+
+    /**
+     * OBTÉ ELS VEHICLES DISPONIBLES PER UN RANG DE DATES.
+     * Retorna vehicles en estat ALTA que NO tenen reserves que es solapin amb el període.
+     * 
+     * @param startDate Data d'inici del període (format: YYYY-MM-DD)
+     * @param endDate Data de fi del període (format: YYYY-MM-DD)
+     * @return Llista de vehicles disponibles per les dates especificades
+     */
+    @GetMapping("/available")
+    public List<Vehicle> retrieveAvailableVehicles(@RequestParam LocalDate startDate, @RequestParam LocalDate endDate) {
+        return vehicleService.obtenirDisponiblesPerDates(startDate, endDate);
     }
 
     /**
