@@ -1,9 +1,7 @@
 package cat.copernic.mobile.features.auth.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -14,18 +12,20 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun LoginScreen(
     viewModel: LoginViewModel,
+    onLoginSuccess: () -> Unit,
     onForgotPassword: () -> Unit,
-    onLoginSuccess: () -> Unit
+    onRegisterClick: () -> Unit
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var passwordVisible by remember { mutableStateOf(false) }
+    var showPassword by remember { mutableStateOf(false) }
 
-    val loginSuccess by viewModel.loginState.collectAsState()
-    val errorMessage by viewModel.errorMessage.collectAsState()
+    // Observamos el estado de login
+    val loginState = viewModel.loginState.value
 
-    LaunchedEffect(loginSuccess) {
-        if (loginSuccess) {
+    // Lanzamos efecto cuando el login sea exitoso
+    LaunchedEffect(loginState) {
+        if (loginState is LoginState.Success) {
             onLoginSuccess()
         }
     }
@@ -37,66 +37,57 @@ fun LoginScreen(
         verticalArrangement = Arrangement.Center
     ) {
         Text("Login", style = MaterialTheme.typography.headlineMedium)
-        Spacer(Modifier.height(16.dp))
 
-        // Email
+        Spacer(Modifier.height(16.dp))
         OutlinedTextField(
             value = email,
-            onValueChange = {
-                email = it
-                viewModel.clearErrorMessage() // Limpia mensaje de error al escribir
-            },
+            onValueChange = { email = it },
             label = { Text("Email") },
-            modifier = Modifier.fillMaxWidth()
+            singleLine = true
         )
 
-        Spacer(Modifier.height(8.dp))
-
-        // Password
         OutlinedTextField(
             value = password,
-            onValueChange = {
-                password = it
-                viewModel.clearErrorMessage() // Limpia mensaje de error al escribir
-            },
+            onValueChange = { password = it },
             label = { Text("Password") },
-            modifier = Modifier.fillMaxWidth(),
-            visualTransformation =
-                if (passwordVisible) VisualTransformation.None
-                else PasswordVisualTransformation(),
+            singleLine = true,
+            visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
             trailingIcon = {
-                IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                    Icon(
-                        imageVector = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
-                        contentDescription = "Toggle password visibility"
-                    )
-                }
+                val iconText = if (showPassword) "🙈" else "👁"
+                Text(iconText, modifier = Modifier.clickable { showPassword = !showPassword })
             }
         )
 
-        // Mostrar mensaje de error si existe
-        if (!errorMessage.isNullOrEmpty()) {
-            Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(16.dp))
+        Button(
+            onClick = { viewModel.login(email, password) },
+            enabled = loginState != LoginState.Loading
+        ) {
             Text(
-                text = errorMessage!!,
-                color = MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.bodyMedium
+                when (loginState) {
+                    LoginState.Loading -> "Logging in..."
+                    else -> "Login"
+                }
             )
         }
 
-        Spacer(Modifier.height(16.dp))
-
-        Button(
-            onClick = { viewModel.login(email, password) },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Login")
+        Spacer(Modifier.height(8.dp))
+        if (loginState is LoginState.Error) {
+            Text(loginState.message, color = MaterialTheme.colorScheme.error)
         }
 
         Spacer(Modifier.height(8.dp))
+        Text(
+            "Olvidé mi contraseña",
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.clickable { onForgotPassword() }
+        )
 
-        TextButton(onClick = onForgotPassword) {
-            Text("Forgot Password?")
-        }
+        Spacer(Modifier.height(8.dp))
+        Text(
+            "¿No tienes cuenta? Registrarse",
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.clickable { onRegisterClick() }
+        )
     }
 }

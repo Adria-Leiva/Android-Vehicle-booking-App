@@ -55,6 +55,8 @@ dependencies {
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
     implementation(libs.androidx.tracing.perfetto.handshake)
     implementation(libs.play.services.cast.framework)
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation(libs.androidx.compose.foundation)
     // implementation(libs.androidx.tracing.perfetto.handshake)
     //implementation(libs.androidx.tracing.perfetto) // versión oficial
     testImplementation(libs.junit)

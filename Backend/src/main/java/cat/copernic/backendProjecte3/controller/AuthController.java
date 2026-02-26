@@ -4,13 +4,18 @@
  */
 package cat.copernic.backendProjecte3.controller;
 
+
+import cat.copernic.backendProjecte3.entities.Client;
 import cat.copernic.backendProjecte3.service.UserLogic;
 import cat.copernic.backendProjecte3.enums.UserRole;
 import cat.copernic.backendProjecte3.exceptions.AccesDenegatException;
+import java.time.LocalDate;
 import lombok.Data;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/auth")
@@ -58,4 +63,45 @@ public class AuthController {
         return ResponseEntity.ok().build();
     }
     
+    @PostMapping("/register")
+public ResponseEntity<?> register(
+        @RequestParam String nomComplet,
+        @RequestParam String dni,
+        @RequestParam(required = false) String adreca,
+        @RequestParam(required = false) String nacionalitat,
+        @RequestParam(required = false) String tipusLlicencia,
+        @RequestParam(required = false) String carnetConduir,
+        @RequestParam(required = false) String numeroTargetaCredit,
+        @RequestParam String email,
+        @RequestParam String password,
+        @RequestParam(required = false) MultipartFile fotoDocument,
+        @RequestParam(required = false) MultipartFile fotoLlicencia,
+        @RequestParam(required = false) MultipartFile fotoUsuari,
+        @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dataCaducitatDocument,
+        @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dataCaducitatLlicencia
+) {
+    try {
+        Client client = new Client();
+        client.setEmail(email);
+        client.setPassword(password);
+        client.setDni(dni);
+        client.setAdreca(adreca);
+        client.setNacionalitat(nacionalitat);
+        client.setTipusLlicencia(tipusLlicencia);
+        client.setCarnetConduir(carnetConduir);
+        client.setNumeroTargetaCredit(numeroTargetaCredit);
+        client.setDataCaducitatDocument(dataCaducitatDocument);
+        client.setDataCaducitatLlicencia(dataCaducitatLlicencia);
+
+        if (fotoDocument != null) client.setFotoDocument(fotoDocument.getBytes());
+        if (fotoLlicencia != null) client.setFotoLlicencia(fotoLlicencia.getBytes());
+        if (fotoUsuari != null) client.setFotoUsuari(fotoUsuari.getBytes());
+
+        userLogic.saveClient(client);
+
+        return ResponseEntity.ok("Usuari registrat correctament");
+    } catch (Exception e) {
+        return ResponseEntity.badRequest().body("Error al registrar: " + e.getMessage());
+    }
+}
 }
