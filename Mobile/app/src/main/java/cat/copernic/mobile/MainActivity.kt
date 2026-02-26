@@ -11,7 +11,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -22,18 +21,17 @@ import cat.copernic.mobile.core.session.SessionManager
 import cat.copernic.mobile.features.auth.data.api.AuthApi
 import cat.copernic.mobile.features.auth.data.repository.AuthRepositoryImpl
 import cat.copernic.mobile.features.auth.ui.LoginViewModel
-import cat.copernic.mobile.features.reservation.ui.screens.LlistatReservesScreen
-import cat.copernic.mobile.features.vehicles.ui.VehicleListScreen  // Import per a vehicles
-import cat.copernic.mobile.model.Reserva
-import cat.copernic.mobile.model.Vehicle
-import java.math.BigDecimal
-import java.time.LocalDate
+import cat.copernic.mobile.features.vehicles.ui.VehicleDetailScreen
+import cat.copernic.mobile.features.vehicles.ui.VehicleListScreen
 
 // Rutes per a la navegació
 object AppRoutes {
     const val HOME = "home"
     const val VEHICLE_LIST = "vehicle_list"
+    const val VEHICLE_DETAIL = "vehicle_detail/{vehicleId}"
     const val AUTH_GRAPH = "auth_graph"
+
+    fun vehicleDetail(vehicleId: String) = "vehicle_detail/$vehicleId"
 }
 
 class MainActivity : ComponentActivity() {
@@ -53,26 +51,6 @@ class MainActivity : ComponentActivity() {
         val authApi = retrofit.create(AuthApi::class.java)
         val authRepository = AuthRepositoryImpl(authApi)
         val loginViewModel = LoginViewModel(authRepository, sessionManager)
-
-        // Datos de prueba para reservas (comentados per no utilitzar-los ara)
-        /*
-        val llistaDeProba = listOf(
-            Reserva(
-                idReserva = 51L,
-                dataInici = LocalDate.now(),
-                dataFi = LocalDate.now().plusDays(5),
-                importTotal = BigDecimal("250.00"),
-                vehicle = Vehicle(matricula = "1234-ABC", motor = "Híbrid", nom = "Toyota Corolla", color = "Blanc")
-            ),
-            Reserva(
-                idReserva = 52L,
-                dataInici = LocalDate.now(),
-                dataFi = LocalDate.now().plusDays(4),
-                importTotal = BigDecimal("200.00"),
-                vehicle = Vehicle(matricula = "1234-ABC", motor = "Híbrid", nom = "Peugeot", color = "Blanc")
-            )
-        )
-        */
 
         setContent {
             MaterialTheme {
@@ -98,10 +76,20 @@ class MainActivity : ComponentActivity() {
                     composable(AppRoutes.VEHICLE_LIST) {
                         VehicleListScreen(
                             onVehicleClick = { vehicleId ->
-                                // Per ara només mostrem per consola
-                                println("Vehicle seleccionat: $vehicleId")
-                                // Aquí després navegarem al detall
+                                // Navega al detall amb l'ID del vehicle
+                                navController.navigate(AppRoutes.vehicleDetail(vehicleId))
                             },
+                            onBackPressed = {
+                                navController.popBackStack()
+                            }
+                        )
+                    }
+
+                    // Pantalla de detall de vehicle
+                    composable(AppRoutes.VEHICLE_DETAIL) { backStackEntry ->
+                        val vehicleId = backStackEntry.arguments?.getString("vehicleId") ?: ""
+                        VehicleDetailScreen(
+                            vehicleId = vehicleId,
                             onBackPressed = {
                                 navController.popBackStack()
                             }

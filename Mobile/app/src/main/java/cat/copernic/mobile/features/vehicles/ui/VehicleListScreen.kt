@@ -1,12 +1,8 @@
 package cat.copernic.mobile.features.vehicles.ui
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Sort
@@ -17,21 +13,14 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import cat.copernic.mobile.R
+import cat.copernic.mobile.core.components.DateRangeSelector
+import cat.copernic.mobile.core.components.VehicleCard
 import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
-import cat.copernic.mobile.model.Vehicle
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import java.util.concurrent.TimeUnit
 
 /**
  * VEHICLE LIST SCREEN
@@ -52,7 +41,6 @@ fun VehicleListScreen(
     modifier: Modifier = Modifier,
     viewModel: VehicleViewModel = viewModel()
 ) {
-
     // Collect UI state from ViewModel (loading, vehicles, error)
     val uiState by viewModel.uiState.collectAsState()
 
@@ -65,6 +53,10 @@ fun VehicleListScreen(
     // Date range state for availability filtering
     var startDate by remember { mutableStateOf(LocalDate.now()) }  // Default start date is today
     var endDate by remember { mutableStateOf(LocalDate.now().plusDays(3)) }  // Default end date is today+3
+
+    // Date constraints
+    val minDate = LocalDate.now()                  // Cannot select past dates
+    val maxDate = LocalDate.now().plusMonths(1)    // Max 1 month in advance
 
     // Date formatter for display (dd/MM/yyyy format)
     val dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
@@ -94,8 +86,10 @@ fun VehicleListScreen(
                         onClick = { viewModel.toggleSortOrder() },  // Toggle sort order when clicked
                         label = { Text(if (isAscending) "Price ↑" else "Price ↓") },  // Show current sort direction
                         leadingIcon = {
-                            Icon(Icons.AutoMirrored.Filled.Sort,
-                                contentDescription = "Sort vehicles")
+                            Icon(
+                                Icons.AutoMirrored.Filled.Sort,
+                                contentDescription = "Sort vehicles"
+                            )
                         }
                     )
                 }
@@ -115,7 +109,9 @@ fun VehicleListScreen(
                 onStartDateChange = { startDate = it },  // Update start date when changed
                 onEndDateChange = { endDate = it },      // Update end date when changed
                 dateFormatter = dateFormatter,
-                modifier = Modifier.padding(16.dp)       // Add padding around the selector
+                minDate = minDate,                        // Pass min date constraint
+                maxDate = maxDate,                        // Pass max date constraint
+                modifier = Modifier.padding(16.dp)        // Add padding around the selector
             )
 
             // Handle different UI states
@@ -219,351 +215,5 @@ fun VehicleListScreen(
                 }
             }
         }
-    }
-}
-
-/**
- * VEHICLE CARD COMPONENT
- * Shows vehicle image, specs, license plate, and hourly price.
- * Used inside the vehicle list.
- *
- * @param vehicle Vehicle domain model.
- * @param onClick Called when card is pressed.
- * @param modifier UI modifier.
- */
-@Composable
-fun VehicleCard(
-    vehicle: Vehicle,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Card(
-        onClick = onClick,  // Entire card is clickable
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),  // Rounded corners for modern look
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)  // Subtle shadow
-    ) {
-        Column {
-            // Vehicle image at top of card
-            Image(
-                painter = painterResource(id = R.drawable.toyota_corolla),  // TODO: Replace with dynamic image loading
-                contentDescription = "Vehicle photo",
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(180.dp)
-                    .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)),  // Rounded only top corners
-                contentScale = ContentScale.Crop  // Crop image to fill space
-            )
-
-            // Vehicle information section
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f))  // Semi-transparent background
-                    .padding(16.dp)
-            ) {
-                // Brand and model (truncated if too long)
-                Text(
-                    text = "${vehicle.marca} ${vehicle.model}",
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis  // Add ... if too long
-                )
-
-                Spacer(Modifier.height(8.dp))
-
-                // License plate with colored background
-                Surface(
-                    shape = RoundedCornerShape(10.dp),
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)  // Light primary color
-                ) {
-                    Text(
-                        text = vehicle.matricula,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                }
-
-                Spacer(Modifier.height(12.dp))
-
-                // Vehicle specifications row (3 columns)
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    // Engine information column
-                    Column {
-                        Text("Engine", style = MaterialTheme.typography.labelSmall)
-                        Text(
-                            vehicle.motor,
-                            style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                    // Vehicle name column
-                    Column {
-                        Text("Name", style = MaterialTheme.typography.labelSmall)
-                        Text(
-                            vehicle.nom,
-                            style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                    // Power information column
-                    Column {
-                        Text("Power", style = MaterialTheme.typography.labelSmall)
-                        Text(
-                            "${vehicle.potencia} HP",
-                            style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
-
-                Spacer(Modifier.height(16.dp))
-
-                // Price and action button row
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    // Hourly price (large and prominent)
-                    Text(
-                        text = "${vehicle.preuHora} €/h",
-                        fontSize = 28.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-
-                    // View details button
-                    Button(
-                        onClick = onClick,
-                        modifier = Modifier.height(48.dp),
-                        shape = RoundedCornerShape(15.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.primary
-                        )
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = "View Details",
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 16.sp
-                            )
-                            Spacer(Modifier.width(6.dp))
-                            // Right arrow indicator
-                            Text("›", fontSize = 24.sp)
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-/**
- * DATE RANGE SELECTOR COMPONENT
- * Allows user to select start and end dates for availability check.
- */
-@Suppress("UnusedPrivateProperty")
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun DateRangeSelector(
-    startDate: LocalDate,
-    endDate: LocalDate,
-    onStartDateChange: (LocalDate) -> Unit,
-    onEndDateChange: (LocalDate) -> Unit,
-    dateFormatter: DateTimeFormatter,
-    modifier: Modifier = Modifier
-) {
-    // State for showing/hiding date picker dialogs
-    var showStartPicker by remember { mutableStateOf(false) }
-    var showEndPicker by remember { mutableStateOf(false) }
-
-    // Container card for the date selector
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant
-        )
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp)
-        ) {
-            // Section title
-            Text(
-                text = "Select rental period",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold
-            )
-
-            Spacer(Modifier.height(12.dp))
-
-            // Start date selector row
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { showStartPicker = true }  // Open start date picker when clicked
-                    .padding(vertical = 8.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        Icons.Default.CalendarToday,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        text = "From:",
-                        style = MaterialTheme.typography.bodyLarge
-                    )
-                }
-                Surface(
-                    shape = RoundedCornerShape(8.dp),
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)
-                ) {
-                    Text(
-                        text = startDate.format(dateFormatter),
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                }
-            }
-
-            // End date selector row
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { showEndPicker = true }  // Open end date picker when clicked
-                    .padding(vertical = 8.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        Icons.Default.CalendarToday,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        text = "To:",
-                        style = MaterialTheme.typography.bodyLarge
-                    )
-                }
-                Surface(
-                    shape = RoundedCornerShape(8.dp),
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)
-                ) {
-                    Text(
-                        text = endDate.format(dateFormatter),
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                }
-            }
-        }
-    }
-
-    // Start Date Picker Dialog
-    if (showStartPicker) {
-        DatePickerDialog(
-            onDismissRequest = { showStartPicker = false },  // Close dialog without selecting
-            onDateSelected = { selectedDate ->
-                selectedDate?.let {
-                    onStartDateChange(it)  // Update start date with selected date
-                }
-                showStartPicker = false  // Close dialog after selection
-            }
-        )
-    }
-
-    // End Date Picker Dialog
-    if (showEndPicker) {
-        DatePickerDialog(
-            onDismissRequest = { showEndPicker = false },
-            onDateSelected = { selectedDate ->
-                selectedDate?.let {
-                    // Ensure end date is not before start date
-                    if (it.isBefore(startDate)) {
-                        // If selected date is before start date, set to start date + 1 day
-                        onEndDateChange(startDate.plusDays(1))
-                    } else {
-                        onEndDateChange(it)  // Valid date, update normally
-                    }
-                }
-                showEndPicker = false
-            }
-        )
-    }
-}
-
-/**
- * DATE PICKER DIALOG COMPONENT
- * Shows a material date picker for selecting a date.
- */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun DatePickerDialog(
-    onDismissRequest: () -> Unit,
-    onDateSelected: (LocalDate?) -> Unit
-) {
-    // State for the date picker
-    val datePickerState = rememberDatePickerState()
-
-    // Material 3 Date Picker Dialog
-    androidx.compose.material3.DatePickerDialog(
-        onDismissRequest = onDismissRequest,
-        confirmButton = {
-            TextButton(
-                onClick = {
-                    // Convert selected milliseconds to LocalDate
-                    datePickerState.selectedDateMillis?.let { millis ->
-                        val selectedDate = LocalDate.ofEpochDay(
-                            TimeUnit.MILLISECONDS.toDays(millis)  // Convert ms to days since epoch
-                        )
-                        onDateSelected(selectedDate)
-                    } ?: onDateSelected(null)  // No date selected
-                }
-            ) {
-                Text("OK")
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismissRequest) {
-                Text("Cancel")
-            }
-        }
-    ) {
-        // The actual date picker UI
-        DatePicker(state = datePickerState)
-    }
-}
-
-/**
- * PREVIEW FUNCTION
- * Shows a preview inside Android Studio without running the app.
- */
-@Preview(showBackground = true)
-@Composable
-fun VehicleListScreenPreview() {
-    MaterialTheme {
-        VehicleListScreen(
-            onVehicleClick = {},
-            onBackPressed = {}
-        )
     }
 }
