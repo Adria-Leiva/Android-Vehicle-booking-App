@@ -196,7 +196,7 @@ Board final del Sprint.
 image::img/Ruben_Sprint2Final.png[Board final,800]
 
 == Adrià 
-image::img/Issue_board_final_sprint1.png[Board final,600]
+image::img/Captura_de_pantalla_final_sprint_2.png[Board final,600]
 
 == Ángel
 image::img/issues_angel_final_sprint2.png[Board final,600]
@@ -308,10 +308,10 @@ image::img/issues_angel_final_sprint2.png[Board final,600]
 |3h
 
 |Adrià
-|x
-|x
-|x
-|xh
+|Acabar d'ordenar el codi a on toca i comprobar que funciona com abans.
+|Intentar implementar que retrofit retorni les reserves de la base de dades + ordenar llistat
+|Entendre el retrofit m'ha costat més del que tocaria respectant l'arquitectura.
+|3h
 
 |Ángel
 |Pantalla llistar i gran part de les altres pantalles fetes.
@@ -337,10 +337,10 @@ image::img/issues_angel_final_sprint2.png[Board final,600]
 |3h/1h
 
 |Adrià
-|x
-|x
-|x
-|xh
+|Intentar implementar que retrofit retorni les reserves de la base de dades + ordenar llistat
+|He acondeguit ordenar les reserves.
+|No he aconseguit acabar el demanar les reserves en funcio del email logged
+|4h
 
 |Ángel
 |Totes les pantalles fetes en diferents classes.
