@@ -1,52 +1,47 @@
 package cat.copernic.mobile.features.auth.ui
 
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import cat.copernic.mobile.core.session.SessionManager
-import cat.copernic.mobile.features.auth.domain.AuthRepository
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
+import cat.copernic.mobile.features.auth.data.repository.AuthRepositoryImpl
 import kotlinx.coroutines.launch
 
+sealed class LoginState {
+    object Idle : LoginState()
+    object Loading : LoginState()
+    object Success : LoginState()
+    data class Error(val message: String) : LoginState()
+}
+
 class LoginViewModel(
-    private val repository: AuthRepository,
-    private val sessionManager: SessionManager
+    private val repository: AuthRepositoryImpl
 ) : ViewModel() {
 
-    private val _loginState = MutableStateFlow(false)
-    val loginState: StateFlow<Boolean> = _loginState
+    var loginState = mutableStateOf<LoginState>(LoginState.Idle)
+        private set
 
-    private val _errorMessage = MutableStateFlow<String?>(null)
-    val errorMessage: StateFlow<String?> = _errorMessage
+    // Datos del usuario logueado
+    var loggedUserEmail = mutableStateOf<String?>(null)
+        private set
 
+    // Función de login simple (sin tokens)
     fun login(email: String, password: String) {
+        loginState.value = LoginState.Loading
         viewModelScope.launch {
             try {
-                val response = repository.login(email, password)
-                if (response.isSuccessful) {
-                    response.body()?.token?.let { token ->
-                        sessionManager.saveToken(token)
-                    }
-                    _loginState.value = true
-                    _errorMessage.value = null
-                } else {
-                    val errorMsg = response.errorBody()?.string() ?: "Error desconocido"
-                    _errorMessage.value = errorMsg
-                    _loginState.value = false
-                }
+                val role = repository.login(email, password) // backend devuelve role
+                loggedUserEmail.value = email
+                loginState.value = LoginState.Success
             } catch (e: Exception) {
-                _errorMessage.value = e.message ?: "Error desconocido"
-                _loginState.value = false
+                loginState.value = LoginState.Error(e.message ?: "Error en login")
             }
         }
     }
 
+    // Función de logout simple
     fun logout() {
-        sessionManager.clearToken()
-        _loginState.value = false
-        _errorMessage.value = null
-    }
-    fun clearErrorMessage() {
-        _errorMessage.value = null
+        // Limpiar estado
+        loggedUserEmail.value = null
+        loginState.value = LoginState.Idle
     }
 }

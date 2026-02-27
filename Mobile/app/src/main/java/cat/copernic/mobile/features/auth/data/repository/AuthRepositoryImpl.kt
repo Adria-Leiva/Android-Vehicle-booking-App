@@ -1,22 +1,69 @@
 package cat.copernic.mobile.features.auth.data.repository
 
 import cat.copernic.mobile.features.auth.data.api.AuthApi
-import cat.copernic.mobile.features.auth.domain.AuthRepository
 import cat.copernic.mobile.features.auth.domain.LoginRequest
-import cat.copernic.mobile.features.auth.domain.LoginResponse
 import retrofit2.Response
-import javax.inject.Inject
+import cat.copernic.mobile.core.utils.MultipartHelper
+import java.io.File
 
-class AuthRepositoryImpl @Inject constructor(
+class AuthRepositoryImpl(
     private val api: AuthApi
-) : AuthRepository {
+) {
 
-    override suspend fun login(email: String, password: String): Response<LoginResponse> {
-        val request = LoginRequest(email, password)
-        return api.login(request)
+    // ================= LOGIN =================
+    suspend fun login(email: String, password: String): String {
+
+        val response = api.login(LoginRequest(email, password))
+
+        if (response.isSuccessful) {
+            return response.body()?.role ?: "NONE"
+        } else {
+            throw Exception("Login incorrecto")
+        }
     }
 
-    override suspend fun logout(): Response<Unit> {
+    // ================= REGISTER =================
+    suspend fun register(
+        nomComplet: String,
+        dni: String,
+        dataCaducitatDocument: String,
+        tipusLlicencia: String,
+        dataCaducitatLlicencia: String,
+        numeroTargetaCredit: String,
+        adreca: String,
+        nacionalitat: String,
+        email: String,
+        password: String,
+        fotoDocument: File?,
+        fotoLlicencia: File?,
+        fotoUsuari: File?
+    ): Result<Unit> {
+        return try {
+            val response = api.register(
+                nomComplet = MultipartHelper.createRequestBody(nomComplet),
+                dni = MultipartHelper.createRequestBody(dni),
+                dataCaducitatDocument = MultipartHelper.createRequestBody(dataCaducitatDocument),
+                tipusLlicencia = MultipartHelper.createRequestBody(tipusLlicencia),
+                dataCaducitatLlicencia = MultipartHelper.createRequestBody(dataCaducitatLlicencia),
+                numeroTargetaCredit = MultipartHelper.createRequestBody(numeroTargetaCredit),
+                adreca = MultipartHelper.createRequestBody(adreca),
+                nacionalitat = MultipartHelper.createRequestBody(nacionalitat),
+                email = MultipartHelper.createRequestBody(email),
+                password = MultipartHelper.createRequestBody(password),
+                fotoDocument = MultipartHelper.createFilePart("fotoDocument", fotoDocument),
+                fotoLlicencia = MultipartHelper.createFilePart("fotoLlicencia", fotoLlicencia),
+                fotoUsuari = MultipartHelper.createFilePart("fotoUsuari", fotoUsuari)
+            )
+
+            if (response.isSuccessful) Result.success(Unit)
+            else Result.failure(Exception("Error en registro: ${response.code()}"))
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+
+    suspend fun logout(): Response<Unit> {
         return api.logout()
     }
 }
