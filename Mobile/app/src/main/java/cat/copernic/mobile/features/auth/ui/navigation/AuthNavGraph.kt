@@ -13,7 +13,7 @@ import cat.copernic.mobile.features.auth.ui.LoginViewModel
 import cat.copernic.mobile.features.auth.ui.RegisterScreen
 import cat.copernic.mobile.features.auth.ui.RegisterViewModel
 
-// AUTH ROUTES
+// ----------------- AUTH ROUTES -----------------
 object AuthRoutes {
     const val LOGIN = "login"
     const val REGISTER = "register"
