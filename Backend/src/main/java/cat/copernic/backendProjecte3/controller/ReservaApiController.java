@@ -1,0 +1,30 @@
+package cat.copernic.backendProjecte3.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import cat.copernic.backendProjecte3.entities.Reserva;
+import cat.copernic.backendProjecte3.service.ReservaService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+
+@RestController
+@RequestMapping("/reserves")
+public class ReservaApiController {
+
+    @Autowired
+    private ReservaService reservaService;
+
+    @GetMapping("/all")
+    public ResponseEntity<List<Reserva>> findAll() {
+        List<Reserva> reserves = reservaService.obtenirTotes();
+        return ResponseEntity.ok(reserves);
+    }
+
+    
+}

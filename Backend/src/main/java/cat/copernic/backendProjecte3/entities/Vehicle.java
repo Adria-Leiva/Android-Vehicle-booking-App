@@ -53,6 +53,7 @@ public class Vehicle {
 
     private String rutaDocumentacioPrivada;
 
+    
     @OneToMany(mappedBy = "vehicle")
     @JsonIgnore
     private List<Reserva> reservas = new ArrayList<>();
