@@ -2,7 +2,6 @@
 
 package cat.copernic.mobile.features.auth.ui
 
-import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -10,38 +9,15 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
@@ -58,7 +34,8 @@ import java.util.Locale
 @Composable
 fun RegisterScreen(
     navController: NavController,
-    viewModel: RegisterViewModel
+    viewModel: RegisterViewModel,
+    onBackToLogin: () -> Unit  // <-- botón volver al login
 ) {
     val scrollState = rememberScrollState()
     val context = LocalContext.current
@@ -79,9 +56,9 @@ fun RegisterScreen(
     var passwordVisible by remember { mutableStateOf(false) }
 
     // Fotos
-    var fotoDocUri by remember { mutableStateOf<Uri?>(null) }
-    var fotoLlicenciaUri by remember { mutableStateOf<Uri?>(null) }
-    var fotoUsuariUri by remember { mutableStateOf<Uri?>(null) }
+    var fotoDocUri by remember { mutableStateOf<android.net.Uri?>(null) }
+    var fotoLlicenciaUri by remember { mutableStateOf<android.net.Uri?>(null) }
+    var fotoUsuariUri by remember { mutableStateOf<android.net.Uri?>(null) }
 
     // Estados
     var errorMsg by remember { mutableStateOf<String?>(null) }
@@ -160,6 +137,7 @@ fun RegisterScreen(
         )
 
         Spacer(Modifier.height(16.dp))
+
         // Fotos
         Row {
             Box(Modifier.size(80.dp).clickable { launcherDoc.launch("image/*") }) {
@@ -205,6 +183,11 @@ fun RegisterScreen(
             Text("Registrar")
         }
 
+        Spacer(Modifier.height(8.dp))
+        Button(onClick = onBackToLogin) {
+            Text("Volver al Login")
+        }
+
         errorMsg?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         if (loading) CircularProgressIndicator()
     }
@@ -216,9 +199,7 @@ fun NacionalitatDropdown(
     onNacionalitatSelected: (String) -> Unit
 ) {
     val paisos = remember {
-        Locale.getISOCountries().map { code ->
-            Locale("", code).displayCountry
-        }.sorted()
+        Locale.getISOCountries().map { code -> Locale("", code).displayCountry }.sorted()
     }
 
     var expanded by remember { mutableStateOf(false) }
