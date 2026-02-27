@@ -24,7 +24,7 @@ class LoginViewModel(
     var loggedUserEmail = mutableStateOf<String?>(null)
         private set
 
-    // Función de login simple (sin tokens)
+    // Función de login simple
     fun login(email: String, password: String) {
         loginState.value = LoginState.Loading
         viewModelScope.launch {

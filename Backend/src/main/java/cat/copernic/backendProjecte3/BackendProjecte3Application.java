@@ -5,7 +5,7 @@ import cat.copernic.backendProjecte3.entities.Client;
 import cat.copernic.backendProjecte3.entities.Reserva;
 import cat.copernic.backendProjecte3.entities.Vehicle;
 import cat.copernic.backendProjecte3.enums.Reputacio;
-//import cat.copernic.backendProjecte3.enums.TipusVehicle;
+import cat.copernic.backendProjecte3.enums.TipusVehicle;
 import cat.copernic.backendProjecte3.enums.UserRole;
 import cat.copernic.backendProjecte3.repository.ClientRepository;
 import cat.copernic.backendProjecte3.repository.ReservaRepository;
@@ -53,11 +53,11 @@ public class BackendProjecte3Application implements CommandLineRunner{
         System.out.println("Inserint dades de prova...");
 
         try {            
-            /*Client clientVip = crearClientExemple();
+            Client clientVip = crearClientExemple();
             
             Vehicle cotxeElectring = crearVehicleExemple();
             
-            crearReservaExemple(clientVip, cotxeElectring);*/
+            crearReservaExemple(clientVip, cotxeElectring);
 
             System.out.println("Dades inserides correctament.");
         } catch (Exception e) {
@@ -75,7 +75,7 @@ public class BackendProjecte3Application implements CommandLineRunner{
         return clientRepo.save(c);
     }
     
-    /*private Vehicle crearVehicleExemple() {
+    private Vehicle crearVehicleExemple() {
         Vehicle v = new Vehicle();
         v.setMatricula("9988GTI");
         v.setTipusVehicle(TipusVehicle.COTXE);
@@ -83,7 +83,7 @@ public class BackendProjecte3Application implements CommandLineRunner{
         v.setPreuHora(new BigDecimal("25.00"));
         v.setFiancaEstandard(new BigDecimal("400.00"));
         return vehicleRepo.save(v);
-    }*/
+    }
 
     private void crearReservaExemple(Client c, Vehicle v) {
         Reserva r = new Reserva();
