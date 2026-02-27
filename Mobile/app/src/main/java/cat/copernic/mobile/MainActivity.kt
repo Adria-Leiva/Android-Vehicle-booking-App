@@ -107,7 +107,7 @@ fun AppContent() {
                 onBack = { navController.navigate(AppRoutes.LOGIN) },
                 onLogout = { loginViewModel.logout() // Limpiar datos del usuario
                     navController.navigate(AppRoutes.HOME) {
-                        ->
+                        
                         popUpTo(AppRoutes.HOME) { inclusive = true } // Limpia backstack
                     }
                 }
