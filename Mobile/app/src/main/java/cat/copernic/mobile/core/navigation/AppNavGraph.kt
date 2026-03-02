@@ -9,6 +9,8 @@ import cat.copernic.mobile.features.auth.ui.ForgotPasswordScreen
 import cat.copernic.mobile.features.auth.ui.LoginViewModel
 import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 import cat.copernic.mobile.features.profile.ui.EditProfileScreen
+import cat.copernic.mobile.features.vehicles.ui.VehicleDetailScreen
+import cat.copernic.mobile.features.vehicles.ui.VehicleListScreen
 import cat.copernic.mobile.main.screens.HomeScreen
 
 /**
@@ -67,6 +69,29 @@ fun AppNavGraph(
                         popUpTo(0) { inclusive = true }
                     }
                 }
+            )
+        }
+
+        // ------------------- VEHICLE LIST SCREEN -------------------
+        // Shows the list of available vehicles
+        composable(AppRoutes.VEHICLE_LIST) {
+            VehicleListScreen(
+                viewModel = vehicleViewModel,
+                onVehicleClick = { id ->
+                    navController.navigate(AppRoutes.vehicleDetail(id))
+                },
+                onBackPressed = { navController.popBackStack() }
+            )
+        }
+
+        // ------------------- VEHICLE DETAIL SCREEN -------------------
+        // Shows detailed information about a specific vehicle
+        composable(AppRoutes.VEHICLE_DETAIL) { backStackEntry ->
+            val id = backStackEntry.arguments?.getString("id") ?: ""
+            VehicleDetailScreen(
+                vehicleId = id,
+                viewModel = vehicleViewModel,
+                onBackPressed = { navController.popBackStack() }
             )
         }
 
