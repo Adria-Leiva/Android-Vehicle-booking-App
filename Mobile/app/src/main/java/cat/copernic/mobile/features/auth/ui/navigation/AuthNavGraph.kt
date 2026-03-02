@@ -20,7 +20,6 @@ object AuthRoutes {
     const val FORGOT_PASSWORD = "forgot_password"
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun AuthNavGraph(
     navController: NavHostController,
@@ -49,7 +48,7 @@ fun AuthNavGraph(
         }
 
         // ----------------- REGISTER -----------------
-        composable(AuthRoutes.REGISTER) {
+        /*composable(AuthRoutes.REGISTER) {
             val viewModel: RegisterViewModel = viewModel()
             RegisterScreen(
                 navController = navController,
@@ -60,7 +59,7 @@ fun AuthNavGraph(
                     }
                 }
             )
-        }
+        }*/
 
         // ----------------- FORGOT PASSWORD -----------------
         composable(AuthRoutes.FORGOT_PASSWORD) {
