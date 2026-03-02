@@ -2,8 +2,8 @@ package cat.copernic.mobile.features.auth.data.repository
 
 import cat.copernic.mobile.features.auth.data.api.AuthApi
 import cat.copernic.mobile.features.auth.domain.LoginRequest
-import retrofit2.Response
 import cat.copernic.mobile.core.utils.MultipartHelper
+import retrofit2.Response
 import java.io.File
 
 class AuthRepositoryImpl(
@@ -12,9 +12,7 @@ class AuthRepositoryImpl(
 
     // ================= LOGIN =================
     suspend fun login(email: String, password: String): String {
-
         val response = api.login(LoginRequest(email, password))
-
         if (response.isSuccessful) {
             return response.body()?.role ?: "NONE"
         } else {
@@ -61,7 +59,6 @@ class AuthRepositoryImpl(
             Result.failure(e)
         }
     }
-
 
     suspend fun logout(): Response<Unit> {
         return api.logout()

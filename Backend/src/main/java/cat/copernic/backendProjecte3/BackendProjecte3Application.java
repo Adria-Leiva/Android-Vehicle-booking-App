@@ -66,14 +66,23 @@ public class BackendProjecte3Application implements CommandLineRunner{
     }
 
     private Client crearClientExemple() {
-        Client c = new Client();
-        c.setEmail("maria@test.com");
-        c.setPassword(PasswordHasher.encode("123456"));
-        c.setDni("44556677D");
-        c.setReputacio(Reputacio.PREMIUM);
-        c.setRol(UserRole.CLIENT);
-        return clientRepo.save(c);
-    }
+    Client c = new Client();
+    c.setNomComplet("Maria Fernandez Gutierrez");
+    c.setEmail("maria@test.com");
+    c.setPassword(PasswordHasher.encode("123456"));
+    c.setDni("44556677D");
+    c.setRol(UserRole.CLIENT);
+   
+    c.setAdreca("C/ Exemple, 12, Barcelona");
+    c.setNacionalitat("Espanyola");
+    c.setTipusLlicencia("B");
+    c.setDataCaducitatDocument(LocalDate.of(2030, 12, 31));
+    c.setDataCaducitatLlicencia(LocalDate.of(2032, 6, 30));
+    c.setNumeroTargetaCredit("1234567890123456");
+
+    return clientRepo.save(c);
+}
+
     
     private Vehicle crearVehicleExemple() {
         Vehicle v = new Vehicle();

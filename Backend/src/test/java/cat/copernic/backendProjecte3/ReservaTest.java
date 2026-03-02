@@ -158,7 +158,7 @@ public class ReservaTest {
                 vehicleTest.getMatricula(), 
                 LocalDate.now().plusDays(1), 
                 LocalDate.now().plusDays(3),
-                clientTest.getUsername()
+                clientTest.getEmail()
             );
         });
     }
@@ -192,7 +192,7 @@ public class ReservaTest {
                 vehicleTest.getMatricula(), 
                 LocalDate.now().plusDays(1), 
                 LocalDate.now().plusDays(3),
-                clientTest.getUsername()
+                clientTest.getEmail()
             );
         });
     }
@@ -225,7 +225,7 @@ public class ReservaTest {
                 vehicleTest.getMatricula(), 
                 LocalDate.now().plusDays(1), 
                 LocalDate.now().plusDays(3),
-                clientTest.getUsername()
+                clientTest.getEmail()
             );
         });
     }
@@ -242,11 +242,11 @@ public class ReservaTest {
                 vehicleTest.getMatricula(), 
                 LocalDate.now().plusDays(1), 
                 LocalDate.now().plusDays(3),
-                clientTest.getUsername()
+                clientTest.getEmail()
             );
             
             assertNotNull(resultat);
-            assertEquals(EMAIL_LOGIN, resultat.getClient().getUsername());
+            assertEquals(EMAIL_LOGIN, resultat.getClient().getEmail());
         
         });
 
@@ -263,7 +263,7 @@ public class ReservaTest {
                 vehicleTest.getMatricula(), 
                 LocalDate.now().plusDays(1), 
                 LocalDate.now().plusDays(3),
-                clientTest.getUsername()
+                clientTest.getEmail()
         );});
     } 
     
@@ -279,7 +279,7 @@ public class ReservaTest {
                 vehicleTest.getMatricula(), 
                 LocalDate.now().plusDays(1), 
                 LocalDate.now().plusDays(3),
-                clientTest.getUsername()
+                clientTest.getEmail()
             );
         });
     }
@@ -297,7 +297,7 @@ public class ReservaTest {
                 vehicleTest.getMatricula(), 
                 reservaTest.getDataFi().minusDays(1), 
                 reservaTest.getDataFi().plusDays(10),
-                clientTest.getUsername()
+                clientTest.getEmail()
         );});
     }
 }

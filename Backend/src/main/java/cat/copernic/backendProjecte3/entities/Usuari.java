@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package cat.copernic.backendProjecte3.entities;
+
 import cat.copernic.backendProjecte3.enums.UserRole;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -12,10 +13,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-
 
 /**
  *
@@ -24,55 +25,55 @@ import java.util.Objects;
 @Entity
 @Inheritance(strategy = InheritanceType.JOINED)
 @Table(name = "usuari")
-public class Usuari{
-    
+public class Usuari {
+
+    @NotBlank(message = "Nombre completo obligatorio")
+    @Column(length = 100, nullable = false)
+    private String nomComplet;
+
     @Id
-    @Column(length = 100)
+    @NotBlank(message = "Email obligatorio")
+    @Column(length = 100, nullable = false)
     private String email;
-    
-    @Column(nullable = false, length = 255)
+
+    @NotBlank(message = "Password obligatorio")
+    @Column(length = 255, nullable = false)
     private String password;
-    
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private UserRole rol = UserRole.NONE;
 
-    // Constructor con campos
+    public Usuari() {
+    }
+
     public Usuari(String email) {
         this.email = email;
     }
-    
-    public Usuari() {}
+
+    // Getters y setters comunes
+    public String getNomComplet() {
+        return nomComplet;
+    }
+
+    public void setNomComplet(String nomComplet) {
+        this.nomComplet = nomComplet;
+    }
+
+    public String getEmail() {
+        return email;
+    }
 
     public void setEmail(String email) {
         this.email = email;
     }
 
+    public String getPassword() {
+        return password;
+    }
+
     public void setPassword(String password) {
         this.password = password;
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(email);
-    }
-
-    
-    public List<UserRole> getAuthorities() {
-        
-        List<UserRole> roles = new ArrayList<>();
-        
-        roles.add(this.getRol());
-        
-        return roles;
-    }
-    
-    public String getPassword() {
-        return this.password;
-    }
-    
-    public String getUsername() {
-        return this.email;
     }
 
     public UserRole getRol() {
@@ -82,19 +83,30 @@ public class Usuari{
     public void setRol(UserRole rol) {
         this.rol = rol;
     }
-    
+
+    // equals y hashCode basados en email
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         Usuari usuari = (Usuari) o;
         return Objects.equals(email, usuari.email);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(email);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("Usuari{");
+        sb.append("Nom Complet=").append(nomComplet);
         sb.append("email=").append(email);
         sb.append(", password=").append(password);
         sb.append(", rol=").append(rol);

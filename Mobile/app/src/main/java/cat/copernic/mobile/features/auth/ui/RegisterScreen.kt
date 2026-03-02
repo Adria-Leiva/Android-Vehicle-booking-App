@@ -15,9 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -28,9 +26,13 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
 import androidx.navigation.NavController
 import org.json.JSONArray
 import java.io.File
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.regex.Pattern
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
@@ -41,13 +43,14 @@ fun RegisterScreen(
 ) {
     val scrollState = rememberScrollState()
     val context = LocalContext.current
+    val dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
 
     // Estados de los campos
     var nom by remember { mutableStateOf("") }
     var dni by remember { mutableStateOf("") }
-    var dataCaducitatDocument by remember { mutableStateOf("") }
+    var dataCaducitatDocument by remember { mutableStateOf<LocalDate?>(null) }
     var tipusLlicencia by remember { mutableStateOf("") }
-    var dataCaducitatLlicencia by remember { mutableStateOf("") }
+    var dataCaducitatLlicencia by remember { mutableStateOf<LocalDate?>(null) }
     var numeroTargetaCredit by remember { mutableStateOf("") }
     var adreca by remember { mutableStateOf("") }
     var nacionalitat by remember { mutableStateOf("") }
@@ -59,6 +62,10 @@ fun RegisterScreen(
     var fotoDocUri by remember { mutableStateOf<android.net.Uri?>(null) }
     var fotoLlicenciaUri by remember { mutableStateOf<android.net.Uri?>(null) }
     var fotoUsuariUri by remember { mutableStateOf<android.net.Uri?>(null) }
+
+    // Estados de DatePicker
+    var showDocPicker by remember { mutableStateOf(false) }
+    var showLicenciaPicker by remember { mutableStateOf(false) }
 
     // Estados generales
     var errorMsg by remember { mutableStateOf<String?>(null) }
@@ -97,53 +104,149 @@ fun RegisterScreen(
         Text("Register", style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(16.dp))
 
-        // Campos de texto
-
-        val fields = listOf(
-            Triple("Full Name", { value: String -> nom = value }, nom),
-            Triple("ID Number", { value: String -> dni = value }, dni),
-            Triple("Document Expiration Date", { value: String -> dataCaducitatDocument = value }, dataCaducitatDocument),
-            Triple("License Type", { value: String -> tipusLlicencia = value }, tipusLlicencia),
-            Triple("License Expiration Date", { value: String -> dataCaducitatLlicencia = value }, dataCaducitatLlicencia),
-            Triple("Credit Card Number", { value: String -> numeroTargetaCredit = value }, numeroTargetaCredit),
-            Triple("Address", { value: String -> adreca = value }, adreca),
-            Triple("Email", { value: String -> email = value }, email)
+        // --- Campos obligatorios ---
+        OutlinedTextField(
+            value = nom,
+            onValueChange = { nom = it },
+            label = { Text("Full Name*") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
         )
+        Spacer(Modifier.height(8.dp))
 
-        fields.forEach { (label, setter, value) ->
+        OutlinedTextField(
+            value = dni,
+            onValueChange = { dni = it },
+            label = { Text("ID Number*") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+            isError = !Pattern.matches("^[0-9]{8}[A-Za-z]$", dni) && dni.isNotEmpty()
+        )
+        Spacer(Modifier.height(8.dp))
+
+        // Fecha caducidad documento
+        OutlinedTextField(
+            value = dataCaducitatDocument?.format(dateFormatter) ?: "",
+            onValueChange = {},
+            readOnly = true,
+            label = { Text("Document Expiration Date*") },
+            trailingIcon = {
+                Icon(Icons.Default.CalendarToday, contentDescription = null, Modifier.clickable { showDocPicker = true })
+            },
+            modifier = Modifier.fillMaxWidth()
+        )
+        if (showDocPicker) {
+            ShowDatePicker(
+                initialDate = LocalDate.now(),
+                onDateSelected = { dataCaducitatDocument = it },
+                onDismissRequest = { showDocPicker = false }
+            )
+        }
+        Spacer(Modifier.height(8.dp))
+
+        // Dropdown licencia
+        val permisos = listOf("A1", "A2", "B", "C", "D", "E")
+        var expandedLicencia by remember { mutableStateOf(false) }
+        Box(modifier = Modifier.fillMaxWidth()) {
             OutlinedTextField(
-                value = value,
-                onValueChange = setter,
-                label = { Text(label) },
-                singleLine = true,
+                value = tipusLlicencia,
+                onValueChange = {},
+                readOnly = true,
+                label = { Text("License Type*") },
+                trailingIcon = {
+                    Icon(Icons.Default.ArrowDropDown, contentDescription = null, Modifier.clickable { expandedLicencia = !expandedLicencia })
+                },
                 modifier = Modifier.fillMaxWidth()
             )
-            Spacer(Modifier.height(8.dp))
+            DropdownMenu(
+                expanded = expandedLicencia,
+                onDismissRequest = { expandedLicencia = false },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                permisos.forEach { permiso ->
+                    DropdownMenuItem(
+                        text = { Text(permiso) },
+                        onClick = {
+                            tipusLlicencia = permiso
+                            expandedLicencia = false
+                        }
+                    )
+                }
+            }
         }
+        Spacer(Modifier.height(8.dp))
+
+        // Fecha caducidad licencia
+        OutlinedTextField(
+            value = dataCaducitatLlicencia?.format(dateFormatter) ?: "",
+            onValueChange = {},
+            readOnly = true,
+            label = { Text("License Expiration Date*") },
+            trailingIcon = {
+                Icon(Icons.Default.CalendarToday, contentDescription = null, Modifier.clickable { showLicenciaPicker = true })
+            },
+            modifier = Modifier.fillMaxWidth()
+        )
+        if (showLicenciaPicker) {
+            ShowDatePicker(
+                initialDate = LocalDate.now(),
+                onDateSelected = { dataCaducitatLlicencia = it },
+                onDismissRequest = { showLicenciaPicker = false }
+            )
+        }
+        Spacer(Modifier.height(8.dp))
+
+        OutlinedTextField(
+            value = numeroTargetaCredit,
+            onValueChange = { numeroTargetaCredit = it },
+            label = { Text("Credit Card Number*") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(Modifier.height(8.dp))
+
+        OutlinedTextField(
+            value = adreca,
+            onValueChange = { adreca = it },
+            label = { Text("Address*") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(Modifier.height(8.dp))
+
+        // Nacionalidad
+        NacionalitatDropdown(
+            nacionalitat = nacionalitat,
+            onNacionalitatSelected = { nacionalitat = it }
+        )
+        Spacer(Modifier.height(8.dp))
+
+        OutlinedTextField(
+            value = email,
+            onValueChange = { email = it },
+            label = { Text("Email*") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(Modifier.height(8.dp))
+
         // Password
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
-            label = { Text("Password") },
+            label = { Text("Password*") },
             singleLine = true,
             visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
             trailingIcon = {
                 IconButton(onClick = { passwordVisible = !passwordVisible }) {
                     Icon(
                         imageVector = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
-                        contentDescription = if (passwordVisible) "Hide" else "Show"
+                        contentDescription = null
                     )
                 }
             },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             modifier = Modifier.fillMaxWidth()
-        )
-        Spacer(Modifier.height(8.dp))
-
-        // Dropdown nacionalidad
-        NacionalitatDropdown(
-            nacionalitat = nacionalitat,
-            onNacionalitatSelected = { selected: String -> nacionalitat = selected }
         )
         Spacer(Modifier.height(16.dp))
 
@@ -174,12 +277,23 @@ fun RegisterScreen(
         // Botón registrar
         Button(
             onClick = {
+                // Validaciones obligatorias
+                if (
+                    nom.isBlank() || dni.isBlank() || !Pattern.matches("^[0-9]{8}[A-Za-z]$", dni) ||
+                    dataCaducitatDocument == null || tipusLlicencia.isBlank() || dataCaducitatLlicencia == null ||
+                    numeroTargetaCredit.isBlank() || adreca.isBlank() || nacionalitat.isBlank() ||
+                    email.isBlank() || password.isBlank()
+                ) {
+                    errorMsg = "Todos los campos obligatorios deben ser completados correctamente"
+                    return@Button
+                }
+
                 viewModel.register(
                     nom,
                     dni,
-                    dataCaducitatDocument,
+                    dataCaducitatDocument.toString(),
                     tipusLlicencia,
-                    dataCaducitatLlicencia,
+                    dataCaducitatLlicencia.toString(),
                     numeroTargetaCredit,
                     adreca,
                     nacionalitat,
@@ -195,19 +309,15 @@ fun RegisterScreen(
 
         Spacer(Modifier.height(8.dp))
 
-        // Botón volver al login
         Button(onClick = onBackToLogin, modifier = Modifier.fillMaxWidth()) { Text("Back to Login") }
 
         Spacer(Modifier.height(8.dp))
-
-        // Mensaje de error
         errorMsg?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-
         if (loading) CircularProgressIndicator()
     }
 }
 
-// Dropdown de nacionalidad
+// --- Dropdown Nacionalidad ---
 @Composable
 fun NacionalitatDropdown(
     nacionalitat: String,
@@ -220,14 +330,14 @@ fun NacionalitatDropdown(
     Box(modifier = Modifier.fillMaxWidth()) {
         OutlinedTextField(
             value = nacionalitat,
-            onValueChange = {}, // read-only
+            onValueChange = {},
             readOnly = true,
-            label = { Text("Nationality") },
+            label = { Text("Nationality*") },
             trailingIcon = {
                 Icon(
                     imageVector = Icons.Default.ArrowDropDown,
-                    contentDescription = "Dropdown",
-                    modifier = Modifier.clickable { expanded = !expanded }
+                    contentDescription = null,
+                    Modifier.clickable { expanded = !expanded }
                 )
             },
             modifier = Modifier.fillMaxWidth()
@@ -250,7 +360,8 @@ fun NacionalitatDropdown(
         }
     }
 }
-// Función para cargar países desde JSON
+
+// --- Cargar países desde JSON ---
 fun loadPaisesFromJson(context: Context): List<String> {
     return try {
         val inputStream = context.assets.open("paises.json")
@@ -260,5 +371,40 @@ fun loadPaisesFromJson(context: Context): List<String> {
     } catch (e: Exception) {
         e.printStackTrace()
         emptyList()
+    }
+}
+
+// --- DatePicker funcional ---
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ShowDatePicker(
+    initialDate: LocalDate = LocalDate.now(),
+    onDateSelected: (LocalDate) -> Unit,
+    onDismissRequest: () -> Unit
+) {
+    val pickerState = rememberDatePickerState(initialSelectedDateMillis = initialDate.toEpochDay() * 24*60*60*1000)
+    Dialog(onDismissRequest = onDismissRequest) {
+        Surface {
+            DatePicker(
+                state = pickerState,
+                title = { Text("Selecciona la fecha") }
+            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(8.dp),
+                horizontalArrangement = Arrangement.End
+            ) {
+                TextButton(onClick = onDismissRequest) { Text("Cancelar") }
+                TextButton(onClick = {
+                    val millis = pickerState.selectedDateMillis
+                    if (millis != null) {
+                        val date = LocalDate.ofEpochDay(millis / (24*60*60*1000))
+                        onDateSelected(date)
+                    }
+                    onDismissRequest()
+                }) { Text("Aceptar") }
+            }
+        }
     }
 }

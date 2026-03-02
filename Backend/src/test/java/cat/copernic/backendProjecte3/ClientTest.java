@@ -53,7 +53,6 @@ public class ClientTest {
         client.setAdreca("Carrer de l'Exemple, 123"); // Sense relació amb Localització
         client.setCarnetConduir("B");
         client.setNumeroTargetaCredit("1111-2222-3333-4444");
-        client.setReputacio(Reputacio.NORMAL);
         client.setRol(UserRole.CLIENT);
 
         String passwordEnClar = "secret123";
@@ -66,11 +65,11 @@ public class ClientTest {
         
         //verificacions
         assertNotNull(clientDesat);
-        assertEquals("nou.client@test.com", clientDesat.getUsername());
+        assertEquals("nou.client@test.com", clientDesat.getEmail());
         assertTrue(PasswordHasher.check("secret123", clientDesat.getPassword())); //password ha d'estar xifrat
         assertEquals("12345678Z", clientDesat.getDni());
         assertEquals("Carrer de l'Exemple, 123", clientDesat.getAdreca());
-        assertEquals(Reputacio.NORMAL, clientDesat.getReputacio());
+        
     }
 
     /**
