@@ -23,6 +23,7 @@ import cat.copernic.mobile.features.auth.data.repository.AuthRepositoryImpl
 import cat.copernic.mobile.features.auth.ui.*
 import cat.copernic.mobile.features.profile.ui.EditProfileScreen
 import cat.copernic.mobile.features.profile.ui.LogoutScreen
+import cat.copernic.mobile.features.reservation.ui.screens.LlistatReservesScreen
 import cat.copernic.mobile.features.vehicles.ui.VehicleDetailScreen
 import cat.copernic.mobile.features.vehicles.ui.VehicleListScreen
 
@@ -48,7 +49,8 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             MaterialTheme {
-                AppContent()
+                //AppContent()
+                LlistatReservesScreen()
             }
         }
     }

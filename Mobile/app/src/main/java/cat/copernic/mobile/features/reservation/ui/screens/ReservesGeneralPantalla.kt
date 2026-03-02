@@ -31,11 +31,8 @@ import java.util.Date
 // --- LA PANTALLA QUE USA EL VIEWMODEL ---
 @Composable
 fun LlistatReservesScreen(viewModel: ReservaViewModel = viewModel()) {
-    // Solo le pasamos los datos que necesita del ViewModel
-    LlistatReservesContent(
-        llistaReserves = viewModel.reservesList,
-        isLoading = viewModel.isLoading
-    )
+
+    LlistatReservesContent(viewModel.reservesList,viewModel.isLoading)
 }
 // --- LA PANTALLA "ESTÚPIDA" (Solo pinta lo que le llega) ---
 @OptIn(ExperimentalMaterial3Api::class)
@@ -61,12 +58,16 @@ fun LlistatReservesContent(
             TopAppBar(
                 title = { Text("My reservations") },
                 actions = {
-                    IconButton(onClick = { isAscending = !isAscending }) {
-                        Icon(
-                            imageVector = if (isAscending) Icons.Default.ArrowUpward else Icons.Default.ArrowDownward,
-                            contentDescription = "Sort"
-                        )
-                    }
+                    AssistChip(
+                        onClick = { isAscending = !isAscending }, // Cambia el orden al hacer click
+                        label = { Text(if (isAscending) "Date" else "Date") }, // Muestra la dirección actual
+                        leadingIcon = {
+                            Icon(
+                                imageVector = if (isAscending) Icons.Default.ArrowUpward else Icons.Default.ArrowDownward,
+                                contentDescription = "Sort reservations"
+                            )
+                        }
+                    )
                 }
             )
         }
@@ -97,8 +98,8 @@ fun LlistatReservesContent(
 fun LlistatReservesPreview() {
     // Creamos una lista "Mocada" (falsa) para la vista previa
     val datosFalsos = listOf(
-        Reserva(idReserva = 1L, importTotal = java.math.BigDecimal("100.0"), vehicle = Vehicle(matricula = "1234-ABC")),
-        Reserva(idReserva = 2L, importTotal = java.math.BigDecimal("250.0"), vehicle = Vehicle(matricula = "5678-DEF"))
+        Reserva(idReserva = 1L, importTotal = java.math.BigDecimal("100.0"), vehicle = Vehicle(matricula = "1234-ABC",nom="Toyota")),
+        Reserva(idReserva = 2L, importTotal = java.math.BigDecimal("250.0"), vehicle = Vehicle(matricula = "5678-DEF",nom="Skoda"))
     )
 
 
@@ -169,7 +170,7 @@ fun ItemReservaPreview() {
         dataInici = LocalDate.now(),
         dataFi = LocalDate.now().plusDays(2),
         importTotal = BigDecimal("120.00"),
-        vehicle = Vehicle(matricula = "1234-BBB", color = "Negre", motor = "Gasoil")
+        vehicle = Vehicle(matricula = "1234-BBB", color = "Negre", nom = "BMW")
     )
 
     MaterialTheme {
