@@ -9,18 +9,29 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import cat.copernic.mobile.core.navigation.AppRoutes
 
-// ----------------- BOTTOM NAVIGATION BAR -----------------
+/**
+ * ------------------- BOTTOM NAVIGATION BAR -------------------
+ * Bottom navigation component for the main sections of the app.
+ * Provides navigation between Vehicles, Reservations, and Profile screens.
+ *
+ * @param navController The navigation controller used to navigate between destinations
+ * @param currentRoute The currently active route to determine which tab is selected
+ */
 @Composable
 fun BottomNavigationBar(
     navController: NavHostController,
     currentRoute: String?
 ) {
     NavigationBar {
+        // ------------------- VEHICLES TAB -------------------
+        // Navigates to the vehicles list screen
         NavigationBarItem(
             selected = currentRoute == AppRoutes.VEHICLE_LIST,
             onClick = {
                 navController.navigate(AppRoutes.VEHICLE_LIST) {
+                    // Clear back stack up to this destination to avoid stacking
                     popUpTo(AppRoutes.VEHICLE_LIST) { inclusive = true }
+                    // Prevent multiple copies of the same destination
                     launchSingleTop = true
                 }
             },
@@ -28,6 +39,8 @@ fun BottomNavigationBar(
             label = { Text("Vehicles") }
         )
 
+        // ------------------- RESERVATIONS TAB -------------------
+        // Navigates to the reservations screen
         NavigationBarItem(
             selected = currentRoute == AppRoutes.RESERVATIONS,
             onClick = {
@@ -40,6 +53,8 @@ fun BottomNavigationBar(
             label = { Text("Reservations") }
         )
 
+        // ------------------- PROFILE TAB -------------------
+        // Navigates to the edit profile screen
         NavigationBarItem(
             selected = currentRoute == AppRoutes.EDIT_PROFILE,
             onClick = {

@@ -1,49 +1,83 @@
 package cat.copernic.mobile.main.screens
 
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import cat.copernic.mobile.core.components.BottomNavigationBar
+import cat.copernic.mobile.core.navigation.AppRoutes
+import cat.copernic.mobile.features.vehicles.ui.VehicleListScreen
+import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
+import cat.copernic.mobile.features.profile.ui.EditProfileScreen
+//import cat.copernic.mobile.features.reservation.ui.ReservationListScreen
+//import cat.copernic.mobile.features.reservation.ui.viewmodel.ReservationViewModel
 
+/**
+ * ------------------- HOME SCREEN -------------------
+ * Main screen with bottom navigation tabs.
+ * Hosts the bottom navigation bar and manages the navigation between different sections.
+ *
+ * @param navController Navigation controller for handling bottom tab navigation
+ * @param vehicleViewModel ViewModel for vehicle-related screens
+ * @param onLogout Callback function triggered when user logs out
+ */
 @Composable
 fun HomeScreen(
-    onLogout: () -> Unit,
-    onNavigateToVehicles: () -> Unit,
-    onNavigateToEditProfile: () -> Unit
+    navController: NavHostController,
+    vehicleViewModel: VehicleViewModel,
+    //reservationViewModel: ReservationViewModel, // Temporarily commented - will be added later
+    onLogout: () -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Button(
-            onClick = onNavigateToVehicles,
-            modifier = Modifier.fillMaxWidth().height(56.dp)
-        ) {
-            Text("Vehicles")
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
+
+    Scaffold(
+        bottomBar = {
+            BottomNavigationBar(
+                navController = navController,
+                currentRoute = currentRoute
+            )
         }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Button(
-            onClick = onNavigateToEditProfile,
-            modifier = Modifier.fillMaxWidth().height(56.dp)
+    ) { paddingValues ->
+        NavHost(
+            navController = navController,
+            startDestination = AppRoutes.VEHICLE_LIST,
+            modifier = Modifier.padding(paddingValues)
         ) {
-            Text("Edit Profile")
-        }
+            // ------------------- VEHICLES TAB -------------------
+            // Shows the list of available vehicles
+            composable(AppRoutes.VEHICLE_LIST) {
+                VehicleListScreen(
+                    viewModel = vehicleViewModel,
+                    onVehicleClick = { id ->
+                        navController.navigate(AppRoutes.vehicleDetail(id))
+                    },
+                    onBackPressed = { navController.popBackStack() }
+                )
+            }
 
-        Spacer(modifier = Modifier.height(16.dp))
+            // ------------------- RESERVATIONS TAB -------------------
+            /*composable(AppRoutes.RESERVATIONS) {
+                ReservationListScreen(
+                    viewModel = reservationViewModel,
+                    onCreateReservation = { /* Navigate to create reservation */ },
+                    onReservationClick = { id -> /* Navigate to reservation detail */ }
+                )
+            }*/
 
-        Button(
-            onClick = onLogout,
-            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
-            modifier = Modifier.fillMaxWidth().height(56.dp)
-        ) {
-            Text("Logout")
+            // ------------------- PROFILE TAB -------------------
+            // Shows the edit profile screen
+            composable(AppRoutes.EDIT_PROFILE) {
+                EditProfileScreen(
+                    onBack = { navController.popBackStack() },
+                    onLogout = onLogout
+                )
+            }
         }
     }
 }

@@ -13,40 +13,54 @@ import cat.copernic.mobile.features.auth.ui.RegisterViewModel
 import cat.copernic.mobile.features.vehicles.ui.VehicleListScreen
 import cat.copernic.mobile.features.vehicles.ui.VehicleDetailScreen
 import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
+//import cat.copernic.mobile.features.reservation.ui.viewmodel.ReservationViewModel
 import cat.copernic.mobile.features.profile.ui.EditProfileScreen
 import cat.copernic.mobile.main.screens.HomeScreen
 
+/**
+ * ------------------- APP NAVIGATION GRAPH -------------------
+ * Main navigation host that orchestrates all app screens.
+ * Receives ViewModels from MainActivity and passes them down to screens.
+ *
+ * @param navController The navigation controller for this graph
+ * @param loginViewModel ViewModel for login screen
+ * @param registerViewModel ViewModel for register screen
+ * @param vehicleViewModel ViewModel for vehicle screens
+ * -@param reservationViewModel ViewModel for reservation screens
+ */
 @Composable
 fun AppNavGraph(
     navController: NavHostController,
     loginViewModel: LoginViewModel,
     registerViewModel: RegisterViewModel,
-    vehicleViewModel: VehicleViewModel
+    vehicleViewModel: VehicleViewModel,
+    //reservationViewModel: ReservationViewModel
 ) {
     NavHost(
         navController = navController,
         startDestination = AppRoutes.LOGIN
     ) {
-        // ------------- AUTH -------------
-        authGraph(navController, loginViewModel, registerViewModel)
+        // ------------------- AUTH SECTION -------------------
+        authGraph(navController, loginViewModel/*, registerViewModel*/)
 
-        // ------------- HOME -------------
+        // ------------------- HOME SECTION -------------------
         composable(AppRoutes.HOME) {
             HomeScreen(
+                navController = navController,
+                vehicleViewModel = vehicleViewModel,
+                //reservationViewModel = reservationViewModel,
                 onLogout = {
                     navController.navigate(AppRoutes.LOGIN) {
                         popUpTo(0) { inclusive = true }
                     }
-                },
-                onNavigateToVehicles = { navController.navigate(AppRoutes.VEHICLE_LIST) },
-                onNavigateToEditProfile = { navController.navigate(AppRoutes.EDIT_PROFILE) }
+                }
             )
         }
 
-        // ------------- VEHICLES -------------
+        // ------------------- VEHICLES SECTION -------------------
         vehiclesGraph(navController, vehicleViewModel)
 
-        // ------------- PROFILE -------------
+        // ------------------- PROFILE SECTION -------------------
         composable(AppRoutes.EDIT_PROFILE) {
             EditProfileScreen(
                 onBack = { navController.popBackStack() },
@@ -60,13 +74,15 @@ fun AppNavGraph(
     }
 }
 
-// ------------- FUNCIONES AGRUPADORAS -------------
-
+// ------------------- AUTH GRAPH -------------------
+// Groups all authentication screens
 private fun NavGraphBuilder.authGraph(
     navController: NavHostController,
     loginViewModel: LoginViewModel,
-    registerViewModel: RegisterViewModel
+    //registerViewModel: RegisterViewModel
 ) {
+    // ------------------- LOGIN SCREEN -------------------
+    // First screen of the authentication flow
     composable(AppRoutes.LOGIN) {
         LoginScreen(
             viewModel = loginViewModel,
@@ -76,6 +92,8 @@ private fun NavGraphBuilder.authGraph(
         )
     }
 
+    // ------------------- REGISTER SCREEN -------------------
+    // Temporarily commented out - will be implemented later
     /*composable(AppRoutes.REGISTER) {
         RegisterScreen(
             navController = navController,
@@ -84,6 +102,8 @@ private fun NavGraphBuilder.authGraph(
         )
     }*/
 
+    // ------------------- FORGOT PASSWORD SCREEN -------------------
+    // Password recovery screen
     composable(AppRoutes.FORGOT_PASSWORD) {
         ForgotPasswordScreen(
             onBackToLogin = { navController.popBackStack() }
@@ -91,10 +111,14 @@ private fun NavGraphBuilder.authGraph(
     }
 }
 
+// ------------------- VEHICLES GRAPH -------------------
+// Groups all vehicle-related screens
 private fun NavGraphBuilder.vehiclesGraph(
     navController: NavHostController,
     viewModel: VehicleViewModel
 ) {
+    // ------------------- VEHICLE LIST SCREEN -------------------
+    // Shows a list of all available vehicles
     composable(AppRoutes.VEHICLE_LIST) {
         VehicleListScreen(
             viewModel = viewModel,
@@ -103,6 +127,8 @@ private fun NavGraphBuilder.vehiclesGraph(
         )
     }
 
+    // ------------------- VEHICLE DETAIL SCREEN -------------------
+    // Shows detailed information about a specific vehicle
     composable(AppRoutes.VEHICLE_DETAIL) { backStackEntry ->
         val id = backStackEntry.arguments?.getString("id") ?: ""
         VehicleDetailScreen(
