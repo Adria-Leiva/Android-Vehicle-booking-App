@@ -1,34 +1,49 @@
 package cat.copernic.mobile.main.screens
 
-import androidx.compose.material3.Scaffold
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.currentBackStackEntryAsState
-import cat.copernic.mobile.core.components.BottomNavigationBar
-import cat.copernic.mobile.core.navigation.BottomNavGraph
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 
-// ----------------- HOME SCREEN (with Bottom Navigation) -----------------
 @Composable
 fun HomeScreen(
-    navController: NavHostController,
-    onLogout: () -> Unit
+    onLogout: () -> Unit,
+    onNavigateToVehicles: () -> Unit,
+    onNavigateToEditProfile: () -> Unit
 ) {
-    val navBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = navBackStackEntry?.destination?.route
-
-    Scaffold(
-        bottomBar = {
-            BottomNavigationBar(
-                navController = navController,
-                currentRoute = currentRoute
-            )
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Button(
+            onClick = onNavigateToVehicles,
+            modifier = Modifier.fillMaxWidth().height(56.dp)
+        ) {
+            Text("Vehicles")
         }
-    ) { paddingValues ->
-        BottomNavGraph(
-            navController = navController,
-            paddingValues = paddingValues,
-            onLogout = onLogout
-        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(
+            onClick = onNavigateToEditProfile,
+            modifier = Modifier.fillMaxWidth().height(56.dp)
+        ) {
+            Text("Edit Profile")
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(
+            onClick = onLogout,
+            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+            modifier = Modifier.fillMaxWidth().height(56.dp)
+        ) {
+            Text("Logout")
+        }
     }
 }

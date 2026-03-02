@@ -17,10 +17,10 @@ fun BottomNavigationBar(
 ) {
     NavigationBar {
         NavigationBarItem(
-            selected = currentRoute == AppRoutes.VEHICLES,
+            selected = currentRoute == AppRoutes.VEHICLE_LIST,
             onClick = {
-                navController.navigate(AppRoutes.VEHICLES) {
-                    popUpTo(AppRoutes.VEHICLES) { inclusive = true }
+                navController.navigate(AppRoutes.VEHICLE_LIST) {
+                    popUpTo(AppRoutes.VEHICLE_LIST) { inclusive = true }
                     launchSingleTop = true
                 }
             },
@@ -41,10 +41,10 @@ fun BottomNavigationBar(
         )
 
         NavigationBarItem(
-            selected = currentRoute == AppRoutes.PROFILE,
+            selected = currentRoute == AppRoutes.EDIT_PROFILE,
             onClick = {
-                navController.navigate(AppRoutes.PROFILE) {
-                    popUpTo(AppRoutes.PROFILE) { inclusive = true }
+                navController.navigate(AppRoutes.EDIT_PROFILE) {
+                    popUpTo(AppRoutes.EDIT_PROFILE) { inclusive = true }
                     launchSingleTop = true
                 }
             },

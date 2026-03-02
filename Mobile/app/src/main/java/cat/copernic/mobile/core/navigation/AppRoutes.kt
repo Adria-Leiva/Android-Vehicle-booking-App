@@ -1,13 +1,22 @@
 package cat.copernic.mobile.core.navigation
 
-// ----------------- APP ROUTES -----------------
 object AppRoutes {
-    // Main destinations
-    const val HOME = "home"
-    const val AUTH = "auth"
+    // Auth
+    const val LOGIN = "login"
+    const val REGISTER = "register"
+    const val FORGOT_PASSWORD = "forgot"
 
-    // Feature destinations
-    const val VEHICLES = "vehicles"
+    // Home
+    const val HOME = "home"
+
+    // Vehicles
+    const val VEHICLE_LIST = "vehicles"
+    const val VEHICLE_DETAIL = "vehicle/{id}"
+    fun vehicleDetail(id: String) = "vehicle/$id"
+
     const val RESERVATIONS = "reservations"
+
+    // Profile
+    const val EDIT_PROFILE = "edit_profile"
     const val PROFILE = "profile"
 }
