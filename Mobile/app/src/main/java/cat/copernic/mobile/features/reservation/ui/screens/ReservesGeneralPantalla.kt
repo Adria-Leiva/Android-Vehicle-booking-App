@@ -13,34 +13,23 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.lifecycle.viewmodel.compose.viewModel
-import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
 import cat.copernic.mobile.model.Vehicle
 import java.math.BigDecimal
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Date
 
-// --- LA PANTALLA QUE USA EL VIEWMODEL ---
-@Composable
-fun LlistatReservesScreen(viewModel: ReservaViewModel = viewModel()) {
 
-    LlistatReservesContent(viewModel.reservesList,viewModel.isLoading)
-}
-// --- LA PANTALLA "ESTÚPIDA" (Solo pinta lo que le llega) ---
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LlistatReservesContent(
-    llistaReserves: List<Reserva>,
-    isLoading: Boolean
-) {
+fun LlistatReservesScreen(llistaReserves: List<Reserva>) {
+    // 1. Creamos un estado para recordar si el orden es ascendente o descendente
     var isAscending by remember { mutableStateOf(true) }
 
     // 2. Ordenamos la lista basándonos en ese estado
@@ -56,55 +45,88 @@ fun LlistatReservesContent(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("My reservations") },
+                title = { Text("Les meves reserves") },
+                // 3. 'actions' coloca elementos a la derecha del título
                 actions = {
                     IconButton(onClick = { isAscending = !isAscending }) {
                         Icon(
                             imageVector = if (isAscending) Icons.Default.ArrowUpward else Icons.Default.ArrowDownward,
-                            contentDescription = "Sort"
+                            contentDescription = if (isAscending) "Ordre Ascendent" else "Ordre Descendent"
                         )
                     }
                 }
             )
         }
     ) { paddingValues ->
-        when {
-            isLoading -> {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator()
-                }
+        if (llistaOrdenada.isEmpty()) {
+            // Opcional: Mostrar mensaje si no hay reservas
+            Box(modifier = Modifier.fillMaxSize().padding(paddingValues), contentAlignment = Alignment.Center) {
+                Text("No hi ha reserves disponibles")
             }
-            llistaOrdenada.isEmpty() -> {
-                Box(modifier = Modifier.fillMaxSize().padding(paddingValues), contentAlignment = Alignment.Center) {
-                    Text("No reservations made")
-                }
-            }
-            else -> {
-                LazyColumn(modifier = Modifier.fillMaxSize().padding(paddingValues)) {
-                    items(llistaOrdenada) { reserva ->
-                        ItemReserva(reserva = reserva)
-                    }
+        } else {
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues)
+            ) {
+                items(llistaOrdenada) { reserva ->
+                    ItemReserva(reserva = reserva)
                 }
             }
         }
     }
 }
-@Preview(showBackground = true, showSystemUi = true)
+
+@Preview(
+    showBackground = true,
+    showSystemUi = true,
+    name = "Pantalla Completa de Reserves"
+)
 @Composable
-fun LlistatReservesPreview() {
-    // Creamos una lista "Mocada" (falsa) para la vista previa
-    val datosFalsos = listOf(
-        Reserva(idReserva = 1L, importTotal = java.math.BigDecimal("100.0"), vehicle = Vehicle(matricula = "1234-ABC",nom="Toyota")),
-        Reserva(idReserva = 2L, importTotal = java.math.BigDecimal("250.0"), vehicle = Vehicle(matricula = "5678-DEF",nom="Skoda"))
+fun LlistatReservesScreenPreview() {
+
+    val reservesDeProva = listOf(
+        Reserva(
+            idReserva = 101L,
+            dataInici = LocalDate.now(),
+            dataFi = LocalDate.now().plusDays(3),
+            importTotal = BigDecimal("150.00"),
+            vehicle = Vehicle(matricula = "1234-ABC", motor = "Híbrid", nom = "", color = "Negre")
+        ),
+        Reserva(
+            idReserva = 102L,
+            dataInici = LocalDate.now().plusDays(5),
+            dataFi = LocalDate.now().plusDays(10),
+            importTotal = BigDecimal("420.00"),
+            vehicle = Vehicle(matricula = "5678-GHT", motor = "Elèctric", nom = "", color = "Negre")
+        ),
+        // Puc afegir más per provar el scroll del LazyColumn
+        Reserva(
+            idReserva = 102L,
+            dataInici = LocalDate.now().plusDays(5),
+            dataFi = LocalDate.now().plusDays(10),
+            importTotal = BigDecimal("420.00"),
+            vehicle = Vehicle(matricula = "5678-GHT", motor = "Elèctric", nom = "", color = "Negre")
+        ),
+        Reserva(
+            idReserva = 102L,
+            dataInici = LocalDate.now().plusDays(5),
+            dataFi = LocalDate.now().plusDays(10),
+            importTotal = BigDecimal("420.00"),
+            vehicle = Vehicle(matricula = "5678-GHT", motor = "Elèctric", nom = "", color = "Negre")
+        ),
+        Reserva(
+            idReserva = 102L,
+            dataInici = LocalDate.now().plusDays(5),
+            dataFi = LocalDate.now().plusDays(10),
+            importTotal = BigDecimal("420.00"),
+            vehicle = Vehicle(matricula = "5678-GHT", motor = "Elèctric", nom = "", color = "Negre")
+        ),
     )
 
 
     MaterialTheme {
-        // Llamamos directamente al contenido pasándole los datos falsos e isLoading = false
-        LlistatReservesContent(
-            llistaReserves = datosFalsos,
-            isLoading = false
-        )
+        LlistatReservesScreen(llistaReserves = reservesDeProva)
     }
 }
 
@@ -125,7 +147,7 @@ fun ItemReserva(reserva: Reserva) {
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "Reservation #${reserva.idReserva ?: "---"}",
+                    text = "Reserva #${reserva.idReserva ?: "---"}",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -137,20 +159,15 @@ fun ItemReserva(reserva: Reserva) {
             }
             Spacer(modifier = Modifier.height(8.dp))
             reserva.vehicle?.let { v ->
-                Text(text = "Car: ${v.matricula}", style = MaterialTheme.typography.titleMedium)
+                Text(text = "Coche: ${v.matricula}", style = MaterialTheme.typography.titleMedium)
                 Text(text = "Motor: ${v.motor} | Color: ${v.color}", style = MaterialTheme.typography.bodySmall)
             }
-
-            HorizontalDivider(Modifier.padding(vertical = 8.dp))
-
+            Divider(Modifier.padding(vertical = 8.dp))
             Text(
                 text = "Total: ${reserva.importTotal} €",
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.tertiary
             )
-            Text(
-                text = "Deposit: ${reserva.fiancaPagada} €",
-                )
         }
     }
 }
@@ -166,7 +183,7 @@ fun ItemReservaPreview() {
         dataInici = LocalDate.now(),
         dataFi = LocalDate.now().plusDays(2),
         importTotal = BigDecimal("120.00"),
-        vehicle = Vehicle(matricula = "1234-BBB", color = "Negre", nom = "BMW")
+        vehicle = Vehicle(matricula = "1234-BBB", motor = "Gasoil", nom = "", color = "Negre")
     )
 
     MaterialTheme {

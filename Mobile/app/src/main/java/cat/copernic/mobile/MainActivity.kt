@@ -12,7 +12,6 @@ import cat.copernic.mobile.core.network.RetrofitInstance
 import cat.copernic.mobile.features.auth.data.api.AuthApi
 import cat.copernic.mobile.features.auth.data.repository.AuthRepositoryImpl
 import cat.copernic.mobile.features.auth.ui.LoginViewModel
-import cat.copernic.mobile.features.auth.ui.RegisterViewModel
 import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 import cat.copernic.mobile.core.navigation.AppNavGraph
 
@@ -27,7 +26,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             MaterialTheme {
-                AppContent() // Call the main app
+                AppContent()
             }
         }
     }
@@ -40,25 +39,25 @@ class MainActivity : ComponentActivity() {
  */
 @Composable
 fun AppContent() {
-
     // ------------------- NAVIGATION SETUP -------------------
-    val navController = rememberNavController() // Navigation controller for the app
+    val navController = rememberNavController()
 
     // ------------------- VIEW MODELS SETUP -------------------
-    // Create API and repository instances
+    // Create API and repository instances for authentication
     val authApi = RetrofitInstance.getRetrofit().create(AuthApi::class.java)
     val authRepository = remember { AuthRepositoryImpl(authApi) }
 
     // Create ViewModels for each feature
     val loginViewModel = remember { LoginViewModel(authRepository) }
-    val registerViewModel = remember { RegisterViewModel(authRepository) }
     val vehicleViewModel = remember { VehicleViewModel() }
+    //val reservaViewModel = remember { ReservaViewModel() } //TODO: TEMPORARILY COMMENTED
 
     // ------------------- NAVIGATION GRAPH -------------------
+    // Pass all ViewModels to the main navigation graph
     AppNavGraph(
         navController = navController,
         loginViewModel = loginViewModel,
-        registerViewModel = registerViewModel,
         vehicleViewModel = vehicleViewModel
+        //reservaViewModel = reservaViewModel //TODO: TEMPORARILY COMMENTED
     )
 }
