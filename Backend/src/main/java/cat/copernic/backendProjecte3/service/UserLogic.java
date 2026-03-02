@@ -1,6 +1,7 @@
 package cat.copernic.backendProjecte3.service;
 
 import cat.copernic.backendProjecte3.config.PasswordHasher;
+import cat.copernic.backendProjecte3.entities.Client;
 import cat.copernic.backendProjecte3.entities.Usuari;
 import cat.copernic.backendProjecte3.enums.UserRole;
 import cat.copernic.backendProjecte3.exceptions.AccesDenegatException;
@@ -47,5 +48,12 @@ public class UserLogic {
         return Optional.of(user.getRol());
     }
     
-    
+    public void saveClient(Client client) {
+        // Hacer hash de la contraseña antes de guardar
+        client.setPassword(PasswordHasher.encode(client.getPassword()));
+        client.setRol(cat.copernic.backendProjecte3.enums.UserRole.CLIENT);
+
+        usuariRepository.save(client);
+    }
+   
 }

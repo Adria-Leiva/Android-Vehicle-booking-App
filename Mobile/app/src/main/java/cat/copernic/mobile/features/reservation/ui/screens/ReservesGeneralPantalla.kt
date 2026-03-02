@@ -25,6 +25,7 @@ import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
 import cat.copernic.mobile.model.Vehicle
 import java.math.BigDecimal
 import java.time.LocalDate
+import java.time.ZoneId
 import java.util.Date
 
 // --- LA PANTALLA QUE USA EL VIEWMODEL ---
@@ -45,6 +46,8 @@ fun LlistatReservesContent(
 ) {
     var isAscending by remember { mutableStateOf(true) }
 
+    // 2. Ordenamos la lista basándonos en ese estado
+    // Usamos 'dataInici' para la ordenación
     val llistaOrdenada = remember(llistaReserves, isAscending) {
         if (isAscending) {
             llistaReserves.sortedBy { it.dataInici }
@@ -98,6 +101,7 @@ fun LlistatReservesPreview() {
         Reserva(idReserva = 2L, importTotal = java.math.BigDecimal("250.0"), vehicle = Vehicle(matricula = "5678-DEF"))
     )
 
+
     MaterialTheme {
         // Llamamos directamente al contenido pasándole los datos falsos e isLoading = false
         LlistatReservesContent(
@@ -106,6 +110,7 @@ fun LlistatReservesPreview() {
         )
     }
 }
+
 
 
 @Composable
