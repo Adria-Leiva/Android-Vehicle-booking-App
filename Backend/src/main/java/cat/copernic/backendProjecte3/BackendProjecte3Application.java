@@ -25,7 +25,7 @@ public class BackendProjecte3Application implements CommandLineRunner{
     private VehicleRepository vehicleRepo;
 
     @Autowired
-    private ClientRepository clientRepo;
+    private ClientRepository clientRepo;    
 
     @Autowired
     private ReservaRepository reservaRepo;
