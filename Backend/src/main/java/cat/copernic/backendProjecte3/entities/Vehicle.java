@@ -9,10 +9,12 @@ import cat.copernic.backendProjecte3.enums.TipusVehicle;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Entity
 @Table(name = "vehicle")
@@ -60,6 +62,11 @@ public class Vehicle {
     @OneToMany(mappedBy = "vehicle")
     @JsonIgnore
     private List<Reserva> reservas = new ArrayList<>();
+
+    @JsonProperty("foto")
+    public String getFotoVehicle() {
+        return foto != null ? Base64.getEncoder().encodeToString(foto) : null;
+    }
 
     public Vehicle() {}
 
