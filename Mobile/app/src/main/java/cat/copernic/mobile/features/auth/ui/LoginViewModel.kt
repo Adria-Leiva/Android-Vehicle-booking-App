@@ -3,6 +3,7 @@ package cat.copernic.mobile.features.auth.ui
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import cat.copernic.mobile.core.session.UserSession
 import cat.copernic.mobile.features.auth.data.repository.AuthRepositoryImpl
 import kotlinx.coroutines.launch
 
@@ -31,6 +32,7 @@ class LoginViewModel(
             try {
                 val role = repository.login(email, password) // backend devuelve role
                 loggedUserEmail.value = email
+                UserSession.email = email
                 loginState.value = LoginState.Success
             } catch (e: Exception) {
                 loginState.value = LoginState.Error(e.message ?: "Error en login")
