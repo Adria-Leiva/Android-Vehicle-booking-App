@@ -7,7 +7,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import cat.copernic.mobile.model.Reserva
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -23,12 +22,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cat.copernic.mobile.features.reservation.ui.ReservaUiState
 import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
-import cat.copernic.mobile.model.Vehicle
+
 import java.math.BigDecimal
 import java.time.LocalDate
-import java.util.Date
 
-// --- LA PANTALLA QUE USA EL VIEWMODEL ---
+
+
 @Composable
 fun LlistatReservesScreen(viewModel: ReservaViewModel = viewModel()) {
 
