@@ -1,0 +1,42 @@
+# --- IDEs (IntelliJ, Android Studio) ---
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.shelf/
+gen/
+
+# --- Android / Gradle (Carpeta mobile) ---
+.gradle/
+build/
+/*/build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.aab
+*.apk
+output-metadata.json
+*.hprof
+
+# --- Spring Boot / Maven (Carpeta backend) ---
+target/
+*.jar
+*.war
+*.zip
+*.tar.gz
+*.rar
+# Si usáis el wrapper de Maven (opcional)
+#.mvn/wrapper/maven-wrapper.jar
+
+# --- Archivos de Sistema ---
+.DS_Store
+Thumbs.db
+*.log
+
+# --- Seguridad y Keystores ---
+*.jks
+*.keystore
+# Archivos de configuración que contienen contraseñas de BD o API Keys
+# backend/src/main/resources/application-local.properties

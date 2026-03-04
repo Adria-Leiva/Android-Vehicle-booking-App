@@ -367,4 +367,92 @@ image::img/issues_angel_final_sprint2.png[Board final,600]
 
 ---
 
+= Sprint 3
 ---
+
+== 📅 Planificació inicial (Primer dia)
+
+Board filtrat pel milestone del Sprint.
+
+== Rubén
+image::[Board inicial,800] 
+
+== Adrià 
+image::[Board inicial,400]
+
+== Ángel
+image::[Board inicial,600]
+---
+
+== 📅 Planificació final (Últim dia)
+
+Board final del Sprint.
+
+== Rubén
+image::[Board final,800]
+
+== Adrià 
+image::[Board final,600]
+
+== Ángel
+image::[Board final,600]
+---
+
+== 🗓 Daily Stand Up
+
+=== Dia 1 — 27/02/2026
+
+[cols="1,2,2,2,1", options="header"]
+|===
+|Membre
+|Què es va fer ahir
+|Què es farà avui
+|Problemes / preocupacions
+|Hores (Institut/Casa)
+
+|Rubén
+|Fer les pantalles assignades i acabar la documentació
+|Fer el retrofitInstance per poder conectar amb el backend + començar funcionalitat login i logout
+|Mirar com fer ve el retrofit perque estigui tot ben conectat.
+|6h / 2h
+
+|Adrià
+|He aconseguit ordenar les reserves.
+|Revisió del sprint + repartir tasques del nou sprint.
+|Hem tingut problemes en la demo, potser han estat causats per no gestionar bé arxius del IDE
+|6h
+
+|Ángel
+|Primeres pantalles sense funcionalitat.
+|Estudiar el retrofit i poder entendre com cridar al backend.
+|Entendre-ho tot bé.
+|4h / 5h
+|===
+=== Dia 2 — 02/03/2026
+
+[cols="1,2,2,2,1", options="header"]
+|===
+|Membre
+|Què es va fer ahir
+|Què es farà avui
+|Problemes / preocupacions
+|Hores (Institut/Casa)
+
+|Rubén
+|Fer les pantalles assignades i acabar la documentació
+|Fer el retrofitInstance per poder conectar amb el backend + començar funcionalitat login i logout
+|Mirar com fer ve el retrofit perque estigui tot ben conectat.
+|6h / 2h
+
+|Adrià
+|Revisió del sprint + repartir tasques del nou sprint.
+|Refer la part d'ordenació de reserves + iniciar amb el RF d'anul·lar reserves.
+|El repetir la part de l'ordenació de reserves després de corregir el problema dels arxius dels IDEs m'ha portat més temps del que esperava.
+|6h
+
+|Ángel
+|Primeres pantalles sense funcionalitat.
+|Estudiar el retrofit i poder entendre com cridar al backend.
+|Entendre-ho tot bé.
+|4h / 5h
+|===
