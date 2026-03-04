@@ -22,6 +22,7 @@ import java.math.BigDecimal
  * @param maxDiesLloguer Maximum rental days allowed
  * @param comentarisPrivats Internal private comments
  * @param rutaDocumentacioPrivada Path to private documentation files
+ * @param foto encoded string of the vehicle's photo
  */
 data class Vehicle(
     val matricula: String,
@@ -39,5 +40,6 @@ data class Vehicle(
     val minDiesLloguer: Int = 1,
     val maxDiesLloguer: Int = 30,
     val comentarisPrivats: String? = null,
-    val rutaDocumentacioPrivada: String? = null
+    val rutaDocumentacioPrivada: String? = null,
+    val foto : String? = null
 )
