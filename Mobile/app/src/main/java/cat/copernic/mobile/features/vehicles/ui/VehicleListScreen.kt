@@ -5,7 +5,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.Sort
+import androidx.compose.material.icons.filled.ArrowDownward
+import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.Refresh
@@ -82,16 +83,12 @@ fun VehicleListScreen(
 
                 // Sort button in top bar
                 actions = {
-                    AssistChip(
-                        onClick = { viewModel.toggleSortOrder() },  // Toggle sort order when clicked
-                        label = { Text(if (isAscending) "Price ↑" else "Price ↓") },  // Show current sort direction
-                        leadingIcon = {
-                            Icon(
-                                Icons.AutoMirrored.Filled.Sort,
-                                contentDescription = "Sort vehicles"
-                            )
-                        }
-                    )
+                    IconButton(onClick = { viewModel.toggleSortOrder() }) {
+                        Icon(
+                            imageVector = if (isAscending) Icons.Default.ArrowUpward else Icons.Default.ArrowDownward,
+                            contentDescription = if (isAscending) "Ascending order" else "Descending order"
+                        )
+                    }
                 }
             )
         }
