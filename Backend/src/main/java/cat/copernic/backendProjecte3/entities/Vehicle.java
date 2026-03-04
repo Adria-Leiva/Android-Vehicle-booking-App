@@ -53,7 +53,10 @@ public class Vehicle {
 
     private String rutaDocumentacioPrivada;
 
-    
+    @Lob
+    @Column(columnDefinition = "LONGBLOB")
+    private byte[] foto;
+
     @OneToMany(mappedBy = "vehicle")
     @JsonIgnore
     private List<Reserva> reservas = new ArrayList<>();
@@ -156,6 +159,14 @@ public class Vehicle {
         this.rutaDocumentacioPrivada = rutaDocumentacioPrivada;
     }
 
+    public byte[] getFoto() {
+        return foto;
+    }
+
+    public void setFoto(byte[] foto) {
+        this.foto = foto;
+    }
+
     public List<Reserva> getReservas() {
         return reservas;
     }
@@ -209,7 +220,8 @@ public class Vehicle {
         sb.append("Vehicle{");
         sb.append("matricula=").append(matricula);
         sb.append(", tipusVehicle=").append(tipusVehicle);
-        sb.append(", nom=").append(nom);  // AFEGIT NOM AL toString
+        sb.append(", nom=").append(nom);
+        sb.append(", foto=").append(foto != null ? "foto present (" + foto.length + " bytes)" : "sense foto");
         sb.append(", motor=").append(motor);
         sb.append(", potencia=").append(potencia);
         sb.append(", color=").append(color);
