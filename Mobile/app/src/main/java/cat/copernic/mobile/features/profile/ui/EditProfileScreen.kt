@@ -2,7 +2,6 @@
 
 package cat.copernic.mobile.features.profile.ui
 
-
 import android.os.Build
 import android.provider.MediaStore
 import android.widget.Toast
@@ -33,8 +32,10 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import cat.copernic.mobile.AppRoutes
 import cat.copernic.mobile.features.auth.ui.NacionalitatDropdown
 import cat.copernic.mobile.features.auth.ui.ShowDatePicker
+import java.io.File
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
@@ -74,15 +75,18 @@ fun EditProfileScreen(
     var showLicenciaPicker by remember { mutableStateOf(false) }
 
     val state by viewModel.state.collectAsState()
+    val currentState = state
 
+    // Cargar usuario al iniciar
     LaunchedEffect(Unit) {
         viewModel.getCurrentUser()
     }
-    // Gestión de navegación tras éxito
-    LaunchedEffect(state) {
-        when (state) {
+
+    // Gestión de estado y navegación
+    LaunchedEffect(currentState) {
+        when (currentState) {
             is EditProfileState.UserLoaded -> {
-                val user = (state as EditProfileState.UserLoaded).user
+                val user = currentState.user
                 nom = user.nom
                 dni = user.dni
                 adreca = user.adreca
@@ -94,10 +98,12 @@ fun EditProfileScreen(
                 dataCaducitatLlicencia = try { LocalDate.parse(user.dataCaducitatLlicencia) } catch (_: Exception) { null }
             }
             is EditProfileState.Success -> {
-                Toast.makeText(context, "Perfil actualizado", Toast.LENGTH_SHORT).show()
+                navController.navigate(AppRoutes.HOME) {
+                    popUpTo(AppRoutes.EDIT_PROFILE) { inclusive = true }
+                }
             }
             is EditProfileState.Error -> {
-                Toast.makeText(context, (state as EditProfileState.Error).message, Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, currentState.message, Toast.LENGTH_SHORT).show()
             }
             else -> {}
         }
@@ -118,14 +124,12 @@ fun EditProfileScreen(
 
         Spacer(Modifier.height(16.dp))
 
-        // Reutilización de tus campos de texto (se mantienen igual)...
         OutlinedTextField(value = nom, onValueChange = { nom = it }, label = { Text("Nombre Completo*") }, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
 
         OutlinedTextField(value = dni, onValueChange = { dni = it }, label = { Text("Número de Identificación*") }, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
 
-        // Fecha Caducidad DNI
         OutlinedTextField(
             value = dataCaducitatDocument?.format(dateFormatter) ?: "",
             onValueChange = {},
@@ -139,7 +143,6 @@ fun EditProfileScreen(
         LlicenciaDropdown(seleccionada = tipusLlicencia, onLlicenciaSelected = { tipusLlicencia = it })
         Spacer(Modifier.height(8.dp))
 
-        // Fecha Caducidad Licencia
         OutlinedTextField(
             value = dataCaducitatLlicencia?.format(dateFormatter) ?: "",
             onValueChange = {},
@@ -150,7 +153,13 @@ fun EditProfileScreen(
         )
         Spacer(Modifier.height(8.dp))
 
-        OutlinedTextField(value = numeroTargetaCredit, onValueChange = { numeroTargetaCredit = it }, label = { Text("Número de Tarjeta*") }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+        OutlinedTextField(
+            value = numeroTargetaCredit,
+            onValueChange = { numeroTargetaCredit = it },
+            label = { Text("Número de Tarjeta*") },
+            modifier = Modifier.fillMaxWidth(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+        )
         Spacer(Modifier.height(8.dp))
 
         OutlinedTextField(value = adreca, onValueChange = { adreca = it }, label = { Text("Dirección*") }, modifier = Modifier.fillMaxWidth())
@@ -186,14 +195,12 @@ fun EditProfileScreen(
 
         Spacer(Modifier.height(32.dp))
 
-        // BOTÓN GUARDAR: Lógica corregida para nulos y vacíos
         Button(
             onClick = {
-                // Validación básica de fechas
                 val dateDocStr = dataCaducitatDocument?.toString() ?: ""
                 val dateLicStr = dataCaducitatLlicencia?.toString() ?: ""
                 val passwordAEnviar = password.ifEmpty { "" }
-                // Si el password está en blanco, enviamos String vacío (el backend ya lo maneja con isBlank())
+
                 viewModel.updateProfile(
                     nom = nom,
                     dni = dni,
@@ -219,7 +226,7 @@ fun EditProfileScreen(
         Spacer(Modifier.height(8.dp))
 
         OutlinedButton(
-            onClick = { viewModel.logout { navController.navigate("login") { popUpTo(0) } } },
+            onClick = { viewModel.logout { navController.navigate(AppRoutes.LOGIN) { popUpTo(0) } } },
             colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -230,14 +237,18 @@ fun EditProfileScreen(
 
         // Modales de fecha
         if (showDocPicker) {
-            ShowDatePicker(initialDate = dataCaducitatDocument ?: LocalDate.now(), onDateSelected = { dataCaducitatDocument = it; showDocPicker = false }, onDismissRequest = { showDocPicker = false })
+            ShowDatePicker(
+                initialDate = dataCaducitatDocument ?: LocalDate.now(),
+                onDateSelected = { dataCaducitatDocument = it; showDocPicker = false },
+                onDismissRequest = { showDocPicker = false }
+            )
         }
         if (showLicenciaPicker) {
-            ShowDatePicker(initialDate = dataCaducitatLlicencia ?: LocalDate.now(), onDateSelected = { dataCaducitatLlicencia = it; showLicenciaPicker = false }, onDismissRequest = { showLicenciaPicker = false })
-        }
-
-        if (state is EditProfileState.Error) {
-            Text((state as EditProfileState.Error).message, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 8.dp))
+            ShowDatePicker(
+                initialDate = dataCaducitatLlicencia ?: LocalDate.now(),
+                onDateSelected = { dataCaducitatLlicencia = it; showLicenciaPicker = false },
+                onDismissRequest = { showLicenciaPicker = false }
+            )
         }
     }
 }
@@ -273,7 +284,7 @@ fun LlicenciaDropdown(
                 DropdownMenuItem(
                     text = { Text(opcion) },
                     onClick = {
-                        onLlicenciaSelected(opcion) // Usamos 'opcion' directamente
+                        onLlicenciaSelected(opcion)
                         expanded = false
                     }
                 )
@@ -285,8 +296,6 @@ fun LlicenciaDropdown(
 @Composable
 fun PhotoSelector(uri: android.net.Uri?, label: String, onSelect: () -> Unit) {
     val context = LocalContext.current
-
-    // CORRECCIÓN: Usamos remember para no recargar la imagen en cada recomposición
     val bitmap = remember(uri) {
         uri?.let {
             try {
@@ -311,11 +320,7 @@ fun PhotoSelector(uri: android.net.Uri?, label: String, onSelect: () -> Unit) {
             contentAlignment = Alignment.Center
         ) {
             if (bitmap != null) {
-                Image(
-                    bitmap = bitmap.asImageBitmap(),
-                    contentDescription = label,
-                    modifier = Modifier.fillMaxSize()
-                )
+                Image(bitmap = bitmap.asImageBitmap(), contentDescription = label, modifier = Modifier.fillMaxSize())
             } else {
                 Surface(
                     color = MaterialTheme.colorScheme.surfaceVariant,
@@ -330,19 +335,11 @@ fun PhotoSelector(uri: android.net.Uri?, label: String, onSelect: () -> Unit) {
     }
 }
 
-// CORRECCIÓN: Función de extensión más robusta
-fun android.net.Uri.toFile(context: android.content.Context): java.io.File? {
+fun android.net.Uri.toFile(context: android.content.Context): File? {
     return try {
         val inputStream = context.contentResolver.openInputStream(this) ?: return null
-        // Creamos el archivo en el cache para que el sistema lo limpie si es necesario
-        val tempFile = java.io.File.createTempFile(
-            "upload_${System.currentTimeMillis()}",
-            ".jpg",
-            context.cacheDir
-        )
-        tempFile.outputStream().use { output ->
-            inputStream.copyTo(output)
-        }
+        val tempFile = File.createTempFile("upload_${System.currentTimeMillis()}", ".jpg", context.cacheDir)
+        tempFile.outputStream().use { output -> inputStream.copyTo(output) }
         tempFile
     } catch (e: Exception) {
         android.util.Log.e("FILE_ERROR", "Error al convertir URI a File", e)

@@ -107,9 +107,14 @@ class EditProfileViewModel(
                 )
 
                 if (result.isSuccess) {
-                    // 🔹 Refrescar usuario después de actualizar
-                    getCurrentUser()
-                    _state.value = EditProfileState.Success
+                    // 🔹 Obtenemos el usuario actualizado de manera segura
+                    val currentUserResult = repository.getCurrentUser()
+                    currentUserResult.onSuccess { user ->
+                        _state.value = EditProfileState.UserLoaded(user)
+                        _state.value = EditProfileState.Success
+                    }.onFailure { error ->
+                        _state.value = EditProfileState.Error(error.message ?: "Error al cargar usuario")
+                    }
                 } else {
                     _state.value = EditProfileState.Error(result.exceptionOrNull()?.message ?: "Error al actualizar")
                 }

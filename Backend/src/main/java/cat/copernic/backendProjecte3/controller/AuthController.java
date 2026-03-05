@@ -149,7 +149,7 @@ public class AuthController {
             if (fotoUsuari != null && !fotoUsuari.isEmpty()) client.setFotoUsuari(fotoUsuari.getBytes());
 
             userLogic.saveClient(client);
-            return ResponseEntity.ok("Perfil actualizado");
+            return ResponseEntity.ok(client);
 
         } catch (Exception e) {
             e.printStackTrace();
