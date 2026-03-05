@@ -23,6 +23,8 @@ import cat.copernic.mobile.core.navigation.AppNavGraph
 import cat.copernic.mobile.core.session.SessionManager
 import cat.copernic.mobile.features.auth.ui.RegisterViewModel
 import cat.copernic.mobile.features.profile.ui.EditProfileViewModel
+import cat.copernic.mobile.features.reservation.api.ReservaApiService
+import cat.copernic.mobile.features.reservation.data.ReservaRepository
 import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
 
 /**
@@ -64,16 +66,14 @@ fun AppContent() {
     val authApi = RetrofitInstance.retrofit.create(AuthApi::class.java)
     val authRepository = remember { AuthRepositoryImpl(authApi, sessionManager) }
 
-    val reservaApi = remember { RetrofitInstance.getRetrofit(context).create(ReservaApiService::class.java) }
+    val reservaApi = remember { RetrofitInstance.retrofit.create(ReservaApiService::class.java) }
     val reservaRepository = remember { ReservaRepository(reservaApi, sessionManager) }
 
-    val loginViewModel = remember { LoginViewModel(authRepository) }
-    val vehicleViewModel = remember { VehicleViewModel() }
-    val reservaViewModel = remember { ReservaViewModel(reservaRepository) }
-    val registerViewModel = remember { RegisterViewModel(authRepository) } // <- Ya no saldrá el aviso
+    val loginViewModel = remember { LoginViewModel(authRepository, sessionManager) }
+
     val editProfileViewModel = remember { EditProfileViewModel(authRepository, sessionManager) }
     val vehicleViewModel = remember { VehicleViewModel() }
-    val reservaViewModel = remember { ReservaViewModel() }
+    val reservaViewModel = remember { ReservaViewModel(reservaRepository) }
     val registerViewModel = remember { RegisterViewModel(authRepository) }
     val isLoggedIn by loginViewModel.isLoggedIn.collectAsStateWithLifecycle(false)
 

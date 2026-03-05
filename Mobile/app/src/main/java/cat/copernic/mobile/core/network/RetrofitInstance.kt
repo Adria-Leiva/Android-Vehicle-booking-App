@@ -1,10 +1,12 @@
 package cat.copernic.mobile.core.network
 
 import cat.copernic.mobile.core.session.SessionManager
-import cat.copernic.mobile.features.reservation.data.ReservaApiService
+import cat.copernic.mobile.features.reservation.api.ReservaApiService
+
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonDeserializer
 import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
 
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -23,12 +25,6 @@ object RetrofitInstance {
             LocalDate.parse(json.asJsonPrimitive.asString)
         })
         .create()
-
-    private val retrofit = Retrofit.Builder()
-        .baseUrl(BASE_URL)
-        .addConverterFactory(GsonConverterFactory.create(gson))
-        .build()
-    fun getRetrofit(context: Context): Retrofit {
 
     // Se inicializa en MainActivity
     lateinit var sessionManager: SessionManager

@@ -11,7 +11,6 @@ object AppRoutes {
     const val REGISTER = "register"
     const val FORGOT_PASSWORD = "forgot"
 
-    const val LOGOUT = "logout"
 
 
     // ------------------- HOME ROUTES -------------------
