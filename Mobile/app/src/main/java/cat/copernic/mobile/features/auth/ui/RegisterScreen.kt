@@ -145,7 +145,7 @@ fun RegisterScreen(
         Spacer(Modifier.height(8.dp))
 
         // Dropdown licencia
-        val permisos = listOf("A1", "A2", "B", "C", "D", "E")
+        val permisos = listOf("AM","A1","A2","A","B1","B", "C1", "C", "D1", "D")
         var expandedLicencia by remember { mutableStateOf(false) }
         Box(modifier = Modifier.fillMaxWidth()) {
             OutlinedTextField(

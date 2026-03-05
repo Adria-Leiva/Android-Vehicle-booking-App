@@ -16,12 +16,13 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import cat.copernic.mobile.core.navigation.AuthRoutes
+
 import cat.copernic.mobile.core.network.RetrofitInstance
 import cat.copernic.mobile.features.auth.data.api.AuthApi
 import cat.copernic.mobile.features.auth.data.repository.AuthRepositoryImpl
 import cat.copernic.mobile.features.auth.ui.*
 import cat.copernic.mobile.features.profile.ui.EditProfileScreen
+import cat.copernic.mobile.features.profile.ui.EditProfileViewModel
 import cat.copernic.mobile.features.profile.ui.LogoutScreen
 import cat.copernic.mobile.features.vehicles.ui.VehicleDetailScreen
 import cat.copernic.mobile.features.vehicles.ui.VehicleListScreen
@@ -58,22 +59,25 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AppContent() {
     val navController = rememberNavController()
+    val context = androidx.compose.ui.platform.LocalContext.current
 
-    // Crear API y repositorio
-    val authApi = RetrofitInstance.getRetrofit().create(AuthApi::class.java)
-    val authRepository = remember { AuthRepositoryImpl(authApi) }
+    val sessionManager = remember { cat.copernic.mobile.core.session.SessionManager(context) }
+    val authApi = remember { RetrofitInstance.getRetrofit(context).create(AuthApi::class.java) }
+    val authRepository = remember { AuthRepositoryImpl(authApi, sessionManager) }
 
-    // Crear ViewModels con remember (scope correcto)
     val loginViewModel = remember { LoginViewModel(authRepository) }
-    val registerViewModel = remember { RegisterViewModel(authRepository) }
+    val registerViewModel = remember { RegisterViewModel(authRepository) } // <- Ya no saldrá el aviso
+    val editProfileViewModel = remember { EditProfileViewModel(authRepository, sessionManager) }
 
     NavHost(navController = navController, startDestination = AppRoutes.HOME) {
 
-        // ----------------- HOME -----------------
         composable(AppRoutes.HOME) {
             HomeScreen(
                 onNavigateToVehicles = { navController.navigate(AppRoutes.VEHICLE_LIST) },
-                onNavigateToAuth = { navController.navigate(AppRoutes.LOGIN) }
+                onNavigateToAuth = {
+                    val route = if (sessionManager.fetchAuthToken() != null) AppRoutes.EDIT_PROFILE else AppRoutes.LOGIN
+                    navController.navigate(route)
+                }
             )
         }
 
@@ -87,40 +91,41 @@ fun AppContent() {
             )
         }
 
+        // AÑADIDO: Ahora usamos registerViewModel aquí
         composable(AppRoutes.REGISTER) {
             RegisterScreen(
                 navController = navController,
                 viewModel = registerViewModel,
-                onBackToLogin = { navController.navigate(AuthRoutes.LOGIN) {
-                    popUpTo(AuthRoutes.LOGIN) { inclusive = true }
-                } }
-
+                onBackToLogin = {
+                    navController.navigate(AppRoutes.LOGIN) {
+                        popUpTo(AppRoutes.LOGIN) { inclusive = true }
+                    }
+                }
             )
         }
 
+        // AÑADIDO: Ruta de olvidar contraseña
         composable(AppRoutes.FORGOT_PASSWORD) {
-            ForgotPasswordScreen(onBackToLogin = { navController.navigate(AppRoutes.LOGIN) })
+            ForgotPasswordScreen(
+                onBackToLogin = { navController.navigate(AppRoutes.LOGIN) }
+            )
         }
 
         composable(AppRoutes.EDIT_PROFILE) {
             EditProfileScreen(
-                onBack = { navController.navigate(AppRoutes.LOGIN) },
-                onLogout = { loginViewModel.logout() // Limpiar datos del usuario
-                    navController.navigate(AppRoutes.HOME) {
-
-                        popUpTo(AppRoutes.HOME) { inclusive = true } // Limpia backstack
-                    }
-                }
-                        )
+                navController = navController,
+                viewModel = editProfileViewModel
+            )
         }
 
         composable(AppRoutes.LOGOUT) {
             LogoutScreen(
                 viewModel = loginViewModel,
                 onConfirm = {
-                    loginViewModel.logout()
-                    navController.navigate(AppRoutes.LOGIN) {
-                        popUpTo(AppRoutes.LOGIN) { inclusive = true }
+                    loginViewModel.logout {
+                        navController.navigate(AppRoutes.HOME) {
+                            popUpTo(AppRoutes.HOME) { inclusive = true }
+                        }
                     }
                 },
                 onCancel = { navController.popBackStack() }
@@ -144,8 +149,7 @@ fun AppContent() {
                 onBackPressed = { navController.popBackStack() }
             )
         }
-
-                }
+    }
 }
 
 @Composable

@@ -1,5 +1,5 @@
 package cat.copernic.mobile.core.navigation
-
+import cat.copernic.mobile.features.auth.ui.LoginViewModel
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
@@ -8,6 +8,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import cat.copernic.mobile.features.auth.ui.*
 import cat.copernic.mobile.features.profile.ui.EditProfileScreen
+import cat.copernic.mobile.features.profile.ui.EditProfileViewModel
 import cat.copernic.mobile.features.profile.ui.LogoutScreen
 
 object AuthRoutes {
@@ -24,7 +25,8 @@ fun AuthNavGraph(
     navController: NavHostController,
     loginViewModel: LoginViewModel,
     registerViewModel: RegisterViewModel,
-    onLogout: () -> Unit // <- Lambda para logout
+    editProfileViewModel: EditProfileViewModel, // <- Añadimos este
+    onLogout: () -> Unit
 ) {
     NavHost(navController = navController, startDestination = AuthRoutes.LOGIN) {
 
@@ -43,9 +45,11 @@ fun AuthNavGraph(
             RegisterScreen(
                 navController = navController,
                 viewModel = registerViewModel,
-                onBackToLogin = { navController.navigate(AuthRoutes.LOGIN) {
-                    popUpTo(AuthRoutes.LOGIN) { inclusive = true }
-                } }
+                onBackToLogin = {
+                    navController.navigate(AuthRoutes.LOGIN) {
+                        popUpTo(AuthRoutes.LOGIN) { inclusive = true }
+                    }
+                }
             )
         }
 
@@ -56,11 +60,11 @@ fun AuthNavGraph(
             )
         }
 
-        // Edit Profile
+        // Edit Profile (Descomentado y corregido)
         composable(AuthRoutes.EDIT_PROFILE) {
             EditProfileScreen(
-                onBack = { navController.navigate(AuthRoutes.LOGIN) },
-                onLogout = { navController.navigate(AuthRoutes.LOGOUT) }
+                navController = navController,
+                viewModel = editProfileViewModel
             )
         }
 
@@ -69,10 +73,14 @@ fun AuthNavGraph(
             LogoutScreen(
                 viewModel = loginViewModel,
                 onConfirm = {
-                    loginViewModel.logout()
-                    onLogout() // <- vuelve a Home
+
+                    loginViewModel.logout {
+                        onLogout()
+                    }
                 },
-                onCancel = { navController.popBackStack() }
+                onCancel = {
+                    navController.popBackStack()
+                }
             )
         }
     }

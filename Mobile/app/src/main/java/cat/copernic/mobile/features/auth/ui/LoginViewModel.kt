@@ -1,9 +1,9 @@
 package cat.copernic.mobile.features.auth.ui
 
-import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cat.copernic.mobile.features.auth.data.repository.AuthRepositoryImpl
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
 sealed class LoginState {
@@ -16,32 +16,33 @@ sealed class LoginState {
 class LoginViewModel(
     private val repository: AuthRepositoryImpl
 ) : ViewModel() {
-
-    var loginState = mutableStateOf<LoginState>(LoginState.Idle)
-        private set
-
-    // Datos del usuario logueado
-    var loggedUserEmail = mutableStateOf<String?>(null)
-        private set
-
-    // Función de login simple
+    private val _loginState = MutableStateFlow<LoginState>(LoginState.Idle)
+    val loginState = _loginState
     fun login(email: String, password: String) {
-        loginState.value = LoginState.Loading
         viewModelScope.launch {
+            _loginState.value = LoginState.Loading
             try {
-                val role = repository.login(email, password) // backend devuelve role
-                loggedUserEmail.value = email
-                loginState.value = LoginState.Success
+                // USAR TRIM Y LOWERCASE ES VITAL
+                val emailLimpio = email.trim().lowercase()
+                val passLimpia = password.trim()
+
+                repository.login(emailLimpio, passLimpia)
+                _loginState.value = LoginState.Success
             } catch (e: Exception) {
-                loginState.value = LoginState.Error(e.message ?: "Error en login")
+                // Imprime el error real en Logcat para saber si es 401, 404 o 500
+                android.util.Log.e("LOGIN_ERROR", "Error: ${e.message}")
+                _loginState.value = LoginState.Error("Email o contraseña incorrectos")
             }
         }
     }
-
-    // Función de logout simple
-    fun logout() {
-        // Limpiar estado
-        loggedUserEmail.value = null
-        loginState.value = LoginState.Idle
+        fun logout(onLogoutSuccess: () -> Unit) { // <-- IMPORTANTE: Debe tener este parámetro
+            viewModelScope.launch {
+                try {
+                    repository.logout()
+                    onLogoutSuccess()
+                } catch (_: Exception) {
+                    onLogoutSuccess() // Forzamos el éxito localmente
+                }
+            }
+        }
     }
-}

@@ -51,7 +51,7 @@ public class ClientTest {
         client.setEmail("nou.client@test.com"); 
         client.setDni("12345678Z");
         client.setAdreca("Carrer de l'Exemple, 123"); // Sense relació amb Localització
-        client.setCarnetConduir("B");
+        client.setTipusLlicencia("B");
         client.setNumeroTargetaCredit("1111-2222-3333-4444");
         client.setRol(UserRole.CLIENT);
 

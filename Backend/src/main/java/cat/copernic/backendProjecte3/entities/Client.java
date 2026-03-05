@@ -32,8 +32,6 @@ public class Client extends Usuari {
     @NotBlank(message = "Tipo de licencia obligatorio")
     private String tipusLlicencia;
 
-  
-
     @NotBlank(message = "Número de tarjeta de crédito obligatorio")
     private String numeroTargetaCredit;
 
