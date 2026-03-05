@@ -35,17 +35,16 @@ class LoginViewModel(
 
     // Función de login simple (sin tokens)
     fun login(email: String, password: String) {
-        loginState.value = LoginState.Loading
         viewModelScope.launch {
             try {
-                val tokenOrRole = repository.login(email, password)
-                sessionManager.saveSession(tokenOrRole, email)
+                val response = repository.login(email, password)
+                // Aquí es donde centralizamos la lógica de guardado
+                sessionManager.saveSession(response.token, email)
 
-                loggedUserEmail.value = email
                 loginState.value = LoginState.Success
-                _isLoggedIn.value = true // Update the private mutable state
+                _isLoggedIn.value = true
             } catch (e: Exception) {
-                loginState.value = LoginState.Error(e.message ?: "Error en login")
+                loginState.value = LoginState.Error(e.message ?: "Error desconocido")
             }
         }
     }

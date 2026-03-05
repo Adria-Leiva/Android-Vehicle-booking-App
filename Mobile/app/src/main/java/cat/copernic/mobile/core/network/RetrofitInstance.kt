@@ -1,10 +1,11 @@
 package cat.copernic.mobile.core.network
 
-
 import cat.copernic.mobile.core.session.SessionManager
 import cat.copernic.mobile.features.reservation.data.ReservaApiService
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonDeserializer
+import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.time.LocalDate
@@ -14,24 +15,30 @@ object RetrofitInstance {
     private const val BASE_URL = "http://10.0.2.2:8080/"
 
     private val gson = GsonBuilder()
-        .registerTypeAdapter(LocalDate::class.java, JsonDeserializer { json: com.google.gson.JsonElement, _, _ ->
+        .registerTypeAdapter(LocalDate::class.java, JsonDeserializer { json, _, _ ->
             LocalDate.parse(json.asJsonPrimitive.asString)
         })
         .create()
 
-    // Debes inyectar tu SessionManager aquí
+    // Se inicializa en MainActivity
     lateinit var sessionManager: SessionManager
 
+    // Añadimos un interceptor de Logs para ver los errores 400 en la consola
+    private val loggingInterceptor = HttpLoggingInterceptor().apply {
+        level = HttpLoggingInterceptor.Level.HEADERS // Verás los Headers en el Logcat
+    }
+
     private val okHttpClient by lazy {
-        okhttp3.OkHttpClient.Builder()
-            .addInterceptor(AuthInterceptor(sessionManager))
+        OkHttpClient.Builder()
+            .addInterceptor(AuthInterceptor(sessionManager)) // ✅ Tu interceptor actual
+            .addInterceptor(loggingInterceptor) // ✅ Para ver qué enviamos exactamente
             .build()
     }
 
     val retrofit: Retrofit by lazy {
         Retrofit.Builder()
             .baseUrl(BASE_URL)
-            .client(okHttpClient)  // ✅ Interceptor agregado
+            .client(okHttpClient) // ✅ Conecta el cliente con el interceptor
             .addConverterFactory(GsonConverterFactory.create(gson))
             .build()
     }
