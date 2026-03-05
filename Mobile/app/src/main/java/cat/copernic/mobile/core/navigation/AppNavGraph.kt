@@ -40,16 +40,18 @@ import cat.copernic.mobile.features.vehicles.ui.VehicleListScreen
 fun AppNavGraph(
     navController: NavHostController,
     loginViewModel: LoginViewModel,
+    registerViewModel: RegisterViewModel,
+    editProfileViewModel: EditProfileViewModel, // <-- recibe correctamente
     vehicleViewModel: VehicleViewModel,
     reservaViewModel: ReservaViewModel,
-    registerViewModel: RegisterViewModel,
-    editProfileViewModel: EditProfileViewModel
+    isLoggedIn: Boolean
 ) {
     Scaffold(
         bottomBar = {
             BottomNavigationBar(
                 navController = navController,
-                currentRoute = null
+                currentRoute = null,
+                isLoggedIn = isLoggedIn
             )
         }
     ) { paddingValues ->
@@ -71,24 +73,32 @@ fun AppNavGraph(
 
             // ------------------- REGISTER SCREEN -------------------
             // Placeholder for future implementation
-            composable(AppRoutes.REGISTER) {
+            composable("register") {
                 RegisterScreen(
                     navController = navController,
-                    viewModel = registerViewModel,
+                    viewModel = registerViewModel, // Asegúrate de tener este ViewModel creado
                     onBackToLogin = {
-                        navController.navigate(AppRoutes.LOGIN) {
-                            popUpTo(AppRoutes.LOGIN) { inclusive = true }
-                        }
+                        navController.popBackStack() // Vuelve atrás
                     }
                 )
             }
-
 
             // ------------------- FORGOT PASSWORD SCREEN -------------------
             // Password recovery screen. Returns to LOGIN when finished.
             composable(AppRoutes.FORGOT_PASSWORD) {
                 ForgotPasswordScreen(
                     onBackToLogin = { navController.popBackStack() }
+                )
+            }
+
+
+            // ------------------- LOGOUT SCREEN -------------------
+
+            composable(AppRoutes.LOGOUT) {
+                LogoutScreen(
+                    viewModel = loginViewModel,
+                    onConfirm = { navController.navigate(AppRoutes.LOGIN) { popUpTo(0) } },
+                    onCancel = { navController.popBackStack() }
                 )
             }
 
@@ -100,7 +110,6 @@ fun AppNavGraph(
                     onVehicleClick = { id ->
                         navController.navigate(AppRoutes.vehicleDetail(id))
                     },
-                    /*onBackPressed = { navController.popBackStack() }*/
                 )
             }
 
@@ -114,6 +123,7 @@ fun AppNavGraph(
                     onBackPressed = { navController.popBackStack() }
                 )
             }
+
             //------------------- RESERVATIONS SECTION -------------------
             // Todo: caldra adaptar-ho versio amb email + la nevacio a pantalla de detalls reserva
             // El user accedeix a les seves reserves
@@ -128,67 +138,13 @@ fun AppNavGraph(
             // User profile editing screen. Can be accessed directly or via bottom nav.
             composable(AppRoutes.EDIT_PROFILE) {
                 EditProfileScreen(
-                    editProfileViewModel,
-                    onBack = { navController.popBackStack() },
-                    onLogout = {
-                        // Navigate back to login and clear entire back stack
-                        navController.navigate(AppRoutes.LOGIN) {
-                            popUpTo(0) { inclusive = true }
-                        }
-                    }
-                )
-            }
-            // AÑADIDO: Ahora usamos registerViewModel aquí
-            composable(AppRoutes.REGISTER) {
-                RegisterScreen(
                     navController = navController,
-                    viewModel = registerViewModel,
-                    onBackToLogin = {
-                        navController.navigate(AppRoutes.LOGIN) {
-                            popUpTo(AppRoutes.LOGIN) { inclusive = true }
-                        }
-                    }
+                    editProfileViewModel = editProfileViewModel
                 )
             }
 
-            // AÑADIDO: Ruta de olvidar contraseña
-            composable(AppRoutes.FORGOT_PASSWORD) {
-                ForgotPasswordScreen(
-                    onBackToLogin = { navController.navigate(AppRoutes.LOGIN) }
-                )
-            }
-
-            composable(AppRoutes.EDIT_PROFILE) {
-                EditProfileScreen(
-                    viewModel = editProfileViewModel,
-                    onBack = {
-                        // Navegamos a la lista y limpiamos la pantalla de edición de la pila
-                        navController.navigate(AppRoutes.VEHICLE_LIST) {
-                            popUpTo(AppRoutes.EDIT_PROFILE) { inclusive = true }
-                        }
-                    },
-                    onLogout = {
-                        navController.navigate(AppRoutes.VEHICLE_LIST) {
-                            popUpTo(0) { inclusive = true }
-                        }
-                    }
-                )
-            }
-
-            composable(AppRoutes.LOGOUT) {
-                LogoutScreen(
-                    viewModel = loginViewModel,
-                    onConfirm = {
-                        loginViewModel.logout {
-                            navController.navigate(AppRoutes.HOME) {
-                                popUpTo(AppRoutes.HOME) { inclusive = true }
-                            }
-                        }
-                    },
-                    onCancel = { navController.popBackStack() }
-                )
             }
         }
+
     }
 
-}

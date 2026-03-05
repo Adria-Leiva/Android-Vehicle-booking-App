@@ -130,9 +130,9 @@ class EditProfileViewModel(
         viewModelScope.launch {
             try {
                 repository.logout()
-                sessionManager.clearSession() // Limpiamos las SharedPreferences
+                sessionManager.clearSession()
             } catch (_: Exception) {
-                // Ignoramos error de red para salir siempre
+                // ignoramos error de red
             } finally {
                 onLogoutSuccess()
             }

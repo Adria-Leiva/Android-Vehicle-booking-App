@@ -1,9 +1,13 @@
 package cat.copernic.mobile.features.auth.ui
 
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import cat.copernic.mobile.core.session.SessionManager
 import cat.copernic.mobile.features.auth.data.repository.AuthRepositoryImpl
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 sealed class LoginState {
@@ -14,35 +18,43 @@ sealed class LoginState {
 }
 
 class LoginViewModel(
-    private val repository: AuthRepositoryImpl
+    private val repository: AuthRepositoryImpl,
+    private val sessionManager: SessionManager
 ) : ViewModel() {
-    private val _loginState = MutableStateFlow<LoginState>(LoginState.Idle)
-    val loginState = _loginState
+
+    var loginState = mutableStateOf<LoginState>(LoginState.Idle)
+        private set
+
+    // Datos del usuario logueado
+    var loggedUserEmail = mutableStateOf<String?>(null)
+        private set
+
+    //Flow per saber si l'usuari està loguejat
+    private val _isLoggedIn = MutableStateFlow(false) // Private mutable state
+    val isLoggedIn: StateFlow<Boolean> = _isLoggedIn.asStateFlow() // Public read-only state
+
+    // Función de login simple (sin tokens)
     fun login(email: String, password: String) {
         viewModelScope.launch {
-            _loginState.value = LoginState.Loading
             try {
-                // USAR TRIM Y LOWERCASE ES VITAL
-                val emailLimpio = email.trim().lowercase()
-                val passLimpia = password.trim()
+                val response = repository.login(email, password)
+                // Aquí es donde centralizamos la lógica de guardado
+                sessionManager.saveSession(response.token, email)
 
-                repository.login(emailLimpio, passLimpia)
-                _loginState.value = LoginState.Success
+                loginState.value = LoginState.Success
+                _isLoggedIn.value = true
             } catch (e: Exception) {
-                // Imprime el error real en Logcat para saber si es 401, 404 o 500
-                android.util.Log.e("LOGIN_ERROR", "Error: ${e.message}")
-                _loginState.value = LoginState.Error("Email o contraseña incorrectos")
+                loginState.value = LoginState.Error(e.message ?: "Error desconocido")
             }
         }
     }
-        fun logout(onLogoutSuccess: () -> Unit) { // <-- IMPORTANTE: Debe tener este parámetro
-            viewModelScope.launch {
-                try {
-                    repository.logout()
-                    onLogoutSuccess()
-                } catch (_: Exception) {
-                    onLogoutSuccess() // Forzamos el éxito localmente
-                }
-            }
-        }
+
+    // Función de logout simple
+    fun logout() {
+        // Limpiar estado
+        sessionManager.clearSession()
+        loggedUserEmail.value = null
+        loginState.value = LoginState.Idle
+        _isLoggedIn.value = false
+    }
 }

@@ -53,11 +53,11 @@ dependencies {
     implementation(libs.navigation.compose)
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
-
+    implementation("io.coil-kt:coil-compose:2.4.0")
 
 
     implementation(libs.androidx.tracing.perfetto.handshake)
-    //implementation(libs.play.services.cast.framework)
+    implementation(libs.play.services.cast.framework)
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
     //implementation(libs.androidx.compose.foundation)
@@ -67,12 +67,8 @@ dependencies {
 
     implementation("javax.inject:javax.inject:1")
     implementation(libs.androidx.lifecycle.viewmodel.compose)
-    implementation(platform("com.google.firebase:firebase-bom:33.9.0"))
-    implementation("com.google.firebase:firebase-firestore")
-    implementation("com.google.firebase:firebase-analytics")
+    implementation(libs.androidx.lifecycle.runtime.compose)
 
-    implementation("com.google.firebase:firebase-auth")
-    implementation(libs.androidx.foundation)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

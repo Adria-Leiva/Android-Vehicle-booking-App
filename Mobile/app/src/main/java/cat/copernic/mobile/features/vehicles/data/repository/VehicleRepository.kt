@@ -12,23 +12,28 @@ class VehicleRepository(private val api: VehicleApi) {
 
     /**
      * RETRIEVES ALL VEHICLES FROM THE BACKEND.
-     * Calls the API and converts DTOs to domain models.
+     * Makes an API call to fetch all vehicles and converts each DTO to a domain model.
      *
-     * @return List of Vehicle domain models
+     * @return List of Vehicle domain models containing all vehicle data
      */
     suspend fun getVehicles(): List<Vehicle> {
-        return api.getVehicles().map { it.toVehicle() }
+        val dtos = api.getVehicles()
+
+        return dtos.map {
+            it.toVehicle()
+        }
     }
 
     /**
-     * RETRIEVES A SINGLE VEHICLE BY ITS ID (MATRICULA).
-     * Calls the API and converts DTO to domain model.
+     * RETRIEVES A SINGLE VEHICLE BY ITS IDENTIFIER (MATRICULA).
+     * Makes an API call to fetch a specific vehicle and converts the DTO to a domain model.
      *
-     * @param matricula The vehicle license plate
-     * @return Vehicle domain model
+     * @param matricula The vehicle's license plate number used as unique identifier
+     * @return Vehicle domain model containing the vehicle's detailed information
      */
     suspend fun getVehicleById(matricula: String): Vehicle {
-        return api.getVehicleById(matricula).toVehicle()
+        val dto = api.getVehicleById(matricula)
+        return dto.toVehicle()
     }
 
     /**

@@ -15,7 +15,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.compose.runtime.collectAsState
 
 @Composable
 
@@ -31,7 +30,7 @@ fun LoginScreen(
     var showPassword by remember { mutableStateOf(false) }
 
     // Obtenemos el estado del ViewModel especificando el tipo explícitamente
-    val loginState by viewModel.loginState.collectAsState()
+    val loginState = viewModel.loginState.value
 
     // Gestión de la navegación al tener éxito
     LaunchedEffect(loginState) {
@@ -99,7 +98,7 @@ fun LoginScreen(
 
         if (loginState is LoginState.Error) {
             Text(
-                text = (loginState as LoginState.Error).message,
+                text = loginState.message,
                 color = MaterialTheme.colorScheme.error,
                 modifier = Modifier.padding(top = 16.dp)
             )

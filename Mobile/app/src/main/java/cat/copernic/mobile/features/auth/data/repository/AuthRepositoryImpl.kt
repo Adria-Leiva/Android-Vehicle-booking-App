@@ -5,6 +5,7 @@ import cat.copernic.mobile.core.session.SessionManager
 import cat.copernic.mobile.features.auth.data.api.AuthApi
 import cat.copernic.mobile.features.auth.domain.LoginRequest
 import cat.copernic.mobile.core.utils.MultipartHelper
+import cat.copernic.mobile.features.auth.domain.LoginResponse
 import cat.copernic.mobile.features.profile.ui.UserData
 import retrofit2.Response
 import java.io.File
@@ -15,19 +16,15 @@ class AuthRepositoryImpl(
 ) {
 
     // ================= 1. LOGIN =================
-    suspend fun login(email: String, password: String): String {
+    suspend fun login(email: String, password: String): LoginResponse {
         val response = api.login(LoginRequest(email, password))
         if (response.isSuccessful) {
-            val loginResponse = response.body()
-            loginResponse?.token?.let { token ->
-                sessionManager.saveSession(token, email)
-            }
-            return loginResponse?.role ?: "USER"
+            return response.body() ?: throw Exception("Cuerpo de respuesta vacío")
         } else {
-            throw Exception("Credenciales incorrectas")
+            // Podrías extraer el mensaje de error real del servidor aquí
+            throw Exception("Error en la autenticación: ${response.code()}")
         }
     }
-
     // ================= 2. REGISTER =================
     suspend fun register(
         nomComplet: String, dni: String, dataDoc: String, tipusLic: String,

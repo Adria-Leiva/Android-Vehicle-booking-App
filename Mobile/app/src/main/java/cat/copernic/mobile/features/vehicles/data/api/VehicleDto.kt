@@ -3,6 +3,7 @@ package cat.copernic.mobile.features.vehicles.data.api
 import cat.copernic.mobile.model.EstatVehicle
 import cat.copernic.mobile.model.TipusVehicle
 import cat.copernic.mobile.model.Vehicle
+import com.google.gson.annotations.SerializedName
 import java.math.BigDecimal
 
 /**
@@ -26,7 +27,8 @@ data class VehicleDto(
     val minDiesLloguer: Int?,
     val maxDiesLloguer: Int?,
     val comentarisPrivats: String?,
-    val rutaDocumentacioPrivada: String?
+    val rutaDocumentacioPrivada: String?,
+    @SerializedName("foto") val foto: String?
 ) {
     /**
      * CONVERTS THIS DTO TO A DOMAIN MODEL VEHICLE.
@@ -52,7 +54,8 @@ data class VehicleDto(
             minDiesLloguer = this.minDiesLloguer ?: 1,
             maxDiesLloguer = this.maxDiesLloguer ?: 30,
             comentarisPrivats = this.comentarisPrivats,
-            rutaDocumentacioPrivada = this.rutaDocumentacioPrivada
+            rutaDocumentacioPrivada = this.rutaDocumentacioPrivada,
+            foto = this.foto
         )
     }
 }

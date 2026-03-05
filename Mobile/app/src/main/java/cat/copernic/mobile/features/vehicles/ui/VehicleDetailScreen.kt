@@ -16,6 +16,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -144,22 +145,46 @@ fun VehicleDetailContent(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
     ) {
-        // Vehicle image with background similar to card header
+        // --------------------------- VEHICLE IMAGE ---------------------------
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(280.dp)
                 .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f))
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.toyota_corolla),
-                contentDescription = "Vehicle photo",
+            val bitmap = remember(vehicle.foto) {
+                if (!vehicle.foto.isNullOrEmpty()) { // Check if photo exists before attempting to decode
+                    try {
+                        // Decode Base64 string to byte array
+                        val decodedBytes = android.util.Base64.decode(vehicle.foto, android.util.Base64.DEFAULT)
+                        // Convert byte array to Android Bitmap
+                        android.graphics.BitmapFactory.decodeByteArray(decodedBytes, 0, decodedBytes.size)?.asImageBitmap()
+                    }
+                    catch (_: Exception) {
+                        null    // Return null if any error occurs during decoding
+                    }
+                }
+                else {
+                    null        // Return null if photo is null or empty
+                }
+            }
+
+            Image( // Display the image using Compose Image
+                painter = if (bitmap != null) { // Use BitmapPainter if we have a valid bitmap
+                    androidx.compose.ui.graphics.painter.BitmapPainter(bitmap)
+                } else {
+                    painterResource(id = R.drawable.ic_launcher_foreground)
+                },
+                contentDescription = if (bitmap != null) "Photo of ${vehicle.matricula}" else "No image available",
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(16.dp)
                     .clip(RoundedCornerShape(20.dp))
-                    .border(2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f),
-                        RoundedCornerShape(20.dp)),
+                    .border(
+                        2.dp,
+                        MaterialTheme.colorScheme.primary.copy(alpha = 0.3f),
+                        RoundedCornerShape(20.dp)
+                    ),
                 contentScale = ContentScale.Crop
             )
         }

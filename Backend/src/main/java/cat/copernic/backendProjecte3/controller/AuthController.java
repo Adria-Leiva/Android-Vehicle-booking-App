@@ -6,11 +6,14 @@ import cat.copernic.backendProjecte3.entities.LoginResponse;
 import cat.copernic.backendProjecte3.service.UserLogic;
 import cat.copernic.backendProjecte3.enums.UserRole;
 import cat.copernic.backendProjecte3.exceptions.AccesDenegatException;
+import cat.copernic.backendProjecte3.service.EmailService;
+import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import java.time.LocalDate;
+import java.util.Map;
 import java.util.Optional;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -21,7 +24,28 @@ public class AuthController {
 
     @Autowired
     private UserLogic userLogic;
+    private final EmailService emailService;
 
+    public AuthController(EmailService emailService) {
+        this.emailService = emailService;
+    }
+    
+     @PostMapping("/recover-password")
+public ResponseEntity<String> recoverPassword(@RequestBody Map<String, String> request) {
+    String email = request.get("email");
+    if (email == null || email.isEmpty()) {
+        return ResponseEntity.badRequest().body("Email requerido");
+    }
+
+    String token = UUID.randomUUID().toString();
+    emailService.sendRecoveryEmail(email, token);
+
+    return ResponseEntity.ok("Correo de recuperación enviado a " + email);
+}
+@GetMapping("/recover-password")
+public String testRecoverPassword() {
+    return "Usa POST para enviar email de recuperación";
+}
     // ================= 1️⃣ REGISTRO =================
     @PostMapping(value = "/register", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<?> register(

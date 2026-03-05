@@ -4,8 +4,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.Sort
+import androidx.compose.material.icons.filled.ArrowDownward
+import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.Refresh
@@ -29,7 +29,6 @@ import java.time.format.DateTimeFormatter
  * Allows sorting vehicles by price and filtering by date range.
  *
  * @param onVehicleClick Called when a vehicle is clicked.
- * @param onBackPressed Called when back button is pressed.
  * @param modifier UI modifier.
  * @param viewModel Provides UI state.
  */
@@ -37,7 +36,6 @@ import java.time.format.DateTimeFormatter
 @Composable
 fun VehicleListScreen(
     onVehicleClick: (String) -> Unit,
-    /*onBackPressed: () -> Unit,*/
     modifier: Modifier = Modifier,
     viewModel: VehicleViewModel = viewModel()
 ) {
@@ -73,22 +71,15 @@ fun VehicleListScreen(
             TopAppBar(
                 title = { Text("Vehicles", fontWeight = FontWeight.SemiBold) },
 
-                // Back button navigation
-                /*navigationIcon = {
-                    IconButton(onClick = onBackPressed) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                    }
-                },*/
-
                 // Sort button in top bar
                 actions = {
                     AssistChip(
-                        onClick = { viewModel.toggleSortOrder() },  // Toggle sort order when clicked
-                        label = { Text(if (isAscending) "Price ↑" else "Price ↓") },  // Show current sort direction
+                        onClick = { viewModel.toggleSortOrder() },
+                        label = { Text("Price") },
                         leadingIcon = {
                             Icon(
-                                Icons.AutoMirrored.Filled.Sort,
-                                contentDescription = "Sort vehicles"
+                                imageVector = if (isAscending) Icons.Default.ArrowUpward else Icons.Default.ArrowDownward,
+                                contentDescription = if (isAscending) "Ascending price" else "Descending price"
                             )
                         }
                     )

@@ -1,11 +1,11 @@
 package cat.copernic.mobile.core.network
 
-import android.content.Context
 import cat.copernic.mobile.core.session.SessionManager
-import okhttp3.OkHttpClient
-import cat.copernic.mobile.features.reservation.api.ReservaApiService
+import cat.copernic.mobile.features.reservation.data.ReservaApiService
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonDeserializer
+import okhttp3.OkHttpClient
+
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.time.LocalDate
@@ -30,22 +30,30 @@ object RetrofitInstance {
         .build()
     fun getRetrofit(context: Context): Retrofit {
 
-        // 1. Instanciamos el SessionManager y el Interceptor
-        val sessionManager = SessionManager(context)
-        val authInterceptor = AuthInterceptor(sessionManager)
+    // Se inicializa en MainActivity
+    lateinit var sessionManager: SessionManager
 
-        // 2. Creamos un cliente OkHttp y le añadimos el interceptor
-        val client = OkHttpClient.Builder()
-            .addInterceptor(authInterceptor)
-            .build()
+    // Añadimos un interceptor de Logs para ver los errores 400 en la consola
+    private val loggingInterceptor = HttpLoggingInterceptor().apply {
+        level = HttpLoggingInterceptor.Level.HEADERS // Verás los Headers en el Logcat
+    }
 
-        // 3. Construimos Retrofit usando ese cliente
-        return Retrofit.Builder()
-            .baseUrl(BASE_URL)
-            .client(client) // <--- Esta es la clave
-            .addConverterFactory(GsonConverterFactory.create())
+    private val okHttpClient by lazy {
+        OkHttpClient.Builder()
+            .addInterceptor(AuthInterceptor(sessionManager)) // ✅ Tu interceptor actual
+            .addInterceptor(loggingInterceptor) // ✅ Para ver qué enviamos exactamente
             .build()
     }
 
-    val reservaService: ReservaApiService = retrofit.create(ReservaApiService::class.java)
+    val retrofit: Retrofit by lazy {
+        Retrofit.Builder()
+            .baseUrl(BASE_URL)
+            .client(okHttpClient) // ✅ Conecta el cliente con el interceptor
+            .addConverterFactory(GsonConverterFactory.create(gson))
+            .build()
+    }
+
+    val reservaService: ReservaApiService by lazy {
+        retrofit.create(ReservaApiService::class.java)
+    }
 }
