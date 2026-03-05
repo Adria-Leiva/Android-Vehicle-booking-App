@@ -66,6 +66,7 @@ dependencies {
     // implementation(libs.androidx.tracing.perfetto) // versión oficial
 
     implementation("javax.inject:javax.inject:1")
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

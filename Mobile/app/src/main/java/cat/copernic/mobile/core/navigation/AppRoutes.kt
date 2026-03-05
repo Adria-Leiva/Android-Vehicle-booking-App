@@ -1,0 +1,29 @@
+package cat.copernic.mobile.core.navigation
+
+/**
+ * ------------------- APP ROUTES -------------------
+ * Centralized route definitions for the entire application.
+ * Contains all navigation destinations as constants to avoid hardcoded strings.
+ */
+object AppRoutes {
+    // ------------------- AUTH ROUTES -------------------
+    const val LOGIN = "login"
+    const val REGISTER = "register"
+    const val FORGOT_PASSWORD = "forgot"
+
+    // ------------------- HOME ROUTES -------------------
+    const val HOME = "home"
+
+    // ------------------- VEHICLES ROUTES -------------------
+    const val VEHICLE_LIST = "vehicles"
+    const val VEHICLE_DETAIL = "vehicle/{id}"
+
+    //Helper function to create a vehicle detail route with a specific ID.
+    fun vehicleDetail(id: String) = "vehicle/$id"
+
+    // ------------------- RESERVATIONS ROUTES -------------------
+    const val RESERVATIONS = "reservations"
+
+    // ------------------- PROFILE ROUTES -------------------
+    const val EDIT_PROFILE = "edit_profile"
+}

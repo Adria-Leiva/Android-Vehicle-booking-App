@@ -5,9 +5,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.annotation.RequiresApi
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -20,166 +18,54 @@ import cat.copernic.mobile.core.navigation.AuthRoutes
 import cat.copernic.mobile.core.network.RetrofitInstance
 import cat.copernic.mobile.features.auth.data.api.AuthApi
 import cat.copernic.mobile.features.auth.data.repository.AuthRepositoryImpl
-import cat.copernic.mobile.features.auth.ui.*
-import cat.copernic.mobile.features.profile.ui.EditProfileScreen
-import cat.copernic.mobile.features.profile.ui.LogoutScreen
-import cat.copernic.mobile.features.reservation.ui.screens.LlistatReservesScreen
-import cat.copernic.mobile.features.vehicles.ui.VehicleDetailScreen
-import cat.copernic.mobile.features.vehicles.ui.VehicleListScreen
+import cat.copernic.mobile.features.auth.ui.LoginViewModel
+import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
+import cat.copernic.mobile.core.navigation.AppNavGraph
 
-object AppRoutes {
-    const val HOME = "home"
-    const val VEHICLE_LIST = "vehicle_list"
-    const val VEHICLE_DETAIL = "vehicle_detail/{vehicleId}"
-    const val LOGIN = "login"
-    const val REGISTER = "register"
-    const val FORGOT_PASSWORD = "forgot_password"
-    const val EDIT_PROFILE = "edit_profile"
-    const val LOGOUT = "logout"
-
-    fun vehicleDetail(vehicleId: String) = "vehicle_detail/$vehicleId"
-}
-
+/**
+ * ------------------- MAIN ACTIVITY -------------------
+ * Entry point of the application. Sets up the theme and hosts the main composable content.
+ */
 class MainActivity : ComponentActivity() {
-
-    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
         setContent {
             MaterialTheme {
-                //AppContent()
-                LlistatReservesScreen()
+                AppContent()
+                //LlistatReservesScreen()
             }
         }
     }
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
+/**
+ * ------------------- APP CONTENT -------------------
+ * Main composable that sets up the navigation and ViewModels for the app.
+ * Creates all necessary ViewModels and passes them to the navigation graph.
+ */
 @Composable
 fun AppContent() {
+    // ------------------- NAVIGATION SETUP -------------------
     val navController = rememberNavController()
 
-    // Crear API y repositorio
+    // ------------------- VIEW MODELS SETUP -------------------
+    // Create API and repository instances for authentication
     val authApi = RetrofitInstance.getRetrofit().create(AuthApi::class.java)
     val authRepository = remember { AuthRepositoryImpl(authApi) }
 
-    // Crear ViewModels con remember (scope correcto)
+    // Create ViewModels for each feature
     val loginViewModel = remember { LoginViewModel(authRepository) }
-    val registerViewModel = remember { RegisterViewModel(authRepository) }
+    val vehicleViewModel = remember { VehicleViewModel() }
+    //val reservaViewModel = remember { ReservaViewModel() } //TODO: TEMPORARILY COMMENTED
 
-    NavHost(navController = navController, startDestination = AppRoutes.HOME) {
-
-        // ----------------- HOME -----------------
-        composable(AppRoutes.HOME) {
-            HomeScreen(
-                onNavigateToVehicles = { navController.navigate(AppRoutes.VEHICLE_LIST) },
-                onNavigateToAuth = { navController.navigate(AppRoutes.LOGIN) }
-            )
-        }
-
-        // ----------------- AUTH -----------------
-        composable(AppRoutes.LOGIN) {
-            LoginScreen(
-                viewModel = loginViewModel,
-                onForgotPassword = { navController.navigate(AppRoutes.FORGOT_PASSWORD) },
-                onLoginSuccess = { navController.navigate(AppRoutes.EDIT_PROFILE) },
-                onRegisterClick = { navController.navigate(AppRoutes.REGISTER) }
-            )
-        }
-
-        composable(AppRoutes.REGISTER) {
-            RegisterScreen(
-                navController = navController,
-                viewModel = registerViewModel,
-                onBackToLogin = { navController.navigate(AuthRoutes.LOGIN) {
-                    popUpTo(AuthRoutes.LOGIN) { inclusive = true }
-                } }
-
-            )
-        }
-
-        composable(AppRoutes.FORGOT_PASSWORD) {
-            ForgotPasswordScreen(onBackToLogin = { navController.navigate(AppRoutes.LOGIN) })
-        }
-
-        composable(AppRoutes.EDIT_PROFILE) {
-            EditProfileScreen(
-                onBack = { navController.navigate(AppRoutes.LOGIN) },
-                onLogout = { loginViewModel.logout() // Limpiar datos del usuario
-                    navController.navigate(AppRoutes.HOME) {
-                        
-                        popUpTo(AppRoutes.HOME) { inclusive = true } // Limpia backstack
-                    }
-                }
-                        )
-        }
-
-        composable(AppRoutes.LOGOUT) {
-            LogoutScreen(
-                viewModel = loginViewModel,
-                onConfirm = {
-                    loginViewModel.logout()
-                    navController.navigate(AppRoutes.LOGIN) {
-                        popUpTo(AppRoutes.LOGIN) { inclusive = true }
-                    }
-                },
-                onCancel = { navController.popBackStack() }
-            )
-        }
-
-        // ----------------- VEHICLES -----------------
-        composable(AppRoutes.VEHICLE_LIST) {
-            VehicleListScreen(
-                onVehicleClick = { vehicleId ->
-                    navController.navigate(AppRoutes.vehicleDetail(vehicleId))
-                },
-                onBackPressed = { navController.popBackStack() }
-            )
-        }
-
-        composable(AppRoutes.VEHICLE_DETAIL) { backStackEntry ->
-            val vehicleId = backStackEntry.arguments?.getString("vehicleId") ?: ""
-            VehicleDetailScreen(
-                vehicleId = vehicleId,
-                onBackPressed = { navController.popBackStack() }
-            )
-        }
-
-                }
-}
-
-@Composable
-fun HomeScreen(
-    onNavigateToVehicles: () -> Unit,
-    onNavigateToAuth: () -> Unit
-) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Button(
-            onClick = onNavigateToVehicles,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(56.dp)
-        ) {
-            Text("Vehicles")
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Button(
-            onClick = onNavigateToAuth,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(56.dp)
-        ) {
-            Text("Autenticació")
-        }
-    }
+    // ------------------- NAVIGATION GRAPH -------------------
+    // Pass all ViewModels to the main navigation graph
+    AppNavGraph(
+        navController = navController,
+        loginViewModel = loginViewModel,
+        vehicleViewModel = vehicleViewModel
+        //reservaViewModel = reservaViewModel //TODO: TEMPORARILY COMMENTED
+    )
 }

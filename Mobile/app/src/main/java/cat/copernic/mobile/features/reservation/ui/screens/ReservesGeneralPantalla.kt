@@ -1,6 +1,6 @@
 package cat.copernic.mobile.features.reservation.ui.screens
 
-
+/*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -177,4 +177,4 @@ fun ItemReservaPreview() {
         // Llamamos a la función pasándole el objeto de ejemplo
         ItemReserva(reserva = reservaDeEjemplo)
     }
-}
+}*/
