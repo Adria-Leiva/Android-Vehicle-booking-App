@@ -378,7 +378,7 @@ Board filtrat pel milestone del Sprint.
 image::img/Spring3_Ruben.png[Board inicial,800] 
 
 == Adrià 
-image::[Board inicial,400]
+image::img/inici_sprint_3_adria.png[Board inicial,400]
 
 == Ángel
 image::[Board inicial,600]
@@ -392,7 +392,7 @@ Board final del Sprint.
 image::img/Spring3Final_Ruben.png[Board final,800]
 
 == Adrià 
-image::[Board final,600]
+image::img/final_sprint_3_adria.png[Board final,500]
 
 == Ángel
 image::[Board final,600]
@@ -475,10 +475,10 @@ image::[Board final,600]
 |2h 
 
 |Adrià
-|Revisió del sprint + repartir tasques del nou sprint.
-|Refer la part d'ordenació de reserves + iniciar amb el RF d'anul·lar reserves.
-|El repetir la part de l'ordenació de reserves després de corregir el problema dels arxius dels IDEs m'ha portat més temps del que esperava.
-|6h
+|
+|
+|
+|0h
 
 |Ángel
 |Primeres pantalles sense funcionalitat.
@@ -504,10 +504,10 @@ image::[Board final,600]
 |3h / 1h
 
 |Adrià
-|Revisió del sprint + repartir tasques del nou sprint.
 |Refer la part d'ordenació de reserves + iniciar amb el RF d'anul·lar reserves.
-|El repetir la part de l'ordenació de reserves després de corregir el problema dels arxius dels IDEs m'ha portat més temps del que esperava.
-|6h
+|He acabat la part d'ordenació de reserves + per demanar reserves depenc del login + UI botó anul·lar reserva.
+|Em preocupa tenir tanta dependencia del login.
+|3h/1h
 
 |Ángel
 |Primeres pantalles sense funcionalitat.
@@ -532,10 +532,10 @@ image::[Board final,600]
 |4h / 4h
 
 |Adrià
-|Revisió del sprint + repartir tasques del nou sprint.
-|Refer la part d'ordenació de reserves + iniciar amb el RF d'anul·lar reserves.
-|El repetir la part de l'ordenació de reserves després de corregir el problema dels arxius dels IDEs m'ha portat més temps del que esperava.
-|6h
+|He acabat la part d'ordenació de reserves + per demanar reserves depenc del login + UI botó anul·lar reserva.
+|He estat amb l'Angel arreglant problemes de la navegació + implementat demanar reserves propies + resoldre conflictes al fer merge complet
+|La dependencia del Login i la navegació han suposat problemes més grans dels que esperava.
+|4h/3h
 
 |Ángel
 |Primeres pantalles sense funcionalitat.
