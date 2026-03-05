@@ -9,6 +9,9 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Objects;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 @Entity
 @Table(name = "reserva")
 public class Reserva {
@@ -35,6 +38,7 @@ public class Reserva {
 
     // --- Relaciones ---
 
+    @JsonIgnoreProperties("reserves")
     @ManyToOne
     @JoinColumn(
         name = "client_email", 

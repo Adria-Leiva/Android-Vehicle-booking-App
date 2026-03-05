@@ -54,10 +54,12 @@ public class BackendProjecte3Application implements CommandLineRunner{
 
         try {            
             Client clientVip = crearClientExemple();
+            Client clientVip2 = crearClientExemple2();
             
             Vehicle cotxeElectring = crearVehicleExemple();
             
             crearReservaExemple(clientVip, cotxeElectring);
+            crearReservaExemple(clientVip2, cotxeElectring);
 
             System.out.println("Dades inserides correctament.");
         } catch (Exception e) {
@@ -79,6 +81,23 @@ public class BackendProjecte3Application implements CommandLineRunner{
     c.setDataCaducitatDocument(LocalDate.of(2030, 12, 31));
     c.setDataCaducitatLlicencia(LocalDate.of(2032, 6, 30));
     c.setNumeroTargetaCredit("1234567890123456");
+
+    return clientRepo.save(c);
+}
+private Client crearClientExemple2() {
+    Client c = new Client();
+    c.setNomComplet("Adria Lopez Sanchez");
+    c.setEmail("adria@test.com");
+    c.setPassword(PasswordHasher.encode("123456"));
+    c.setDni("00000000D");
+    c.setRol(UserRole.CLIENT);
+   
+    c.setAdreca("C/ Exemple, 12, Barcelona");
+    c.setNacionalitat("Espanyola");
+    c.setTipusLlicencia("B");
+    c.setDataCaducitatDocument(LocalDate.of(2030, 12, 31));
+    c.setDataCaducitatLlicencia(LocalDate.of(2032, 6, 30));
+    c.setNumeroTargetaCredit("0000000000000000");
 
     return clientRepo.save(c);
 }

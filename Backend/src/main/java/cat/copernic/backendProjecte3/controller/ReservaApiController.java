@@ -10,11 +10,12 @@ import org.springframework.web.bind.annotation.RestController;
 import cat.copernic.backendProjecte3.entities.Reserva;
 import cat.copernic.backendProjecte3.service.ReservaService;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
 
 @RestController
-@RequestMapping("/reserves")
+@RequestMapping("/api/reserves")
 public class ReservaApiController {
 
     @Autowired
@@ -25,6 +26,17 @@ public class ReservaApiController {
         List<Reserva> reserves = reservaService.obtenirTotes();
         return ResponseEntity.ok(reserves);
     }
+
+    @GetMapping("/user/{email}")
+    public ResponseEntity<List<Reserva>> getReservesByUserEmail(@PathVariable String email) {
+        List<Reserva> reserves = reservaService.obtenirPerClient(email);
+        
+        if (reserves.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.ok(reserves);
+    }
+    
 
     
 }
