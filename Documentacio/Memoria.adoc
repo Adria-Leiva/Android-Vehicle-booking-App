@@ -381,7 +381,7 @@ image::img/Spring3_Ruben.png[Board inicial,800]
 image::img/inici_sprint_3_adria.png[Board inicial,600]
 
 == Ángel
-image::img/issues_angel_inicial_sprint3.png.png[Board inicial,600]
+image::img/issues_angel_inicial_sprint3.png[Board inicial,600]
 ---
 
 == 📅 Planificació final (Últim dia)
