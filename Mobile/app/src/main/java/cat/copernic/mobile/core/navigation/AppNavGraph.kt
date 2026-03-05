@@ -79,7 +79,6 @@ fun AppNavGraph(
                     onVehicleClick = { id ->
                         navController.navigate(AppRoutes.vehicleDetail(id))
                     },
-                    /*onBackPressed = { navController.popBackStack() }*/
                 )
             }
 
