@@ -3,9 +3,11 @@ import cat.copernic.mobile.features.auth.ui.LoginViewModel
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import cat.copernic.mobile.AppRoutes
 import cat.copernic.mobile.features.auth.ui.*
 import cat.copernic.mobile.features.profile.ui.EditProfileScreen
 import cat.copernic.mobile.features.profile.ui.EditProfileViewModel
@@ -55,8 +57,10 @@ fun AuthNavGraph(
 
         // Forgot Password
         composable(AuthRoutes.FORGOT_PASSWORD) {
+            val forgotPasswordViewModel = viewModel<ForgotPasswordViewModel>()
             ForgotPasswordScreen(
-                onBackToLogin = { navController.navigate(AuthRoutes.LOGIN) }
+                viewModel = forgotPasswordViewModel,
+                onBackToLogin = { navController.navigate(AppRoutes.LOGIN) }
             )
         }
 

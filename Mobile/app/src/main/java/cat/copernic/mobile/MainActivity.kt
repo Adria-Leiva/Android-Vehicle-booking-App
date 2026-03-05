@@ -13,6 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -106,11 +107,12 @@ fun AppContent() {
 
         // AÑADIDO: Ruta de olvidar contraseña
         composable(AppRoutes.FORGOT_PASSWORD) {
+            val forgotPasswordViewModel = viewModel<ForgotPasswordViewModel>()
             ForgotPasswordScreen(
+                viewModel = forgotPasswordViewModel,
                 onBackToLogin = { navController.navigate(AppRoutes.LOGIN) }
             )
         }
-
         composable(AppRoutes.EDIT_PROFILE) {
             EditProfileScreen(
                 navController = navController,
