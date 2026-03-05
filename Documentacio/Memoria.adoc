@@ -381,7 +381,7 @@ image::img/Spring3_Ruben.png[Board inicial,800]
 image::img/inici_sprint_3_adria.png[Board inicial,600]
 
 == Ángel
-image::[Board inicial,600]
+image::img/issues_angel_inicial_sprint3.png.png[Board inicial,600]
 ---
 
 == 📅 Planificació final (Últim dia)
@@ -395,7 +395,7 @@ image::img/Spring3Final_Ruben.png[Board final,800]
 image::img/final_sprint_3_adria.png[Board final,900]
 
 == Ángel
-image::[Board final,600]
+image::img/issues_angel_final_sprint3.png[Board inicial,800]
 ---
 
 == 🗓 Daily Stand Up
@@ -423,10 +423,10 @@ image::[Board final,600]
 |6h
 
 |Ángel
-|Primeres pantalles sense funcionalitat.
-|Estudiar el retrofit i poder entendre com cridar al backend.
-|Entendre-ho tot bé.
-|4h / 5h
+|Comprovacions de què tot funcioni correctament.
+|Revisió sprint2 + Planificació de l'últim sprint.
+|Cap.
+|6h
 |===
 
 === Dia 2 — 02/03/2026
@@ -452,10 +452,10 @@ image::[Board final,600]
 |6h
 
 |Ángel
-|Primeres pantalles sense funcionalitat.
-|Estudiar el retrofit i poder entendre com cridar al backend.
-|Entendre-ho tot bé.
-|4h / 5h
+|Planificació.
+|Canvi de classes per deixar una estructura correcta de l'apartat de navegació.
+|No saber com fer-ho o fer-ho malament.
+|6h
 |===
 
 === Dia 3 — 03/03/2026
@@ -481,10 +481,10 @@ image::[Board final,600]
 |0h
 
 |Ángel
-|Primeres pantalles sense funcionalitat.
-|Estudiar el retrofit i poder entendre com cridar al backend.
-|Entendre-ho tot bé.
-|4h / 5h
+|-
+|-
+|-
+|0h
 |===
 
 === Dia 4— 04/03/2026
@@ -510,11 +510,12 @@ image::[Board final,600]
 |3h/1h
 
 |Ángel
-|Primeres pantalles sense funcionalitat.
-|Estudiar el retrofit i poder entendre com cridar al backend.
-|Entendre-ho tot bé.
-|4h / 5h
+|Estructura correcta de l'apartat de navegació.
+|Tot l'apartat de la navegació. Barra inferior per navegar creada i ben vinculada. A part, s'ha arreglat tot el que faltava a l'anterior esprint.
+|Cap.
+|10h
 |===
+
 === Dia 5 — 05/03/2026
 
 [cols="1,2,2,2,1", options="header"]
@@ -538,10 +539,10 @@ image::[Board final,600]
 |4h/3h
 
 |Ángel
-|Primeres pantalles sense funcionalitat.
-|Estudiar el retrofit i poder entendre com cridar al backend.
-|Entendre-ho tot bé.
-|4h / 5h
+|Acabar tot el que faltava i que tenia pendent, tant de vehicles com de navegació.
+|Arreglar petits errors que puguin sorgir. A part com ja s'ha ajuntat Reserves, posar la correcta vinculació a la barra de navegació.
+|Cap.
+|5h
 |===
 
 == 🔁 Retrospective Meeting
@@ -557,6 +558,5 @@ image::[Board final,600]
 
 ==== 🎯 Accions concretes
 * Haber fet millor l'estructura desde el principi per tindre mes temps ara. 
-
 
 ---
