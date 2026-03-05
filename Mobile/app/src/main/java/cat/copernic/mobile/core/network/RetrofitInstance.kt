@@ -3,7 +3,7 @@ package cat.copernic.mobile.core.network
 import android.content.Context
 import cat.copernic.mobile.core.session.SessionManager
 import okhttp3.OkHttpClient
-import cat.copernic.mobile.features.reservation.data.ReservaApiService
+import cat.copernic.mobile.features.reservation.api.ReservaApiService
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonDeserializer
 import retrofit2.Retrofit

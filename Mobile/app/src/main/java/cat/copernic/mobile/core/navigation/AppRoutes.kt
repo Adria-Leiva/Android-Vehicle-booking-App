@@ -26,4 +26,7 @@ object AppRoutes {
 
     // ------------------- PROFILE ROUTES -------------------
     const val EDIT_PROFILE = "edit_profile"
+
+    //-------------------- LOG OUT ROUTES ------------------
+    const val LOGOUT = "logout"
 }

@@ -1,9 +1,12 @@
 package cat.copernic.mobile.core.navigation
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -11,8 +14,12 @@ import cat.copernic.mobile.core.components.BottomNavigationBar
 import cat.copernic.mobile.features.auth.ui.LoginScreen
 import cat.copernic.mobile.features.auth.ui.ForgotPasswordScreen
 import cat.copernic.mobile.features.auth.ui.LoginViewModel
+import cat.copernic.mobile.features.auth.ui.RegisterScreen
+import cat.copernic.mobile.features.auth.ui.RegisterViewModel
 import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 import cat.copernic.mobile.features.profile.ui.EditProfileScreen
+import cat.copernic.mobile.features.profile.ui.EditProfileViewModel
+import cat.copernic.mobile.features.profile.ui.LogoutScreen
 import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
 import cat.copernic.mobile.features.reservation.ui.screens.LlistatReservesScreen
 import cat.copernic.mobile.features.vehicles.ui.VehicleDetailScreen
@@ -28,12 +35,15 @@ import cat.copernic.mobile.features.vehicles.ui.VehicleListScreen
  * @param loginViewModel ViewModel for login screen
  * @param vehicleViewModel ViewModel for vehicle screens
  */
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun AppNavGraph(
     navController: NavHostController,
     loginViewModel: LoginViewModel,
     vehicleViewModel: VehicleViewModel,
-    reservaViewModel: ReservaViewModel
+    reservaViewModel: ReservaViewModel,
+    registerViewModel: RegisterViewModel,
+    editProfileViewModel: EditProfileViewModel
 ) {
     Scaffold(
         bottomBar = {
@@ -45,15 +55,15 @@ fun AppNavGraph(
     ) { paddingValues ->
         NavHost(
             navController = navController,
-            startDestination = AppRoutes.LOGIN,
+            startDestination = AppRoutes.VEHICLE_LIST,
             modifier = Modifier.padding(paddingValues)
         ) {
             // ------------------- LOGIN SCREEN -------------------
-            // First screen of the app. Navigates to HOME on success
+            // First screen of the app. Navigates to VEHICLE_LIST on success
             composable(AppRoutes.LOGIN) {
                 LoginScreen(
                     viewModel = loginViewModel,
-                    onLoginSuccess = { navController.navigate(AppRoutes.HOME) },
+                    onLoginSuccess = { navController.navigate(AppRoutes.VEHICLE_LIST) },
                     onForgotPassword = { navController.navigate(AppRoutes.FORGOT_PASSWORD) },
                     onRegisterClick = { navController.navigate(AppRoutes.REGISTER) }
                 )
@@ -61,7 +71,18 @@ fun AppNavGraph(
 
             // ------------------- REGISTER SCREEN -------------------
             // Placeholder for future implementation
-            composable(AppRoutes.REGISTER) {} //TODO: TEMPORARILY COMMENTED
+            composable(AppRoutes.REGISTER) {
+                RegisterScreen(
+                    navController = navController,
+                    viewModel = registerViewModel,
+                    onBackToLogin = {
+                        navController.navigate(AppRoutes.LOGIN) {
+                            popUpTo(AppRoutes.LOGIN) { inclusive = true }
+                        }
+                    }
+                )
+            }
+
 
             // ------------------- FORGOT PASSWORD SCREEN -------------------
             // Password recovery screen. Returns to LOGIN when finished.
@@ -107,6 +128,7 @@ fun AppNavGraph(
             // User profile editing screen. Can be accessed directly or via bottom nav.
             composable(AppRoutes.EDIT_PROFILE) {
                 EditProfileScreen(
+                    editProfileViewModel,
                     onBack = { navController.popBackStack() },
                     onLogout = {
                         // Navigate back to login and clear entire back stack
@@ -116,8 +138,57 @@ fun AppNavGraph(
                     }
                 )
             }
-        }
+            // AÑADIDO: Ahora usamos registerViewModel aquí
+            composable(AppRoutes.REGISTER) {
+                RegisterScreen(
+                    navController = navController,
+                    viewModel = registerViewModel,
+                    onBackToLogin = {
+                        navController.navigate(AppRoutes.LOGIN) {
+                            popUpTo(AppRoutes.LOGIN) { inclusive = true }
+                        }
+                    }
+                )
+            }
 
+            // AÑADIDO: Ruta de olvidar contraseña
+            composable(AppRoutes.FORGOT_PASSWORD) {
+                ForgotPasswordScreen(
+                    onBackToLogin = { navController.navigate(AppRoutes.LOGIN) }
+                )
+            }
+
+            composable(AppRoutes.EDIT_PROFILE) {
+                EditProfileScreen(
+                    viewModel = editProfileViewModel,
+                    onBack = {
+                        // Navegamos a la lista y limpiamos la pantalla de edición de la pila
+                        navController.navigate(AppRoutes.VEHICLE_LIST) {
+                            popUpTo(AppRoutes.EDIT_PROFILE) { inclusive = true }
+                        }
+                    },
+                    onLogout = {
+                        navController.navigate(AppRoutes.VEHICLE_LIST) {
+                            popUpTo(0) { inclusive = true }
+                        }
+                    }
+                )
+            }
+
+            composable(AppRoutes.LOGOUT) {
+                LogoutScreen(
+                    viewModel = loginViewModel,
+                    onConfirm = {
+                        loginViewModel.logout {
+                            navController.navigate(AppRoutes.HOME) {
+                                popUpTo(AppRoutes.HOME) { inclusive = true }
+                            }
+                        }
+                    },
+                    onCancel = { navController.popBackStack() }
+                )
+            }
+        }
     }
 
 }

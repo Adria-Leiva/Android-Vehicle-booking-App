@@ -32,7 +32,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import cat.copernic.mobile.AppRoutes
+import cat.copernic.mobile.core.navigation.AppNavGraph
+import cat.copernic.mobile.core.navigation.AppRoutes
 import cat.copernic.mobile.features.auth.ui.NacionalitatDropdown
 import cat.copernic.mobile.features.auth.ui.ShowDatePicker
 import java.io.File
@@ -42,8 +43,9 @@ import java.time.format.DateTimeFormatter
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun EditProfileScreen(
-    navController: NavController,
-    viewModel: EditProfileViewModel
+    viewModel: EditProfileViewModel, // <--- Recibe el ViewModel
+    onBack: () -> Unit,              // <--- Recibe la acción de volver
+    onLogout: () -> Unit
 ) {
     val scrollState = rememberScrollState()
     val context = LocalContext.current
@@ -98,9 +100,10 @@ fun EditProfileScreen(
                 dataCaducitatLlicencia = try { LocalDate.parse(user.dataCaducitatLlicencia) } catch (_: Exception) { null }
             }
             is EditProfileState.Success -> {
-                navController.navigate(AppRoutes.HOME) {
+                /*navController.navigate(AppRoutes.HOME) {
                     popUpTo(AppRoutes.EDIT_PROFILE) { inclusive = true }
-                }
+                }*/
+                onBack()
             }
             is EditProfileState.Error -> {
                 Toast.makeText(context, currentState.message, Toast.LENGTH_SHORT).show()
@@ -226,7 +229,7 @@ fun EditProfileScreen(
         Spacer(Modifier.height(8.dp))
 
         OutlinedButton(
-            onClick = { viewModel.logout { navController.navigate(AppRoutes.LOGIN) { popUpTo(0) } } },
+            onClick = { viewModel.logout { onLogout() } },
             colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
             modifier = Modifier.fillMaxWidth()
         ) {
