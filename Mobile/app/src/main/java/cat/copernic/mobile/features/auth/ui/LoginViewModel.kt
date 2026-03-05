@@ -3,6 +3,7 @@ package cat.copernic.mobile.features.auth.ui
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import cat.copernic.mobile.core.session.SessionManager
 import cat.copernic.mobile.features.auth.data.repository.AuthRepositoryImpl
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -17,7 +18,8 @@ sealed class LoginState {
 }
 
 class LoginViewModel(
-    private val repository: AuthRepositoryImpl
+    private val repository: AuthRepositoryImpl,
+    private val sessionManager: SessionManager
 ) : ViewModel() {
 
     var loginState = mutableStateOf<LoginState>(LoginState.Idle)
@@ -36,7 +38,9 @@ class LoginViewModel(
         loginState.value = LoginState.Loading
         viewModelScope.launch {
             try {
-                val role = repository.login(email, password) // backend devuelve role
+                val tokenOrRole = repository.login(email, password)
+                sessionManager.saveSession(tokenOrRole, email)
+
                 loggedUserEmail.value = email
                 loginState.value = LoginState.Success
                 _isLoggedIn.value = true // Update the private mutable state
@@ -49,8 +53,9 @@ class LoginViewModel(
     // Función de logout simple
     fun logout() {
         // Limpiar estado
+        sessionManager.clearSession()
         loggedUserEmail.value = null
         loginState.value = LoginState.Idle
-        _isLoggedIn.value = false  // 👇 Important: marcar com a desloguejat
+        _isLoggedIn.value = false
     }
 }

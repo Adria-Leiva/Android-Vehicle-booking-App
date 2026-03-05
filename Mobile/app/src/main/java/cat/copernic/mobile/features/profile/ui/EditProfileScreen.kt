@@ -31,8 +31,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
-import cat.copernic.mobile.AppRoutes
+import cat.copernic.mobile.core.navigation.AppRoutes
 import cat.copernic.mobile.features.auth.ui.NacionalitatDropdown
 import cat.copernic.mobile.features.auth.ui.ShowDatePicker
 import java.io.File
@@ -43,7 +44,7 @@ import java.time.format.DateTimeFormatter
 @Composable
 fun EditProfileScreen(
     navController: NavController,
-    viewModel: EditProfileViewModel
+    editProfileViewModel: EditProfileViewModel
 ) {
     val scrollState = rememberScrollState()
     val context = LocalContext.current
@@ -74,12 +75,12 @@ fun EditProfileScreen(
     var showDocPicker by remember { mutableStateOf(false) }
     var showLicenciaPicker by remember { mutableStateOf(false) }
 
-    val state by viewModel.state.collectAsState()
+    val state by editProfileViewModel.state.collectAsStateWithLifecycle()
     val currentState = state
 
     // Cargar usuario al iniciar
     LaunchedEffect(Unit) {
-        viewModel.getCurrentUser()
+        editProfileViewModel.getCurrentUser()
     }
 
     // Gestión de estado y navegación
@@ -201,7 +202,7 @@ fun EditProfileScreen(
                 val dateLicStr = dataCaducitatLlicencia?.toString() ?: ""
                 val passwordAEnviar = password.ifEmpty { "" }
 
-                viewModel.updateProfile(
+                editProfileViewModel.updateProfile(
                     nom = nom,
                     dni = dni,
                     dataDoc = dateDocStr,
@@ -226,7 +227,14 @@ fun EditProfileScreen(
         Spacer(Modifier.height(8.dp))
 
         OutlinedButton(
-            onClick = { viewModel.logout { navController.navigate(AppRoutes.LOGIN) { popUpTo(0) } } },
+            onClick = {
+                // Pasamos el bloque de navegación como el parámetro 'onLogoutSuccess'
+                editProfileViewModel.logout {
+                    navController.navigate(AppRoutes.LOGIN) {
+                        popUpTo(0) { inclusive = true }
+                    }
+                }
+            },
             colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
             modifier = Modifier.fillMaxWidth()
         ) {

@@ -13,7 +13,6 @@ fun LogoutScreen(
     viewModel: LoginViewModel,
     onConfirm: () -> Unit,
     onCancel: () -> Unit,
-
 ) {
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
@@ -25,8 +24,8 @@ fun LogoutScreen(
 
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
             Button(onClick = {
-                viewModel.logout(onLogoutSuccess = onConfirm) // Primero limpiamos la sesión
-                onConfirm()        // Luego ejecutamos la navegación
+                viewModel.logout()
+                onConfirm()
             }) {
                 Text("Yes, Logout")
             }
