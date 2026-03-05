@@ -51,7 +51,7 @@ fun AppNavGraph(
             modifier = Modifier.padding(paddingValues)
         ) {
             // ------------------- LOGIN SCREEN -------------------
-            // First screen of the app. Navigates to HOME on success
+            // First screen of the app. Navigates to VEHICLE_LIST on success
             composable(AppRoutes.LOGIN) {
                 LoginScreen(
                     viewModel = loginViewModel,
