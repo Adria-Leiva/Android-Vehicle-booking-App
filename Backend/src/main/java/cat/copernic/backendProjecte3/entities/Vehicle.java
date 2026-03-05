@@ -9,10 +9,12 @@ import cat.copernic.backendProjecte3.enums.TipusVehicle;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Entity
 @Table(name = "vehicle")
@@ -53,10 +55,18 @@ public class Vehicle {
 
     private String rutaDocumentacioPrivada;
 
-    
+    @Lob
+    @Column(columnDefinition = "LONGBLOB")
+    private byte[] foto;
+
     @OneToMany(mappedBy = "vehicle")
     @JsonIgnore
     private List<Reserva> reservas = new ArrayList<>();
+
+    @JsonProperty("foto")
+    public String getFotoVehicle() {
+        return foto != null ? Base64.getEncoder().encodeToString(foto) : null;
+    }
 
     public Vehicle() {}
 
@@ -156,6 +166,14 @@ public class Vehicle {
         this.rutaDocumentacioPrivada = rutaDocumentacioPrivada;
     }
 
+    public byte[] getFoto() {
+        return foto;
+    }
+
+    public void setFoto(byte[] foto) {
+        this.foto = foto;
+    }
+
     public List<Reserva> getReservas() {
         return reservas;
     }
@@ -209,7 +227,8 @@ public class Vehicle {
         sb.append("Vehicle{");
         sb.append("matricula=").append(matricula);
         sb.append(", tipusVehicle=").append(tipusVehicle);
-        sb.append(", nom=").append(nom);  // AFEGIT NOM AL toString
+        sb.append(", nom=").append(nom);
+        sb.append(", foto=").append(foto != null ? "foto present (" + foto.length + " bytes)" : "sense foto");
         sb.append(", motor=").append(motor);
         sb.append(", potencia=").append(potencia);
         sb.append(", color=").append(color);
