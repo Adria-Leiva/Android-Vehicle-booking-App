@@ -7,7 +7,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.rememberNavController
 
 import cat.copernic.mobile.core.network.RetrofitInstance
@@ -56,12 +57,16 @@ fun AppContent() {
     val vehicleViewModel = remember { VehicleViewModel() }
     val reservaViewModel = remember { ReservaViewModel() }
 
+    //ViewModel login status
+    val isLoggedIn by loginViewModel.isLoggedIn.collectAsStateWithLifecycle(false)
+
     // ------------------- NAVIGATION GRAPH -------------------
     // Pass all ViewModels to the main navigation graph
     AppNavGraph(
         navController = navController,
         loginViewModel = loginViewModel,
         vehicleViewModel = vehicleViewModel,
-        reservaViewModel = reservaViewModel
+        reservaViewModel = reservaViewModel,
+        isLoggedIn = isLoggedIn
     )
 }

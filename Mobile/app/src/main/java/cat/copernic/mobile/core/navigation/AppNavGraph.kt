@@ -33,19 +33,21 @@ fun AppNavGraph(
     navController: NavHostController,
     loginViewModel: LoginViewModel,
     vehicleViewModel: VehicleViewModel,
-    reservaViewModel: ReservaViewModel
+    reservaViewModel: ReservaViewModel,
+    isLoggedIn: Boolean
 ) {
     Scaffold(
         bottomBar = {
             BottomNavigationBar(
                 navController = navController,
-                currentRoute = null
+                currentRoute = null,
+                isLoggedIn = isLoggedIn
             )
         }
     ) { paddingValues ->
         NavHost(
             navController = navController,
-            startDestination = AppRoutes.LOGIN,
+            startDestination = AppRoutes.VEHICLE_LIST,
             modifier = Modifier.padding(paddingValues)
         ) {
             // ------------------- LOGIN SCREEN -------------------
@@ -53,7 +55,7 @@ fun AppNavGraph(
             composable(AppRoutes.LOGIN) {
                 LoginScreen(
                     viewModel = loginViewModel,
-                    onLoginSuccess = { navController.navigate(AppRoutes.HOME) },
+                    onLoginSuccess = { navController.navigate(AppRoutes.VEHICLE_LIST) },
                     onForgotPassword = { navController.navigate(AppRoutes.FORGOT_PASSWORD) },
                     onRegisterClick = { navController.navigate(AppRoutes.REGISTER) }
                 )
@@ -92,6 +94,7 @@ fun AppNavGraph(
                     onBackPressed = { navController.popBackStack() }
                 )
             }
+
             //------------------- RESERVATIONS SECTION -------------------
             // Todo: caldra adaptar-ho versio amb email + la nevacio a pantalla de detalls reserva
             // El user accedeix a les seves reserves

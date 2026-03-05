@@ -1,8 +1,8 @@
 package cat.copernic.mobile.core.components
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Login
 import androidx.compose.material.icons.filled.CalendarToday
-//import androidx.compose.material.icons.filled.CalendarToday //TODO: TEMPORARILY COMMENTED
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.*
@@ -21,7 +21,8 @@ import cat.copernic.mobile.core.navigation.AppRoutes
 @Composable
 fun BottomNavigationBar(
     navController: NavHostController,
-    currentRoute: String?
+    currentRoute: String?,
+    isLoggedIn: Boolean
 ) {
     NavigationBar {
         // ------------------- VEHICLES TAB -------------------
@@ -53,19 +54,40 @@ fun BottomNavigationBar(
             label = { Text("Reservations") }
         )
 
-        // ------------------- PROFILE TAB -------------------
-        // Navigates to the edit profile screen
+        // ------------------- PROFILE/LOGIN TAB -------------------
+        // Shows Profile if logged in, otherwise shows Login
         NavigationBarItem(
-            selected = currentRoute == AppRoutes.EDIT_PROFILE,
+            selected = if (isLoggedIn) {
+                currentRoute == AppRoutes.EDIT_PROFILE
+            }
+            else {
+                currentRoute == AppRoutes.LOGIN
+            },
             onClick = {
-                // Navigate to edit profile, clearing back stack to avoid stacking
-                navController.navigate(AppRoutes.EDIT_PROFILE) {
-                    popUpTo(AppRoutes.EDIT_PROFILE) { inclusive = true }
-                    launchSingleTop = true
+                if (isLoggedIn) {
+                    // Navigate to profile
+                    navController.navigate(AppRoutes.EDIT_PROFILE) {
+                        popUpTo(AppRoutes.EDIT_PROFILE) { inclusive = true }
+                        launchSingleTop = true
+                    }
+                }
+                else {
+                    // Navigate to login
+                    navController.navigate(AppRoutes.LOGIN) {
+                        popUpTo(0) { inclusive = true }
+                        launchSingleTop = true
+                    }
                 }
             },
-            icon = { Icon(Icons.Default.Person, contentDescription = "Profile") },
-            label = { Text("Profile") }
+            icon = {
+                Icon(
+                    imageVector = if (isLoggedIn) Icons.Default.Person else Icons.AutoMirrored.Filled.Login,
+                    contentDescription = if (isLoggedIn) "Profile" else "Login"
+                )
+            },
+            label = {
+                Text(if (isLoggedIn) "Profile" else "Log In")
+            }
         )
     }
 }
