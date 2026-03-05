@@ -22,7 +22,7 @@ class SessionManager(context: Context) {
 
     fun fetchAuthToken(): String? = prefs.getString(USER_TOKEN, null)
 
-    // ESTA ES LA FUNCIÓN QUE TE FALLA
+
     fun fetchEmail(): String? = prefs.getString(USER_EMAIL, null)
 
     fun clearSession() {
