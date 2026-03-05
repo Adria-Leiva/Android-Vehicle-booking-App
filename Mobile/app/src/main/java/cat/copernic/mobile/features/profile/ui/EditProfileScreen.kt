@@ -5,6 +5,7 @@ package cat.copernic.mobile.features.profile.ui
 
 import android.os.Build
 import android.provider.MediaStore
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
@@ -74,6 +75,9 @@ fun EditProfileScreen(
 
     val state by viewModel.state.collectAsState()
 
+    LaunchedEffect(Unit) {
+        viewModel.getCurrentUser()
+    }
     // Gestión de navegación tras éxito
     LaunchedEffect(state) {
         when (state) {
@@ -89,9 +93,11 @@ fun EditProfileScreen(
                 dataCaducitatDocument = try { LocalDate.parse(user.dataCaducitatDocument) } catch (_: Exception) { null }
                 dataCaducitatLlicencia = try { LocalDate.parse(user.dataCaducitatLlicencia) } catch (_: Exception) { null }
             }
-            EditProfileState.Success -> {
-                // Opcional: Mostrar mensaje de éxito o navegar
-                android.widget.Toast.makeText(context, "Perfil actualizado", android.widget.Toast.LENGTH_SHORT).show()
+            is EditProfileState.Success -> {
+                Toast.makeText(context, "Perfil actualizado", Toast.LENGTH_SHORT).show()
+            }
+            is EditProfileState.Error -> {
+                Toast.makeText(context, (state as EditProfileState.Error).message, Toast.LENGTH_SHORT).show()
             }
             else -> {}
         }
@@ -199,9 +205,9 @@ fun EditProfileScreen(
                     nac = nacionalitat,
                     email = email,
                     pass = passwordAEnviar,
-                    fDoc = fotoDocUri?.toFile(context),
-                    fLic = fotoLlicenciaUri?.toFile(context),
-                    fUsu = fotoUsuariUri?.toFile(context)
+                    fotoDoc = fotoDocUri?.toFile(context),
+                    fotoLicencia = fotoLlicenciaUri?.toFile(context),
+                    fotoUsuario = fotoUsuariUri?.toFile(context)
                 )
             },
             modifier = Modifier.fillMaxWidth(),
