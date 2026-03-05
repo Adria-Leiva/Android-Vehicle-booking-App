@@ -378,7 +378,7 @@ Board filtrat pel milestone del Sprint.
 image::img/Spring3_Ruben.png[Board inicial,800] 
 
 == Adrià 
-image::img/inici_sprint_3_adria.png[Board inicial,400]
+image::img/inici_sprint_3_adria.png[Board inicial,600]
 
 == Ángel
 image::[Board inicial,600]
@@ -392,7 +392,7 @@ Board final del Sprint.
 image::img/Spring3Final_Ruben.png[Board final,800]
 
 == Adrià 
-image::img/final_sprint_3_adria.png[Board final,500]
+image::img/final_sprint_3_adria.png[Board final,700]
 
 == Ángel
 image::[Board final,600]
