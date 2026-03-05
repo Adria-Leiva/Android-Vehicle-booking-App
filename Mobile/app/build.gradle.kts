@@ -57,8 +57,9 @@ dependencies {
 
 
     implementation(libs.androidx.tracing.perfetto.handshake)
-    implementation(libs.play.services.cast.framework)
+    //implementation(libs.play.services.cast.framework)
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
     //implementation(libs.androidx.compose.foundation)
     // implementation(libs.play.services.cast.framework)
     // implementation(libs.androidx.tracing.perfetto.handshake)

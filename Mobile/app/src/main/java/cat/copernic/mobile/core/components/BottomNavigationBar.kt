@@ -1,6 +1,7 @@
 package cat.copernic.mobile.core.components
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CalendarToday
 //import androidx.compose.material.icons.filled.CalendarToday //TODO: TEMPORARILY COMMENTED
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.Person
@@ -40,8 +41,7 @@ fun BottomNavigationBar(
         )
 
         // ------------------- RESERVATIONS TAB -------------------
-        //TODO: TEMPORARILY COMMENTED
-        /*NavigationBarItem(
+        NavigationBarItem(
             selected = currentRoute == AppRoutes.RESERVATIONS,
             onClick = {
                 navController.navigate(AppRoutes.RESERVATIONS) {
@@ -51,7 +51,7 @@ fun BottomNavigationBar(
             },
             icon = { Icon(Icons.Default.CalendarToday, contentDescription = "Reservations") },
             label = { Text("Reservations") }
-        )*/
+        )
 
         // ------------------- PROFILE TAB -------------------
         // Navigates to the edit profile screen
