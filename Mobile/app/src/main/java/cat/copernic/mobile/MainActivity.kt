@@ -46,16 +46,18 @@ class MainActivity : ComponentActivity() {
 fun AppContent() {
     // ------------------- NAVIGATION SETUP -------------------
     val navController = rememberNavController()
+    val context = androidx.compose.ui.platform.LocalContext.current
 
-    // ------------------- VIEW MODELS SETUP -------------------
-    // Create API and repository instances for authentication
-    val authApi = RetrofitInstance.getRetrofit().create(AuthApi::class.java)
-    val authRepository = remember { AuthRepositoryImpl(authApi) }
+    val sessionManager = remember { cat.copernic.mobile.core.session.SessionManager(context) }
+    val authApi = remember { RetrofitInstance.getRetrofit(context).create(AuthApi::class.java) }
+    val authRepository = remember { AuthRepositoryImpl(authApi, sessionManager) }
 
-    // Create ViewModels for each feature
     val loginViewModel = remember { LoginViewModel(authRepository) }
     val vehicleViewModel = remember { VehicleViewModel() }
     val reservaViewModel = remember { ReservaViewModel() }
+    val registerViewModel = remember { RegisterViewModel(authRepository) } // <- Ya no saldrá el aviso
+    val editProfileViewModel = remember { EditProfileViewModel(authRepository, sessionManager) }
+
 
     // ------------------- NAVIGATION GRAPH -------------------
     // Pass all ViewModels to the main navigation graph
@@ -65,4 +67,45 @@ fun AppContent() {
         vehicleViewModel = vehicleViewModel,
         reservaViewModel = reservaViewModel
     )
+
+    // AÑADIDO: Ahora usamos registerViewModel aquí
+        composable(AppRoutes.REGISTER) {
+            RegisterScreen(
+                navController = navController,
+                viewModel = registerViewModel,
+                onBackToLogin = {
+                    navController.navigate(AppRoutes.LOGIN) {
+                        popUpTo(AppRoutes.LOGIN) { inclusive = true }
+                    }
+                }
+            )
+        }
+
+        // AÑADIDO: Ruta de olvidar contraseña
+        composable(AppRoutes.FORGOT_PASSWORD) {
+            ForgotPasswordScreen(
+                onBackToLogin = { navController.navigate(AppRoutes.LOGIN) }
+            )
+        }
+
+        composable(AppRoutes.EDIT_PROFILE) {
+            EditProfileScreen(
+                navController = navController,
+                viewModel = editProfileViewModel
+            )
+        }
+
+        composable(AppRoutes.LOGOUT) {
+            LogoutScreen(
+                viewModel = loginViewModel,
+                onConfirm = {
+                    loginViewModel.logout {
+                        navController.navigate(AppRoutes.HOME) {
+                            popUpTo(AppRoutes.HOME) { inclusive = true }
+                        }
+                    }
+                },
+                onCancel = { navController.popBackStack() }
+            )
+        }
 }

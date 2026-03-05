@@ -74,18 +74,49 @@ public class ClientService {
      * @throws ErrorAltaException 
      */
     @Transactional
-    public Client registrarNouClient(Client dadesClient, String passwordEnClar) throws ErrorAltaException {
-        if (clientRepo.existsById(dadesClient.getUsername())) {
-            throw new ErrorAltaException("Ja existeix un usuari amb aquest email");
-        }
-        
-        // Encriptem password
-        dadesClient.setPassword(PasswordHasher.encode(passwordEnClar));
-        
-        // Assignem estat actiu directament (sense validació posterior)
-        // dadesClient.setActiu(true); // Si tinguessis un camp boolean
-        
-        return clientRepo.save(dadesClient);
+public Client registrarNouClient(Client dadesClient, String passwordEnClar) throws ErrorAltaException {
+
+    // Validaciones obligatorias
+    if (dadesClient.getEmail() == null || dadesClient.getEmail().isBlank()) {
+        throw new ErrorAltaException("Email obligatori");
     }
-    
+    if (dadesClient.getNomComplet() == null || dadesClient.getNomComplet().isBlank()) {
+        throw new ErrorAltaException("Nom complet obligatori");
+    }
+    if (dadesClient.getDni() == null || !dadesClient.getDni().matches("\\d{8}[A-Za-z]")) {
+        throw new ErrorAltaException("DNI invàlid. Format correcte: 8 números + 1 lletra");
+    }
+    if (dadesClient.getTipusLlicencia() == null || dadesClient.getTipusLlicencia().isBlank()) {
+        throw new ErrorAltaException("Tipus de llicència obligatori");
+    }
+    if (dadesClient.getDataCaducitatDocument() == null) {
+        throw new ErrorAltaException("Data de caducitat del document obligatoria");
+    }
+    if (dadesClient.getDataCaducitatLlicencia() == null) {
+        throw new ErrorAltaException("Data de caducitat de la llicència obligatoria");
+    }
+    if (dadesClient.getNumeroTargetaCredit() == null || dadesClient.getNumeroTargetaCredit().isBlank()) {
+        throw new ErrorAltaException("Número de targeta de crèdit obligatori");
+    }
+    if (dadesClient.getAdreca() == null || dadesClient.getAdreca().isBlank()) {
+        throw new ErrorAltaException("Adreça obligatoria");
+    }
+    if (dadesClient.getNacionalitat() == null || dadesClient.getNacionalitat().isBlank()) {
+        throw new ErrorAltaException("Nacionalitat obligatoria");
+    }
+    if (passwordEnClar == null || passwordEnClar.isBlank()) {
+        throw new ErrorAltaException("Password obligatori");
+    }
+
+    // Evitar duplicados
+    if (clientRepo.existsById(dadesClient.getEmail())) {
+        throw new ErrorAltaException("Ja existeix un usuari amb aquest email");
+    }
+
+    // Encriptar password
+    dadesClient.setPassword(PasswordHasher.encode(passwordEnClar));
+
+    // Guardar cliente
+    return clientRepo.save(dadesClient);
+}
 }
