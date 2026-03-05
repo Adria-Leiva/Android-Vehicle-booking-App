@@ -14,13 +14,16 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
+import cat.copernic.mobile.core.session.SessionManager
 import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
 import cat.copernic.mobile.model.Vehicle
 import java.math.BigDecimal
@@ -28,13 +31,32 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Date
 
-// --- LA PANTALLA QUE USA EL VIEWMODEL ---
+
 @Composable
-fun LlistatReservesScreen(viewModel: ReservaViewModel = viewModel()) {
+fun LlistatReservesScreen(viewModel: ReservaViewModel) {
+
+    //Obtenim el context actual de la aplicacio
+    val context = LocalContext.current
+
+    //Inicialitzem el SessionManager amb remember
+    // per evitar perdre-ho al refrescar
+    val sessionManager = remember{ SessionManager(context) }
+
+    val emailGuardat = sessionManager.fetchEmail()
+
+    LaunchedEffect(emailGuardat) {
+        if (emailGuardat != null) {
+            // Llamamos a la función del ViewModel pasando el email recuperado
+            viewModel.fetchReservesByEmail()
+        } else {
+            // Opcional: Aquí podrías redirigir al Login si no hay email
+            println("Error: User Not logged")
+        }
+    }
 
     LlistatReservesContent(viewModel.reservesList,viewModel.isLoading)
 }
-// --- LA PANTALLA "ESTÚPIDA" (Solo pinta lo que le llega) ---
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LlistatReservesContent(
@@ -93,24 +115,6 @@ fun LlistatReservesContent(
         }
     }
 }
-@Preview(showBackground = true, showSystemUi = true)
-@Composable
-fun LlistatReservesPreview() {
-    // Creamos una lista "Mocada" (falsa) para la vista previa
-    val datosFalsos = listOf(
-        Reserva(idReserva = 1L, importTotal = java.math.BigDecimal("100.0"), vehicle = Vehicle(matricula = "1234-ABC",nom="Toyota")),
-        Reserva(idReserva = 2L, importTotal = java.math.BigDecimal("250.0"), vehicle = Vehicle(matricula = "5678-DEF",nom="Skoda"))
-    )
-
-
-    MaterialTheme {
-        // Llamamos directamente al contenido pasándole los datos falsos e isLoading = false
-        LlistatReservesContent(
-            llistaReserves = datosFalsos,
-            isLoading = false
-        )
-    }
-}
 
 
 
@@ -159,6 +163,25 @@ fun ItemReserva(reserva: Reserva) {
     }
 }
 
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun LlistatReservesPreview() {
+    // Creamos una lista "Mocada" (falsa) para la vista previa
+    val datosFalsos = listOf(
+        Reserva(idReserva = 1L, importTotal = 100.0, vehicle = Vehicle(matricula = "1234-ABC",nom="Toyota")),
+        Reserva(idReserva = 2L, importTotal = 250.0, vehicle = Vehicle(matricula = "5678-DEF",nom="Skoda"))
+    )
+
+
+    MaterialTheme {
+        // Llamamos directamente al contenido pasándole los datos falsos e isLoading = false
+        LlistatReservesContent(
+            llistaReserves = datosFalsos,
+            isLoading = false
+        )
+    }
+}
+
 
 @Preview(showBackground = true, name = "Vista Previa Tarjeta")
 @Composable
@@ -167,9 +190,9 @@ fun ItemReservaPreview() {
     val date: Date = Date()
     val reservaDeEjemplo = Reserva(
         idReserva = 99L,
-        dataInici = LocalDate.now(),
-        dataFi = LocalDate.now().plusDays(2),
-        importTotal = BigDecimal("120.00"),
+        dataInici = LocalDate.now().toString(),
+        dataFi = LocalDate.now().plusDays(2).toString(),
+        importTotal = 120.00,
         vehicle = Vehicle(matricula = "1234-BBB", color = "Negre", nom = "BMW")
     )
 

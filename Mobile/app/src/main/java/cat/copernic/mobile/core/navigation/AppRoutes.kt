@@ -11,7 +11,6 @@ object AppRoutes {
     const val REGISTER = "register"
     const val FORGOT_PASSWORD = "forgot"
 
-    const val LOGOUT = "logout"
 
 
     // ------------------- HOME ROUTES -------------------
@@ -29,4 +28,7 @@ object AppRoutes {
 
     // ------------------- PROFILE ROUTES -------------------
     const val EDIT_PROFILE = "edit_profile"
+
+    //-------------------- LOG OUT ROUTES ------------------
+    const val LOGOUT = "logout"
 }

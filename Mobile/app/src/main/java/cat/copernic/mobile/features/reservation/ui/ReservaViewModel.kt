@@ -9,7 +9,7 @@ import androidx.lifecycle.viewModelScope
 import cat.copernic.mobile.features.reservation.data.ReservaRepository
 import kotlinx.coroutines.launch
 
-class ReservaViewModel(private val repository: ReservaRepository = ReservaRepository()):ViewModel() {
+class ReservaViewModel(private val repository: ReservaRepository):ViewModel() {
     // Estado de la lista
     //var reservesList: List<Reserva> by mutableStateOf(listOf())
     var reservesList by mutableStateOf(listOf<Reserva>())
@@ -23,14 +23,28 @@ class ReservaViewModel(private val repository: ReservaRepository = ReservaReposi
         .addInterceptor(logging)
         .build()*/
     init {
-        fetchReserves()
+        fetchReservesByEmail()
     }
     fun fetchReserves() {
         viewModelScope.launch {
             isLoading = true
             try {
-                //reservesList = repository.fetchMyReserves()
                 reservesList = repository.fetchAllReserves()
+                //reservesList = repository.fetchMyReserves()
+            } catch (e: Exception) {
+                println("DEBUGG_APP: Error making the connection: ${e.message}")
+                e.printStackTrace()
+            } finally {
+                isLoading = false
+            }
+        }
+    }
+    fun fetchReservesByEmail() {
+        viewModelScope.launch {
+            isLoading = true
+            try {
+                //reservesList = repository.fetchAllReserves()
+                reservesList = repository.fetchMyReserves()
             } catch (e: Exception) {
                 println("DEBUGG_APP: Error making the connection: ${e.message}")
                 e.printStackTrace()

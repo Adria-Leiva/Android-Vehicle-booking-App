@@ -1,11 +1,13 @@
 package cat.copernic.mobile.core.network
 
 import cat.copernic.mobile.core.session.SessionManager
-import cat.copernic.mobile.features.reservation.data.ReservaApiService
+import cat.copernic.mobile.features.reservation.api.ReservaApiService
+
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonDeserializer
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
+
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.time.LocalDate
@@ -14,6 +16,10 @@ object RetrofitInstance {
 
     private const val BASE_URL = "http://10.0.2.2:8080/"
 
+    /**
+     * Ahora necesitamos el contexto para inicializar el SessionManager
+     * y poder recuperar el Token de las SharedPreferences.
+     */
     private val gson = GsonBuilder()
         .registerTypeAdapter(LocalDate::class.java, JsonDeserializer { json, _, _ ->
             LocalDate.parse(json.asJsonPrimitive.asString)
