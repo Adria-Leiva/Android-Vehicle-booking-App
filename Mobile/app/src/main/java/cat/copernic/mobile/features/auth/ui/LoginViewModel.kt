@@ -3,6 +3,7 @@ package cat.copernic.mobile.features.auth.ui
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import cat.copernic.mobile.core.session.SessionManager
 import cat.copernic.mobile.features.auth.data.repository.AuthRepositoryImpl
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -17,7 +18,8 @@ sealed class LoginState {
 }
 
 class LoginViewModel(
-    private val repository: AuthRepositoryImpl
+    private val repository: AuthRepositoryImpl,
+    private val sessionManager: SessionManager
 ) : ViewModel() {
 
     var loginState = mutableStateOf<LoginState>(LoginState.Idle)
@@ -33,15 +35,16 @@ class LoginViewModel(
 
     // Función de login simple (sin tokens)
     fun login(email: String, password: String) {
-        loginState.value = LoginState.Loading
         viewModelScope.launch {
             try {
-                val role = repository.login(email, password) // backend devuelve role
-                loggedUserEmail.value = email
+                val response = repository.login(email, password)
+                // Aquí es donde centralizamos la lógica de guardado
+                sessionManager.saveSession(response.token, email)
+
                 loginState.value = LoginState.Success
-                _isLoggedIn.value = true // Update the private mutable state
+                _isLoggedIn.value = true
             } catch (e: Exception) {
-                loginState.value = LoginState.Error(e.message ?: "Error en login")
+                loginState.value = LoginState.Error(e.message ?: "Error desconocido")
             }
         }
     }
@@ -49,8 +52,9 @@ class LoginViewModel(
     // Función de logout simple
     fun logout() {
         // Limpiar estado
+        sessionManager.clearSession()
         loggedUserEmail.value = null
         loginState.value = LoginState.Idle
-        _isLoggedIn.value = false  // 👇 Important: marcar com a desloguejat
+        _isLoggedIn.value = false
     }
 }

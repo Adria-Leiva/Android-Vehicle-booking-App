@@ -54,9 +54,8 @@ class RegisterViewModel(
                 fotoLlicencia,
                 fotoUsuari
             )
-            _registerState.value =
-                if (result.isSuccess) RegisterState.Success
-                else RegisterState.Error(result.exceptionOrNull()?.message ?: "Error en registro")
+            _registerState.value = if (result.isSuccess) RegisterState.Success
+            else RegisterState.Error(result.exceptionOrNull()?.message ?: "Error en registro")
         }
     }
 }

@@ -1,5 +1,7 @@
 package cat.copernic.mobile.core.navigation
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -11,8 +13,12 @@ import cat.copernic.mobile.core.components.BottomNavigationBar
 import cat.copernic.mobile.features.auth.ui.LoginScreen
 import cat.copernic.mobile.features.auth.ui.ForgotPasswordScreen
 import cat.copernic.mobile.features.auth.ui.LoginViewModel
+import cat.copernic.mobile.features.auth.ui.RegisterScreen
+import cat.copernic.mobile.features.auth.ui.RegisterViewModel
 import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 import cat.copernic.mobile.features.profile.ui.EditProfileScreen
+import cat.copernic.mobile.features.profile.ui.EditProfileViewModel
+import cat.copernic.mobile.features.profile.ui.LogoutScreen
 import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
 import cat.copernic.mobile.features.reservation.ui.screens.LlistatReservesScreen
 import cat.copernic.mobile.features.vehicles.ui.VehicleDetailScreen
@@ -28,10 +34,13 @@ import cat.copernic.mobile.features.vehicles.ui.VehicleListScreen
  * @param loginViewModel ViewModel for login screen
  * @param vehicleViewModel ViewModel for vehicle screens
  */
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun AppNavGraph(
     navController: NavHostController,
     loginViewModel: LoginViewModel,
+    registerViewModel: RegisterViewModel,
+    editProfileViewModel: EditProfileViewModel, // <-- recibe correctamente
     vehicleViewModel: VehicleViewModel,
     reservaViewModel: ReservaViewModel,
     isLoggedIn: Boolean
@@ -63,13 +72,32 @@ fun AppNavGraph(
 
             // ------------------- REGISTER SCREEN -------------------
             // Placeholder for future implementation
-            composable(AppRoutes.REGISTER) {} //TODO: TEMPORARILY COMMENTED
+            composable("register") {
+                RegisterScreen(
+                    navController = navController,
+                    viewModel = registerViewModel, // Asegúrate de tener este ViewModel creado
+                    onBackToLogin = {
+                        navController.popBackStack() // Vuelve atrás
+                    }
+                )
+            }
 
             // ------------------- FORGOT PASSWORD SCREEN -------------------
             // Password recovery screen. Returns to LOGIN when finished.
             composable(AppRoutes.FORGOT_PASSWORD) {
                 ForgotPasswordScreen(
                     onBackToLogin = { navController.popBackStack() }
+                )
+            }
+
+
+            // ------------------- LOGOUT SCREEN -------------------
+
+            composable(AppRoutes.LOGOUT) {
+                LogoutScreen(
+                    viewModel = loginViewModel,
+                    onConfirm = { navController.navigate(AppRoutes.LOGIN) { popUpTo(0) } },
+                    onCancel = { navController.popBackStack() }
                 )
             }
 
@@ -109,17 +137,13 @@ fun AppNavGraph(
             // User profile editing screen. Can be accessed directly or via bottom nav.
             composable(AppRoutes.EDIT_PROFILE) {
                 EditProfileScreen(
-                    onBack = { navController.popBackStack() },
-                    onLogout = {
-                        // Navigate back to login and clear entire back stack
-                        navController.navigate(AppRoutes.LOGIN) {
-                            popUpTo(0) { inclusive = true }
-                        }
-                    }
+                    navController = navController,
+                    editProfileViewModel = editProfileViewModel
                 )
+            }
+
             }
         }
 
     }
 
-}
