@@ -1,15 +1,21 @@
 package cat.copernic.mobile.model
 
+import android.net.Uri
+import java.time.LocalDate
+
 data class Client(
+    var nom: String = "",
     var dni: String = "",
     var adreca: String = "",
     var carnetConduir: String = "",
     var numeroTargetaCredit: String = "",
-    var reservas: MutableList<Reserva> = mutableListOf()
+    var dataCaducitatDocument: LocalDate? = null,
+    var dataCaducitatLlicencia: LocalDate? = null,
+    var nacionalitat: String = "",
+    var fotoDocumentUri: Uri? = null,
+    var fotoLlicenciaUri: Uri? = null,
+    var fotoUsuariUri: Uri? = null
 ) : Usuari() {
-
-    // equals y hashCode ya están gestionados automáticamente por 'data class' con 'dni'
-    // Si quieres que solo 'dni' determine la igualdad, podemos sobreescribirlo:
 
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
@@ -20,7 +26,10 @@ data class Client(
     override fun hashCode(): Int = dni.hashCode()
 
     override fun toString(): String {
-        return "Client(dni=$dni, adreca=$adreca, carnetConduir=$carnetConduir, " +
-                "numeroTargetaCredit=$numeroTargetaCredit, reservas=$reservas)"
+        return "Client(nom=$nom, dni=$dni, adreca=$adreca, carnetConduir=$carnetConduir, " +
+                "numeroTargetaCredit=$numeroTargetaCredit, dataCaducitatDocument=$dataCaducitatDocument, " +
+                "dataCaducitatLlicencia=$dataCaducitatLlicencia, nacionalitat=$nacionalitat, " +
+                "email=$email, password=$password, fotoDocumentUri=$fotoDocumentUri, " +
+                "fotoLlicenciaUri=$fotoLlicenciaUri, fotoUsuariUri=$fotoUsuariUri)"
     }
 }

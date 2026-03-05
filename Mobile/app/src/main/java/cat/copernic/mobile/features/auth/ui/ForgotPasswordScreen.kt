@@ -8,10 +8,13 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
-fun ForgotPasswordScreen(onBackToLogin: () -> Unit) {
-    // Estado local del email
+fun ForgotPasswordScreen(
+    viewModel: ForgotPasswordViewModel = viewModel(),
+    onBackToLogin: () -> Unit
+) {
     var email by remember { mutableStateOf("") }
 
     Column(
@@ -24,27 +27,36 @@ fun ForgotPasswordScreen(onBackToLogin: () -> Unit) {
         Text("Recover Password", style = MaterialTheme.typography.headlineMedium)
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Campo de email
         OutlinedTextField(
             value = email,
             onValueChange = { email = it },
-            label = { Text("Mail") },
+            label = { Text("Email") },
             modifier = Modifier.fillMaxWidth()
         )
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Botones
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Button(onClick = { /* Simular envío de correo */ }) {
+            Button(onClick = {
+                viewModel.email = email
+                viewModel.sendRecoveryEmail()
+            }) {
                 Text("Send Mail")
             }
+
             OutlinedButton(onClick = onBackToLogin) {
                 Text("Back")
             }
+        }
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        // Mostrar mensaje automáticamente desde el ViewModel
+        if (viewModel.message.isNotEmpty()) {
+            Text(viewModel.message)
         }
     }
 }

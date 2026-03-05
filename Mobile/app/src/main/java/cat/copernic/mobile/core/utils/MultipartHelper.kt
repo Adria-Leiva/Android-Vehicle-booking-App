@@ -17,12 +17,12 @@ object MultipartHelper {
     // Alias más intuitivo
     fun createTextPart(text: String): RequestBody = createRequestBody(text)
 
-// ------------------- ARCHIVOS -------------------
-/** Convierte un File en MultipartBody.Part con tipo "image" */
-fun createFilePart(name: String, file: File?): MultipartBody.Part? {
-return file?.let {
-val requestFile = it.asRequestBody("image/*".toMediaType())
-MultipartBody.Part.createFormData(name, it.name, requestFile)
-}
-}
+    // ------------------- ARCHIVOS -------------------
+    /** Convierte un File en MultipartBody.Part con tipo "image" */
+    fun createFilePart(name: String, file: File?): MultipartBody.Part? {
+        return file?.let {
+            val requestFile = it.asRequestBody("image/*".toMediaType())
+            MultipartBody.Part.createFormData(name, it.name, requestFile)
+        }
+    }
 }
