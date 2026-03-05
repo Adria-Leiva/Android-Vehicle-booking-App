@@ -29,7 +29,8 @@ class ReservaViewModel(private val repository: ReservaRepository = ReservaReposi
         viewModelScope.launch {
             isLoading = true
             try {
-                reservesList = repository.fetchMyReserves()
+                //reservesList = repository.fetchMyReserves()
+                reservesList = repository.fetchAllReserves()
             } catch (e: Exception) {
                 println("DEBUGG_APP: Error making the connection: ${e.message}")
                 e.printStackTrace()
