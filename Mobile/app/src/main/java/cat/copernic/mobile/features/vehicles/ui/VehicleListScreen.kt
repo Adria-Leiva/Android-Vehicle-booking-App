@@ -37,7 +37,7 @@ import java.time.format.DateTimeFormatter
 @Composable
 fun VehicleListScreen(
     onVehicleClick: (String) -> Unit,
-    onBackPressed: () -> Unit,
+    /*onBackPressed: () -> Unit,*/
     modifier: Modifier = Modifier,
     viewModel: VehicleViewModel = viewModel()
 ) {
@@ -74,11 +74,11 @@ fun VehicleListScreen(
                 title = { Text("Vehicles", fontWeight = FontWeight.SemiBold) },
 
                 // Back button navigation
-                navigationIcon = {
+                /*navigationIcon = {
                     IconButton(onClick = onBackPressed) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
-                },
+                },*/
 
                 // Sort button in top bar
                 actions = {
