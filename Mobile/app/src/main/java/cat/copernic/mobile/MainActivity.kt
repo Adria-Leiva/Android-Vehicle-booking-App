@@ -8,19 +8,16 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
+
 import androidx.navigation.compose.rememberNavController
-import cat.copernic.mobile.core.navigation.AuthRoutes
+
 import cat.copernic.mobile.core.network.RetrofitInstance
 import cat.copernic.mobile.features.auth.data.api.AuthApi
 import cat.copernic.mobile.features.auth.data.repository.AuthRepositoryImpl
 import cat.copernic.mobile.features.auth.ui.LoginViewModel
 import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 import cat.copernic.mobile.core.navigation.AppNavGraph
+import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
 
 /**
  * ------------------- MAIN ACTIVITY -------------------
@@ -58,14 +55,14 @@ fun AppContent() {
     // Create ViewModels for each feature
     val loginViewModel = remember { LoginViewModel(authRepository) }
     val vehicleViewModel = remember { VehicleViewModel() }
-    //val reservaViewModel = remember { ReservaViewModel() } //TODO: TEMPORARILY COMMENTED
+    val reservaViewModel = remember { ReservaViewModel() }
 
     // ------------------- NAVIGATION GRAPH -------------------
     // Pass all ViewModels to the main navigation graph
     AppNavGraph(
         navController = navController,
         loginViewModel = loginViewModel,
-        vehicleViewModel = vehicleViewModel
-        //reservaViewModel = reservaViewModel //TODO: TEMPORARILY COMMENTED
+        vehicleViewModel = vehicleViewModel,
+        reservaViewModel = reservaViewModel
     )
 }

@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import cat.copernic.mobile.core.components.BottomNavigationBar
+import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
 import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 
 /**
@@ -27,7 +28,7 @@ import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 fun HomeScreen(
     navController: NavHostController,
     vehicleViewModel: VehicleViewModel,
-    //reservaViewModel: ReservaViewModel, //TODO: TEMPORARILY COMMENTED
+    reservaViewModel: ReservaViewModel,
     onLogout: () -> Unit
 ) {
     // Get current route to highlight the correct bottom navigation tab

@@ -9,6 +9,7 @@ import cat.copernic.mobile.features.auth.ui.ForgotPasswordScreen
 import cat.copernic.mobile.features.auth.ui.LoginViewModel
 import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 import cat.copernic.mobile.features.profile.ui.EditProfileScreen
+import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
 import cat.copernic.mobile.features.vehicles.ui.VehicleDetailScreen
 import cat.copernic.mobile.features.vehicles.ui.VehicleListScreen
 import cat.copernic.mobile.main.screens.HomeScreen
@@ -26,8 +27,8 @@ import cat.copernic.mobile.main.screens.HomeScreen
 fun AppNavGraph(
     navController: NavHostController,
     loginViewModel: LoginViewModel,
-    vehicleViewModel: VehicleViewModel
-    //reservaViewModel: ReservaViewModel //TODO: TEMPORARILY COMMENTED
+    vehicleViewModel: VehicleViewModel,
+    reservaViewModel: ReservaViewModel
 ) {
     NavHost(
         navController = navController,
@@ -62,7 +63,7 @@ fun AppNavGraph(
             HomeScreen(
                 navController = navController,
                 vehicleViewModel = vehicleViewModel,
-                //reservaViewModel = reservaViewModel, //TODO: TEMPORARILY COMMENTED
+                reservaViewModel = reservaViewModel, 
                 onLogout = {
                     // Navigate back to login and clear entire back stack
                     navController.navigate(AppRoutes.LOGIN) {
