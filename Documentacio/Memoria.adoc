@@ -375,7 +375,7 @@ image::img/issues_angel_final_sprint2.png[Board final,600]
 Board filtrat pel milestone del Sprint.
 
 == Rubén
-image::[Board inicial,800] 
+image::img/Spring3_Ruben.png[Board inicial,800] 
 
 == Adrià 
 image::[Board inicial,400]
@@ -389,7 +389,7 @@ image::[Board inicial,600]
 Board final del Sprint.
 
 == Rubén
-image::[Board final,800]
+image::img/Spring3Final_Ruben.png[Board final,800]
 
 == Adrià 
 image::[Board final,600]
@@ -411,9 +411,9 @@ image::[Board final,600]
 |Hores (Institut/Casa)
 
 |Rubén
-|Fer les pantalles assignades i acabar la documentació
-|Fer el retrofitInstance per poder conectar amb el backend + començar funcionalitat login i logout
-|Mirar com fer ve el retrofit perque estigui tot ben conectat.
+|Seguir fent l'apartat de Registre i fer la documentació
+|Revisió sprint2 + Correció d'errors.
+|Cap
 |6h / 2h
 
 |Adrià
@@ -428,6 +428,7 @@ image::[Board final,600]
 |Entendre-ho tot bé.
 |4h / 5h
 |===
+
 === Dia 2 — 02/03/2026
 
 [cols="1,2,2,2,1", options="header"]
@@ -439,10 +440,10 @@ image::[Board final,600]
 |Hores (Institut/Casa)
 
 |Rubén
-|Fer les pantalles assignades i acabar la documentació
-|Fer el retrofitInstance per poder conectar amb el backend + començar funcionalitat login i logout
-|Mirar com fer ve el retrofit perque estigui tot ben conectat.
-|6h / 2h
+|Revisió sprint2 + Correció d'errors
+|Acabar la branca de Registre.
+|Veure que es faci bé el Registre a la base de dades
+|6h
 
 |Adrià
 |Revisió del sprint + repartir tasques del nou sprint.
@@ -456,3 +457,106 @@ image::[Board final,600]
 |Entendre-ho tot bé.
 |4h / 5h
 |===
+
+=== Dia 3 — 03/03/2026
+
+[cols="1,2,2,2,1", options="header"]
+|===
+|Membre
+|Què es va fer ahir
+|Què es farà avui
+|Problemes / preocupacions
+|Hores (Institut/Casa)
+
+|Rubén
+|Acabar la branca de Registre.
+|Començar la pantalla Editar perfil.
+|Mirar que el editar perfil tingui les dades del registre iguals.
+|2h 
+
+|Adrià
+|Revisió del sprint + repartir tasques del nou sprint.
+|Refer la part d'ordenació de reserves + iniciar amb el RF d'anul·lar reserves.
+|El repetir la part de l'ordenació de reserves després de corregir el problema dels arxius dels IDEs m'ha portat més temps del que esperava.
+|6h
+
+|Ángel
+|Primeres pantalles sense funcionalitat.
+|Estudiar el retrofit i poder entendre com cridar al backend.
+|Entendre-ho tot bé.
+|4h / 5h
+|===
+
+=== Dia 4— 04/03/2026
+
+[cols="1,2,2,2,1", options="header"]
+|===
+|Membre
+|Què es va fer ahir
+|Què es farà avui
+|Problemes / preocupacions
+|Hores (Institut/Casa)
+
+|Rubén
+|Començar la pantalla Editar perfil
+|Acabar la pantalla de Editar perfil.
+|Mirar com fer la recuperació de contrasenya.
+|3h / 1h
+
+|Adrià
+|Revisió del sprint + repartir tasques del nou sprint.
+|Refer la part d'ordenació de reserves + iniciar amb el RF d'anul·lar reserves.
+|El repetir la part de l'ordenació de reserves després de corregir el problema dels arxius dels IDEs m'ha portat més temps del que esperava.
+|6h
+
+|Ángel
+|Primeres pantalles sense funcionalitat.
+|Estudiar el retrofit i poder entendre com cridar al backend.
+|Entendre-ho tot bé.
+|4h / 5h
+|===
+=== Dia 5 — 05/03/2026
+
+[cols="1,2,2,2,1", options="header"]
+|===
+|Membre
+|Què es va fer ahir
+|Què es farà avui
+|Problemes / preocupacions
+|Hores (Institut/Casa)
+
+|Rubén
+|Acabar la pantalla de Editar perfil
+|Fer la pantalla de recuperació de contrasenya + Documentació + Correció de errors.
+|Mirar com fer ve el retrofit perque estigui tot ben conectat.
+|4h / 4h
+
+|Adrià
+|Revisió del sprint + repartir tasques del nou sprint.
+|Refer la part d'ordenació de reserves + iniciar amb el RF d'anul·lar reserves.
+|El repetir la part de l'ordenació de reserves després de corregir el problema dels arxius dels IDEs m'ha portat més temps del que esperava.
+|6h
+
+|Ángel
+|Primeres pantalles sense funcionalitat.
+|Estudiar el retrofit i poder entendre com cridar al backend.
+|Entendre-ho tot bé.
+|4h / 5h
+|===
+
+== 🔁 Retrospective Meeting
+
+
+==== ✅ Aspectes positius
+* Bona comunicació a l'hora de organitzar el treball
+* Bon ambient de treball
+
+==== ⚠️ Aspectes a millorar
+* Parlar abans de fer un push per fer-ho mes facil per els companys
+
+
+==== 🎯 Accions concretes
+* Haber fet millor l'estructura desde el principi per tindre mes temps ara. 
+
+
+---
