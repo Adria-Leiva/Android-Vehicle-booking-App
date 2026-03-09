@@ -34,17 +34,20 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import cat.copernic.mobile.core.navigation.AppRoutes
+import cat.copernic.mobile.features.auth.ui.LoginViewModel
 import cat.copernic.mobile.features.auth.ui.NacionalitatDropdown
 import cat.copernic.mobile.features.auth.ui.ShowDatePicker
 import java.io.File
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import kotlin.math.log
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun EditProfileScreen(
     navController: NavHostController,
-    editProfileViewModel: EditProfileViewModel
+    editProfileViewModel: EditProfileViewModel,
+    loginViewModel: LoginViewModel
 ) {
     val scrollState = rememberScrollState()
     val context = LocalContext.current
@@ -230,6 +233,8 @@ fun EditProfileScreen(
             onClick = {
                 // Pasamos el bloque de navegación como el parámetro 'onLogoutSuccess'
                 editProfileViewModel.logout {
+
+                    loginViewModel.logout()
                     navController.navigate(AppRoutes.LOGIN) {
                         popUpTo(0) { inclusive = true }
                     }
