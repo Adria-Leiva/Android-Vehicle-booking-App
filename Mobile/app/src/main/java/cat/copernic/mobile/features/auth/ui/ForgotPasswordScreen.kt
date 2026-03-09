@@ -9,11 +9,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
+import cat.copernic.mobile.core.navigation.AppRoutes
 
 @Composable
 fun ForgotPasswordScreen(
-    viewModel: ForgotPasswordViewModel = viewModel(),
-    onBackToLogin: () -> Unit
+    onBackToLogin: () -> Unit,
+    navController: NavHostController,
+    viewModel: ForgotPasswordViewModel = viewModel()
 ) {
     var email by remember { mutableStateOf("") }
 
@@ -44,7 +47,7 @@ fun ForgotPasswordScreen(
                 viewModel.email = email
                 viewModel.sendRecoveryEmail()
             }) {
-                Text("Send Mail")
+                Text("Send Code")
             }
 
             OutlinedButton(onClick = onBackToLogin) {
@@ -54,9 +57,17 @@ fun ForgotPasswordScreen(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Mostrar mensaje automáticamente desde el ViewModel
-        if (viewModel.message.isNotEmpty()) {
-            Text(viewModel.message)
+        if (viewModel.message.value.isNotEmpty()) {
+            Text(viewModel.message.value)
+            // Si se envió correctamente, mostrar botón "Next"
+            if (viewModel.message.value.contains("enviado")) {
+                Spacer(modifier = Modifier.height(10.dp))
+                Button(onClick = {
+                    navController.navigate(AppRoutes.RESET_PASSWORD)
+                }) {
+                    Text("Next")
+                }
+            }
         }
     }
 }
