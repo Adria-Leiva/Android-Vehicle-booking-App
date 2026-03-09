@@ -26,6 +26,7 @@ import cat.copernic.mobile.features.profile.ui.EditProfileViewModel
 import cat.copernic.mobile.features.reservation.api.ReservaApiService
 import cat.copernic.mobile.features.reservation.data.ReservaRepository
 import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
+import cat.copernic.mobile.ui.theme.MobileTheme
 
 /**
  * ------------------- MAIN ACTIVITY -------------------
@@ -35,12 +36,13 @@ class MainActivity : ComponentActivity() {
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         val sessionManager = SessionManager(this)
         RetrofitInstance.sessionManager = sessionManager
         enableEdgeToEdge()
 
         setContent {
-            MaterialTheme {
+            MobileTheme {
                 AppContent()
             }
         }
