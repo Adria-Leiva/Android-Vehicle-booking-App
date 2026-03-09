@@ -47,7 +47,8 @@ import kotlin.math.log
 fun EditProfileScreen(
     navController: NavHostController,
     editProfileViewModel: EditProfileViewModel,
-    loginViewModel: LoginViewModel
+    loginViewModel: LoginViewModel,
+    onLogoutSuccess: () -> Unit // <--- Callback para avisar al NavGraph del correcte logout
 ) {
     val scrollState = rememberScrollState()
     val context = LocalContext.current
@@ -233,7 +234,7 @@ fun EditProfileScreen(
             onClick = {
                 // Pasamos el bloque de navegación como el parámetro 'onLogoutSuccess'
                 editProfileViewModel.logout {
-
+                    onLogoutSuccess()
                     loginViewModel.logout()
                     navController.navigate(AppRoutes.LOGIN) {
                         popUpTo(0) { inclusive = true }

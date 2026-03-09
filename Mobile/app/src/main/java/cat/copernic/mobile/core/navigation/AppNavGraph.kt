@@ -144,7 +144,18 @@ fun AppNavGraph(
                 EditProfileScreen(
                     navController = navController,
                     editProfileViewModel = editProfileViewModel,
-                    loginViewModel = loginViewModel
+                    loginViewModel = loginViewModel,
+                    onLogoutSuccess = {
+
+                        loginViewModel.logout()
+                        //Eliminem les reserves guardades en ram
+                        //de l'anterior logged user
+                        reservaViewModel.clearData()
+
+                        navController.navigate(AppRoutes.LOGIN) {
+                            popUpTo(0) { inclusive = true }
+                        }
+                    }
                 )
             }
 
