@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -16,6 +15,7 @@ import cat.copernic.mobile.features.auth.ui.ForgotPasswordScreen
 import cat.copernic.mobile.features.auth.ui.LoginViewModel
 import cat.copernic.mobile.features.auth.ui.RegisterScreen
 import cat.copernic.mobile.features.auth.ui.RegisterViewModel
+import cat.copernic.mobile.features.auth.ui.ResetPasswordScreen
 import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 import cat.copernic.mobile.features.profile.ui.EditProfileScreen
 import cat.copernic.mobile.features.profile.ui.EditProfileViewModel
@@ -84,10 +84,18 @@ fun AppNavGraph(
             }
 
             // ------------------- FORGOT PASSWORD SCREEN -------------------
-            // Password recovery screen. Returns to LOGIN when finished.
             composable(AppRoutes.FORGOT_PASSWORD) {
                 ForgotPasswordScreen(
+                    navController = navController,   // Pasamos navController para navegación interna
                     onBackToLogin = { navController.popBackStack() }
+                )
+            }
+
+
+            // ------------------- RESET PASSWORD SCREEN -------------------
+            composable(AppRoutes.RESET_PASSWORD) {
+                ResetPasswordScreen(
+                    onBackToLogin = { navController.navigate(AppRoutes.LOGIN) { popUpTo(0) } }
                 )
             }
 

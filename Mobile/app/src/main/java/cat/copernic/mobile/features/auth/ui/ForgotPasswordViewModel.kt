@@ -1,46 +1,42 @@
 package cat.copernic.mobile.features.auth.ui
 
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import cat.copernic.mobile.core.network.RetrofitInstance
+import cat.copernic.mobile.features.auth.data.api.AuthApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.OkHttpClient
-import okhttp3.Request
-import okhttp3.RequestBody.Companion.toRequestBody
 
-class ForgotPasswordViewModel : ViewModel() {
+class ForgotPasswordViewModel(
+    private val authApi: AuthApi = RetrofitInstance.authApi
+) : ViewModel() {
+
     var email: String = ""
-    var message by mutableStateOf("") // <- state observable para Compose
-        private set
+    var message = mutableStateOf("")
 
     fun sendRecoveryEmail() {
+        if (email.isBlank()) {
+            message.value = "Por favor ingresa tu email"
+            return
+        }
+
         viewModelScope.launch {
             try {
-                val client = OkHttpClient()
-                val json = """{"email":"$email"}"""
-                val body = json.toRequestBody("application/json; charset=utf-8".toMediaType())
-                val request = Request.Builder()
-                    .url("http://10.0.2.2:8080/auth/recover-password")
-                    .post(body)
-                    .build()
-
-                withContext(Dispatchers.IO) {
-                    client.newCall(request).execute().use { response ->
-                        message = if (response.isSuccessful) {
-                            response.body?.string() ?: "Respuesta vacía"
-                        } else {
-                            "Error HTTP: ${response.code} - ${response.message}"
-                        }
-                    }
+                val response = withContext(Dispatchers.IO) {
+                    authApi.recoverPassword(mapOf("email" to email.trim()))
                 }
+
+                message.value = if (response.isSuccessful) {
+                    response.body()?.message ?: "Código enviado"
+                } else {
+                    // Esto captura errores del backend
+                    response.errorBody()?.string() ?: "Error al enviar el email"
+                }
+
             } catch (e: Exception) {
-                e.printStackTrace()
-                message = "Excepción: ${e.localizedMessage ?: e.toString()}"
+                message.value = "Error de conexión: ${e.localizedMessage}"
             }
         }
     }

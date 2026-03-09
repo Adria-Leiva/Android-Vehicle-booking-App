@@ -1,22 +1,25 @@
 package cat.copernic.backendProjecte3.controller;
 
+import cat.copernic.backendProjecte3.config.PasswordHasher;
 import cat.copernic.backendProjecte3.entities.Client;
 import cat.copernic.backendProjecte3.entities.LoginRequest;
 import cat.copernic.backendProjecte3.entities.LoginResponse;
-import cat.copernic.backendProjecte3.service.UserLogic;
+import cat.copernic.backendProjecte3.entities.Usuari;
 import cat.copernic.backendProjecte3.enums.UserRole;
 import cat.copernic.backendProjecte3.exceptions.AccesDenegatException;
 import cat.copernic.backendProjecte3.service.EmailService;
+import cat.copernic.backendProjecte3.service.UserLogic;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import java.time.LocalDate;
-import java.util.Map;
-import java.util.Optional;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 
 @RestController
 @RequestMapping("/auth")
@@ -24,77 +27,106 @@ public class AuthController {
 
     @Autowired
     private UserLogic userLogic;
+
     private final EmailService emailService;
 
     public AuthController(EmailService emailService) {
         this.emailService = emailService;
     }
-    
-     @PostMapping("/recover-password")
-public ResponseEntity<String> recoverPassword(@RequestBody Map<String, String> request) {
+
+    // =================== RECUPERAR CONTRASEÑA ===================
+  @PostMapping("/recover-password")
+public ResponseEntity<?> recoverPassword(@RequestBody Map<String, String> request) {
     String email = request.get("email");
     if (email == null || email.isEmpty()) {
-        return ResponseEntity.badRequest().body("Email requerido");
+        return ResponseEntity.badRequest().body(Map.of("message", "Email requerido"));
     }
 
-    String token = UUID.randomUUID().toString();
-    emailService.sendRecoveryEmail(email, token);
-
-    return ResponseEntity.ok("Correo de recuperación enviado a " + email);
-}
-@GetMapping("/recover-password")
-public String testRecoverPassword() {
-    return "Usa POST para enviar email de recuperación";
-}
-    // ================= 1️⃣ REGISTRO =================
-    @PostMapping(value = "/register", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<?> register(
-            @RequestPart("email") String email,
-            @RequestPart("password") String password,
-            @RequestPart("nomComplet") String nomComplet,
-            @RequestPart("dni") String dni,
-            @RequestPart("adreca") String adreca,
-            @RequestPart("nacionalitat") String nacionalitat,
-            @RequestPart("tipusLlicencia") String tipusLlicencia,
-            @RequestPart("dataCaducitatDocument") String dataDocStr,
-            @RequestPart("dataCaducitatLlicencia") String dataLicStr,
-            @RequestPart("numeroTargetaCredit") String tarjeta,
-            @RequestPart(value = "fotoDocument", required = false) MultipartFile fotoDoc,
-            @RequestPart(value = "fotoLlicencia", required = false) MultipartFile fotoLic,
-            @RequestPart(value = "fotoUsuari", required = false) MultipartFile fotoUsu
-    ) {
-        try {
-            if (userLogic.buscarUsuarioPorEmail(email).isPresent()) {
-                return ResponseEntity.badRequest().body("El email ya está registrado");
-            }
-
-            Client nouClient = new Client();
-            nouClient.setEmail(email.trim().toLowerCase());
-            nouClient.setPassword(password); // Se hasheará en UserLogic
-            nouClient.setNomComplet(nomComplet);
-            nouClient.setDni(dni);
-            nouClient.setAdreca(adreca);
-            nouClient.setNacionalitat(nacionalitat);
-            nouClient.setTipusLlicencia(tipusLlicencia);
-            nouClient.setDataCaducitatDocument(LocalDate.parse(dataDocStr));
-            nouClient.setDataCaducitatLlicencia(LocalDate.parse(dataLicStr));
-            nouClient.setNumeroTargetaCredit(tarjeta);
-
-            if (fotoDoc != null && !fotoDoc.isEmpty()) nouClient.setFotoDocument(fotoDoc.getBytes());
-            if (fotoLic != null && !fotoLic.isEmpty()) nouClient.setFotoLlicencia(fotoLic.getBytes());
-            if (fotoUsu != null && !fotoUsu.isEmpty()) nouClient.setFotoUsuari(fotoUsu.getBytes());
-
-            userLogic.saveClient(nouClient);
-            return ResponseEntity.status(HttpStatus.CREATED).body("Registro completado con éxito");
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Error en registro: " + e.getMessage());
+    try {
+        Optional<Usuari> usuariOpt = userLogic.buscarUsuarioPorEmail(email);
+        if (usuariOpt.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                                 .body(Map.of("message", "Usuario no encontrado"));
         }
+
+        Usuari usuari = usuariOpt.get();
+
+        // Generar código de 6 dígitos
+        String code = String.valueOf((int)(Math.random() * 900000) + 100000);
+        usuari.setResetCode(code);
+        usuari.setResetCodeCreatedAt(LocalDateTime.now()); // Guardamos el momento de creación
+
+        
+        usuari.setResetCodeCreatedAt(LocalDateTime.now());
+        
+        userLogic.saveClient((Client) usuari);
+
+        // Enviar email con código
+        emailService.sendRecoveryEmail(email, code);
+
+        return ResponseEntity.ok(Map.of("message", "Código de recuperación enviado al email"));
+
+    } catch (Exception e) {
+        e.printStackTrace();
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                             .body(Map.of("message", "Error al generar código de recuperación: " + e.getMessage()));
+    }
+}
+
+// =================== RESETEAR CONTRASEÑA ===================
+    @PostMapping("/reset-password")
+    public ResponseEntity<?> resetPassword(@RequestBody Map<String, String> request) {
+    String email = request.get("email");
+    String code = request.get("code");
+    String newPassword = request.get("newPassword");
+
+    if (email == null || code == null || newPassword == null ||
+        email.isEmpty() || code.isEmpty() || newPassword.isEmpty()) {
+        return ResponseEntity.badRequest().body(Map.of("message", "Todos los campos son obligatorios"));
     }
 
-    // ================= 2️⃣ LOGIN =================
+    try {
+        Optional<Usuari> usuariOpt = userLogic.buscarUsuarioPorEmail(email);
+        if (usuariOpt.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                                 .body(Map.of("message", "Usuario no encontrado"));
+        }
+
+        Usuari usuari = usuariOpt.get();
+
+        // 🔹 Comprobar caducidad (15 minutos)
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime codeTime = usuari.getResetCodeCreatedAt();
+        if (codeTime == null || now.isAfter(codeTime.plusMinutes(15))) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                                 .body(Map.of("message", "Código caducado"));
+        }
+
+        // 🔹 Comprobar que el código coincide
+        if (!code.equals(usuari.getResetCode())) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                                 .body(Map.of("message", "Código incorrecto"));
+        }
+
+        // 🔹 Hashear la nueva contraseña
+        usuari.setPassword(PasswordHasher.encode(newPassword));
+
+        // 🔹 Limpiar código y fecha para que no se pueda reutilizar
+        usuari.setResetCode(null);
+        usuari.setResetCodeCreatedAt(null);
+
+        userLogic.saveClient((Client) usuari);
+
+        return ResponseEntity.ok(Map.of("message", "Contraseña actualizada correctamente"));
+
+    } catch (Exception e) {
+        e.printStackTrace();
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                             .body(Map.of("message", "Error al actualizar contraseña: " + e.getMessage()));
+    }
+}
+
+    // =================== LOGIN ===================
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
         try {
@@ -104,18 +136,17 @@ public String testRecoverPassword() {
             );
 
             String token = request.getEmail().trim().toLowerCase() + ":" + rol.get().name();
-
             return ResponseEntity.ok(new LoginResponse(token, rol.get().name()));
 
         } catch (AccesDenegatException e) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Email o contraseña incorrecta");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Email o contraseña incorrecta"));
         } catch (Exception e) {
             e.printStackTrace();
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error inesperado");
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of("message", "Error inesperado"));
         }
     }
 
-    // ================= 3️⃣ GET PROFILE =================
+    // =================== GET PROFILE ===================
     @GetMapping("/profile")
     public ResponseEntity<?> getProfile(@RequestHeader("Authorization") String token) {
         try {
@@ -123,15 +154,15 @@ public String testRecoverPassword() {
 
             return userLogic.buscarUsuarioPorEmail(email)
                     .<ResponseEntity<?>>map(user -> ResponseEntity.ok(user))
-                    .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).body("Usuario no encontrado"));
+                    .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "Usuario no encontrado")));
 
         } catch (Exception e) {
             e.printStackTrace();
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error al obtener perfil");
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of("message", "Error al obtener perfil"));
         }
     }
 
-    // ================= 4️⃣ UPDATE PROFILE =================
+    // =================== UPDATE PROFILE ===================
     @PutMapping(value = "/profile", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<?> updateProfile(
             @RequestPart("email") String email,
@@ -165,7 +196,7 @@ public String testRecoverPassword() {
             client.setNacionalitat(nacionalitat);
 
             if (password != null && !password.trim().isEmpty() && !password.equals("null")) {
-                client.setPassword(password); // Se hasheará en UserLogic
+                client.setPassword(password);
             }
 
             if (fotoDocument != null && !fotoDocument.isEmpty()) client.setFotoDocument(fotoDocument.getBytes());
@@ -177,7 +208,7 @@ public String testRecoverPassword() {
 
         } catch (Exception e) {
             e.printStackTrace();
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of("message", "Error: " + e.getMessage()));
         }
     }
 }
