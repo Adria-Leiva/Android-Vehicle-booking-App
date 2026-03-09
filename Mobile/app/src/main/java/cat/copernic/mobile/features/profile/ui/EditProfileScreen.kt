@@ -32,7 +32,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import cat.copernic.mobile.core.navigation.AppRoutes
 import cat.copernic.mobile.features.auth.ui.NacionalitatDropdown
 import cat.copernic.mobile.features.auth.ui.ShowDatePicker
@@ -43,7 +43,7 @@ import java.time.format.DateTimeFormatter
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun EditProfileScreen(
-    navController: NavController,
+    navController: NavHostController,
     editProfileViewModel: EditProfileViewModel
 ) {
     val scrollState = rememberScrollState()
@@ -99,7 +99,7 @@ fun EditProfileScreen(
                 dataCaducitatLlicencia = try { LocalDate.parse(user.dataCaducitatLlicencia) } catch (_: Exception) { null }
             }
             is EditProfileState.Success -> {
-                navController.navigate(AppRoutes.HOME) {
+                navController.navigate(AppRoutes.VEHICLE_LIST) {
                     popUpTo(AppRoutes.EDIT_PROFILE) { inclusive = true }
                 }
             }
@@ -128,7 +128,7 @@ fun EditProfileScreen(
         OutlinedTextField(value = nom, onValueChange = { nom = it }, label = { Text("Nombre Completo*") }, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
 
-        OutlinedTextField(value = dni, onValueChange = { dni = it }, label = { Text("Número de Identificación*") }, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(value = dni, onValueChange = { dni = it }, readOnly = true, enabled = false, label = { Text("Número de Identificación*") }, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
 
         OutlinedTextField(
