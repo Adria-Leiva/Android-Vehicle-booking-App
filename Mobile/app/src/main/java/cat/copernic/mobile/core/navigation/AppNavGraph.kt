@@ -5,10 +5,12 @@ import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import cat.copernic.mobile.core.components.BottomNavigationBar
 import cat.copernic.mobile.features.auth.ui.LoginScreen
 import cat.copernic.mobile.features.auth.ui.ForgotPasswordScreen
@@ -46,11 +48,13 @@ fun AppNavGraph(
     reservaViewModel: ReservaViewModel,
     isLoggedIn: Boolean
 ) {
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
     Scaffold(
         bottomBar = {
             BottomNavigationBar(
                 navController = navController,
-                currentRoute = null,
+                currentRoute = currentRoute,
                 isLoggedIn = isLoggedIn
             )
         }
@@ -147,7 +151,19 @@ fun AppNavGraph(
             composable(AppRoutes.EDIT_PROFILE) {
                 EditProfileScreen(
                     navController = navController,
-                    editProfileViewModel = editProfileViewModel
+                    editProfileViewModel = editProfileViewModel,
+                    loginViewModel = loginViewModel,
+                    onLogoutSuccess = {
+
+                        loginViewModel.logout()
+                        //Eliminem les reserves guardades en ram
+                        //de l'anterior logged user
+                        reservaViewModel.clearData()
+
+                        navController.navigate(AppRoutes.LOGIN) {
+                            popUpTo(0) { inclusive = true }
+                        }
+                    }
                 )
             }
 

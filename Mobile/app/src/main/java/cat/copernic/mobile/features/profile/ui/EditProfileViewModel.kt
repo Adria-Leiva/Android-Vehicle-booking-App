@@ -131,6 +131,8 @@ class EditProfileViewModel(
             try {
                 repository.logout()
                 sessionManager.clearSession()
+                //IMPORTANTE: Limpiamos la memoria RAM del ViewModel
+                _state.value = EditProfileState.Idle
             } catch (_: Exception) {
                 // ignoramos error de red
             } finally {
