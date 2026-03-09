@@ -44,6 +44,9 @@ public class Usuari {
     @Column(nullable = false)
     private UserRole rol = UserRole.NONE;
 
+    @Column(length = 6)
+    private String resetCode;
+
     public Usuari() {
     }
 
@@ -82,6 +85,14 @@ public class Usuari {
 
     public void setRol(UserRole rol) {
         this.rol = rol;
+    }
+
+    public String getResetCode() {
+        return resetCode;
+    }
+
+    public void setResetCode(String resetCode) {
+        this.resetCode = resetCode;
     }
 
     // equals y hashCode basados en email

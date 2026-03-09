@@ -56,8 +56,14 @@ interface AuthApi {
         @Part fotoLlicencia: MultipartBody.Part?,
         @Part fotoUsuari: MultipartBody.Part?
     ): Response<Unit>
-}
 
+// ================= RECUPERAR CONTRASEÑA =================
+@POST("auth/recover-password")
+suspend fun recoverPassword(@Body request: Map<String, String>): Response<RecoverPasswordResponse>
+
+@POST("auth/reset-password")
+suspend fun resetPassword(@Body request: Map<String, String>): Response<RecoverPasswordResponse>
+}
 
 data class UserResponse(
     @SerializedName("nomComplet") val nomComplet: String?,
@@ -69,4 +75,7 @@ data class UserResponse(
     @SerializedName("adreca") val adreca: String?,
     @SerializedName("nacionalitat") val nacionalitat: String?,
     @SerializedName("email") val email: String?
+)
+data class RecoverPasswordResponse(
+    val message: String
 )

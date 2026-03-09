@@ -49,6 +49,10 @@ object RetrofitInstance {
             .build()
     }
 
+    val authApi: cat.copernic.mobile.features.auth.data.api.AuthApi by lazy {
+        retrofit.create(cat.copernic.mobile.features.auth.data.api.AuthApi::class.java)
+    }
+
     val reservaService: ReservaApiService by lazy {
         retrofit.create(ReservaApiService::class.java)
     }

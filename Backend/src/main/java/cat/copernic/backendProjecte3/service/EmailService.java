@@ -4,34 +4,32 @@
  */
 package cat.copernic.backendProjecte3.service;
 
-/**
- *
- * @author rbn31
- */
-
-
-
-
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 
+/**
+ *
+ * @author rbn31
+ */
 @Service
 public class EmailService {
 
-    private final JavaMailSender mailSender;
+    @Autowired
+    private JavaMailSender mailSender;
 
-    public EmailService(JavaMailSender mailSender) {
-        this.mailSender = mailSender;
-    }
-
-    // Este es el método que debe llamarse desde el controlador
-    public void sendRecoveryEmail(String to, String token) {
+    public void sendEmail(String to, String subject, String text) {
         SimpleMailMessage message = new SimpleMailMessage();
         message.setTo(to);
-        message.setSubject("Recuperar contraseña");
-        message.setText("Haz clic en este enlace para restablecer tu contraseña: "
-                + "http://localhost:8080/reset-password?token=" + token);
+        message.setSubject(subject);
+        message.setText(text);
         mailSender.send(message);
+    }
+ // Método específico para recuperación de contraseña
+    public void sendRecoveryEmail(String to, String code) {
+        String subject = "Recuperación de contraseña";
+        String text = "Tu código de recuperación es: " + code;
+        sendEmail(to, subject, text);
     }
 }
