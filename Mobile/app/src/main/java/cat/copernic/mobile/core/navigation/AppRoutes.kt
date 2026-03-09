@@ -11,20 +11,17 @@ object AppRoutes {
     const val REGISTER = "register"
     const val FORGOT_PASSWORD = "forgot"
 
-
-
     // ------------------- HOME ROUTES -------------------
     const val HOME = "home"
 
     // ------------------- VEHICLES ROUTES -------------------
     const val VEHICLE_LIST = "vehicles"
     const val VEHICLE_DETAIL = "vehicle/{id}"
-
-    //Helper function to create a vehicle detail route with a specific ID.
-    fun vehicleDetail(id: String) = "vehicle/$id"
+    fun vehicleDetail(id: String) = "vehicle/$id" // Function to create a vehicle detail with a specific ID
 
     // ------------------- RESERVATIONS ROUTES -------------------
     const val RESERVATIONS = "reservations"
+    const val RESERVATION_DETAIL = "reservation_detail" // Ruta per anar al detall de la reserva
 
     // ------------------- PROFILE ROUTES -------------------
     const val EDIT_PROFILE = "edit_profile"

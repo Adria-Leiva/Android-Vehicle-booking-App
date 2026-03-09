@@ -4,9 +4,8 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -22,18 +21,20 @@ import cat.copernic.mobile.features.profile.ui.EditProfileViewModel
 import cat.copernic.mobile.features.profile.ui.LogoutScreen
 import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
 import cat.copernic.mobile.features.reservation.ui.screens.LlistatReservesScreen
+import cat.copernic.mobile.features.reservation.ui.screens.ReservesDetallPantalla
 import cat.copernic.mobile.features.vehicles.ui.VehicleDetailScreen
 import cat.copernic.mobile.features.vehicles.ui.VehicleListScreen
+import cat.copernic.mobile.model.Reserva
 
 
 /**
  * ------------------- APP NAVIGATION GRAPH -------------------
- * Main navigation host that orchestrates all app screens.
- * Receives ViewModels from MainActivity and passes them down to screens.
+ * Graf principal de navegació de l'aplicació.
+ * Rep els ViewModels des de MainActivity i els passa a les pantalles corresponents.
  *
- * @param navController The navigation controller for this graph
- * @param loginViewModel ViewModel for login screen
- * @param vehicleViewModel ViewModel for vehicle screens
+ * @param navController Controlador de navegació de l'aplicació
+ * @param loginViewModel ViewModel de la pantalla de login
+ * @param vehicleViewModel ViewModel de vehicles
  */
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
@@ -41,11 +42,15 @@ fun AppNavGraph(
     navController: NavHostController,
     loginViewModel: LoginViewModel,
     registerViewModel: RegisterViewModel,
-    editProfileViewModel: EditProfileViewModel, // <-- recibe correctamente
+    editProfileViewModel: EditProfileViewModel, // <-- es rep correctament
     vehicleViewModel: VehicleViewModel,
     reservaViewModel: ReservaViewModel,
     isLoggedIn: Boolean
 ) {
+
+    // Variable temporal per guardar la reserva seleccionada
+    var selectedReserva by remember { mutableStateOf<Reserva?>(null) }
+
     Scaffold(
         bottomBar = {
             BottomNavigationBar(
@@ -60,8 +65,9 @@ fun AppNavGraph(
             startDestination = AppRoutes.VEHICLE_LIST,
             modifier = Modifier.padding(paddingValues)
         ) {
+
             // ------------------- LOGIN SCREEN -------------------
-            // First screen of the app. Navigates to VEHICLE_LIST on success
+            // Primera pantalla de l'aplicació. Navega a VEHICLE_LIST si el login és correcte
             composable(AppRoutes.LOGIN) {
                 LoginScreen(
                     viewModel = loginViewModel,
@@ -72,28 +78,27 @@ fun AppNavGraph(
             }
 
             // ------------------- REGISTER SCREEN -------------------
-            // Placeholder for future implementation
+            // Pantalla de registre d'usuaris
             composable("register") {
                 RegisterScreen(
                     navController = navController,
-                    viewModel = registerViewModel, // Asegúrate de tener este ViewModel creado
+                    viewModel = registerViewModel,
                     onBackToLogin = {
-                        navController.popBackStack() // Vuelve atrás
+                        navController.popBackStack() // Torna enrere
                     }
                 )
             }
 
             // ------------------- FORGOT PASSWORD SCREEN -------------------
-            // Password recovery screen. Returns to LOGIN when finished.
+            // Pantalla de recuperació de contrasenya
             composable(AppRoutes.FORGOT_PASSWORD) {
                 ForgotPasswordScreen(
                     onBackToLogin = { navController.popBackStack() }
                 )
             }
 
-
             // ------------------- LOGOUT SCREEN -------------------
-
+            // Pantalla de confirmació de tancament de sessió
             composable(AppRoutes.LOGOUT) {
                 LogoutScreen(
                     viewModel = loginViewModel,
@@ -103,7 +108,7 @@ fun AppNavGraph(
             }
 
             // ------------------- VEHICLE LIST SCREEN -------------------
-            // Shows the list of available vehicles
+            // Mostra el llistat de vehicles disponibles
             composable(AppRoutes.VEHICLE_LIST) {
                 VehicleListScreen(
                     viewModel = vehicleViewModel,
@@ -114,7 +119,7 @@ fun AppNavGraph(
             }
 
             // ------------------- VEHICLE DETAIL SCREEN -------------------
-            // Shows detailed information about a specific vehicle
+            // Mostra el detall d'un vehicle concret
             composable(AppRoutes.VEHICLE_DETAIL) { backStackEntry ->
                 val id = backStackEntry.arguments?.getString("id") ?: ""
                 VehicleDetailScreen(
@@ -124,27 +129,40 @@ fun AppNavGraph(
                 )
             }
 
-            //------------------- RESERVATIONS SECTION -------------------
-            // Todo: caldra adaptar-ho versio amb email + la nevacio a pantalla de detalls reserva
-            // El user accedeix a les seves reserves
-            composable (AppRoutes.RESERVATIONS){
+            // ------------------- RESERVATIONS SECTION -------------------
+            // El client accedeix al llistat de les seves reserves
+            composable(AppRoutes.RESERVATIONS) {
                 LlistatReservesScreen(
-                    viewModel=reservaViewModel,
+                    viewModel = reservaViewModel,
+                    onNavigateToReservaDetail = { reserva ->
+                        // Guardem la reserva seleccionada abans de navegar
+                        selectedReserva = reserva
 
+                        // Naveguem a la pantalla de detall de reserva
+                        navController.navigate(AppRoutes.RESERVATION_DETAIL)
+                    }
+                )
+            }
+
+            // ------------------- RESERVATION DETAIL SCREEN -------------------
+            // Mostra el detall de la reserva seleccionada
+            composable(AppRoutes.RESERVATION_DETAIL) {
+                selectedReserva?.let { reserva ->
+                    ReservesDetallPantalla(
+                        reserva = reserva,
+                        onBackPressed = { navController.popBackStack() }
                     )
+                }
             }
 
             // ------------------- PROFILE SECTION -------------------
-            // User profile editing screen. Can be accessed directly or via bottom nav.
+            // Pantalla d'edició del perfil de l'usuari
             composable(AppRoutes.EDIT_PROFILE) {
                 EditProfileScreen(
                     navController = navController,
                     editProfileViewModel = editProfileViewModel
                 )
             }
-
-            }
         }
-
     }
-
+}
