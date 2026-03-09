@@ -14,6 +14,7 @@ import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -45,7 +46,9 @@ public class Usuari {
     private UserRole rol = UserRole.NONE;
 
     @Column(length = 6)
-    private String resetCode;
+    private String resetCode; 
+    
+    private LocalDateTime resetCodeCreatedAt; 
 
     public Usuari() {
     }
@@ -93,6 +96,14 @@ public class Usuari {
 
     public void setResetCode(String resetCode) {
         this.resetCode = resetCode;
+    }
+
+    public LocalDateTime getResetCodeCreatedAt() {
+        return resetCodeCreatedAt;
+    }
+
+    public void setResetCodeCreatedAt(LocalDateTime resetCodeCreatedAt) {
+        this.resetCodeCreatedAt = resetCodeCreatedAt;
     }
 
     // equals y hashCode basados en email
