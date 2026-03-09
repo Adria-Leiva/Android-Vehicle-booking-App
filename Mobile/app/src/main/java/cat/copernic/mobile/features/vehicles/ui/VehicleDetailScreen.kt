@@ -20,16 +20,12 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cat.copernic.mobile.R
 import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 import cat.copernic.mobile.model.Vehicle
-import cat.copernic.mobile.model.TipusVehicle
-import cat.copernic.mobile.model.EstatVehicle
-import java.math.BigDecimal
 
 /**
  * VEHICLE DETAIL SCREEN
@@ -202,13 +198,26 @@ fun VehicleDetailContent(
                 color = MaterialTheme.colorScheme.primary.copy(alpha = 0.1f),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(
-                    text = vehicle.matricula,
-                    modifier = Modifier.padding(16.dp),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.Bold
-                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = vehicle.matricula,
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    Text(
+                        text = vehicle.nom,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -358,39 +367,5 @@ fun DetailCard(
                 fontWeight = FontWeight.Bold
             )
         }
-    }
-}
-
-/**
- * PREVIEW FUNCTION
- * Shows a preview inside Android Studio without running the app.
- */
-@Preview(showBackground = true)
-@Composable
-fun VehicleDetailScreenPreview() {
-    MaterialTheme {
-        val previewVehicle = Vehicle(
-            matricula = "9988GTI",
-            nom = "Toyota Corolla Hybrid",
-            tipusVehicle = TipusVehicle.COTXE,
-            estatVehicle = EstatVehicle.ALTA,
-            marca = "Toyota",
-            model = "Corolla",
-            motor = "2.0 Hybrid",
-            potencia = "140 CV",
-            color = "Blanc Perla",
-            limitQuilometratge = 250,
-            preuHora = BigDecimal("25.00"),
-            fiancaEstandard = BigDecimal("500.00"),
-            minDiesLloguer = 1,
-            maxDiesLloguer = 30,
-            comentarisPrivats = "Vehicle en perfecte estat, disponible immediatament",
-            rutaDocumentacioPrivada = "/documents/vehicles/9988GTI"
-        )
-
-        VehicleDetailContent(
-            vehicle = previewVehicle,
-            modifier = Modifier
-        )
     }
 }
