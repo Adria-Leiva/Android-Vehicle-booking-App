@@ -24,7 +24,7 @@ private val DarkColorScheme = darkColorScheme(
 // Colores para modo claro
 private val LightColorScheme = lightColorScheme(
     primary = Color(0xFF6200EE),      // Morado oscuro
-    secondary = Color(0xFF03DAC5),    // Verde-agua
+    secondary = Color(0xFF03DAC5),    // Turquesa
     tertiary = Color(0xFFD81B60),     // Rosa fuerte
     background = Color(0xFFFFFFFF),   // Fondo claro
     surface = Color(0xFFF2F2F2),      // Tarjetas/Paneles
