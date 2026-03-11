@@ -1,6 +1,8 @@
 package cat.copernic.mobile.features.reservation.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -9,18 +11,26 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import cat.copernic.mobile.R
 import cat.copernic.mobile.model.Reserva
+import cat.copernic.mobile.model.Vehicle
 
 /**
- * RESERVES DETAIL SCREEN
- * Mostra la informació detallada d'una reserva.
+ * PANTALLA DE DETALL DE RESERVA
+ * Mostra la informació detallada d'una reserva i del vehicle associat.
  *
- * @param reserva La reserva que es vol mostrar
- * @param onBackPressed Acció quan es prem el botó de tornar enrere
+ * @param reserva Reserva que es vol mostrar
+ * @param onBackPressed Acció quan l'usuari prem el botó de tornar enrere
+ * @param modifier Modificador opcional de la UI
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -39,7 +49,7 @@ fun ReservesDetallPantalla(
                     )
                 },
 
-                // Botó per tornar enrere
+                // Botó de navegació per tornar enrere
                 navigationIcon = {
                     IconButton(onClick = onBackPressed) {
                         Icon(
@@ -52,7 +62,7 @@ fun ReservesDetallPantalla(
         }
     ) { paddingValues ->
 
-        // Contingut principal de la pantalla
+        // Mostrem el contingut principal aplicant el padding del Scaffold
         ReservesDetallContent(
             reserva = reserva,
             modifier = modifier.padding(paddingValues)
@@ -61,35 +71,90 @@ fun ReservesDetallPantalla(
 }
 
 /**
- * RESERVES DETAIL CONTENT
- * Mostra les dades reals de la reserva en una columna amb scroll.
+ * CONTINGUT DEL DETALL DE RESERVA
+ * Mostra les dades de la reserva i totes les dades del vehicle associat.
  *
- * @param reserva Les dades de la reserva
- * @param modifier Modificador de la UI
+ * @param reserva Reserva de la qual es mostraran les dades
+ * @param modifier Modificador opcional de la UI
  */
 @Composable
 fun ReservesDetallContent(
     reserva: Reserva,
     modifier: Modifier = Modifier
 ) {
+    // En aquesta pantalla assumim que una reserva sempre té vehicle associat
+    val vehicle: Vehicle = reserva.vehicle!!
+
     Column(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
     ) {
+        // --------------------------- IMATGE DEL VEHICLE ---------------------------
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(280.dp)
+                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f))
+        ) {
+            val bitmap = remember(vehicle.foto) {
+                if (!vehicle.foto.isNullOrEmpty()) {
+                    try {
+                        // Decodifiquem la imatge Base64 del vehicle
+                        val decodedBytes =
+                            android.util.Base64.decode(vehicle.foto, android.util.Base64.DEFAULT)
+
+                        // Convertim els bytes a Bitmap de Compose
+                        android.graphics.BitmapFactory
+                            .decodeByteArray(decodedBytes, 0, decodedBytes.size)
+                            ?.asImageBitmap()
+                    } catch (_: Exception) {
+                        null
+                    }
+                } else {
+                    null
+                }
+            }
+
+            // Mostrem la imatge del vehicle o una imatge per defecte si no hi ha foto disponible
+            Image(
+                painter = if (bitmap != null) {
+                    androidx.compose.ui.graphics.painter.BitmapPainter(bitmap)
+                } else {
+                    painterResource(id = R.drawable.ic_launcher_foreground)
+                },
+                contentDescription = if (bitmap != null) {
+                    "Photo of ${vehicle.matricula}"
+                } else {
+                    "No image available"
+                },
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp)
+                    .clip(RoundedCornerShape(20.dp))
+                    .border(
+                        2.dp,
+                        MaterialTheme.colorScheme.primary.copy(alpha = 0.3f),
+                        RoundedCornerShape(20.dp)
+                    ),
+                contentScale = ContentScale.Crop
+            )
+        }
+
+        // --------------------------- CONTINGUT PRINCIPAL ---------------------------
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f))
                 .padding(16.dp)
         ) {
-
-            // --------------------------- ID RESERVA ---------------------------
+            // --------------------------- IDENTIFICADOR DE RESERVA ---------------------------
             Surface(
                 shape = RoundedCornerShape(15.dp),
                 color = MaterialTheme.colorScheme.primary.copy(alpha = 0.1f),
                 modifier = Modifier.fillMaxWidth()
             ) {
+                // Mostrem el número de reserva com a títol destacat
                 Text(
                     text = "Reservation #${reserva.idReserva}",
                     modifier = Modifier.padding(16.dp),
@@ -101,9 +166,9 @@ fun ReservesDetallContent(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-
-            // --------------------------- INFORMACIÓ ECONÒMICA ---------------------------
+            // --------------------------- RESUM ECONÒMIC ---------------------------
             Card(
+                // Mostrem el resum econòmic de la reserva, destacant l'import total i la fiança pagada
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(15.dp),
                 colors = CardDefaults.cardColors(
@@ -111,13 +176,14 @@ fun ReservesDetallContent(
                 )
             ) {
                 Row(
+                    // Mostrem l'import total de la reserva i la fiança pagada en una fila amb espai entre ells
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(16.dp),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Column {
-
+                        // Mostrem l'import total de la reserva amb un estil destacat
                         Text(
                             text = "Total amount",
                             style = MaterialTheme.typography.labelLarge
@@ -134,6 +200,7 @@ fun ReservesDetallContent(
                         shape = RoundedCornerShape(10.dp),
                         color = MaterialTheme.colorScheme.primaryContainer
                     ) {
+                        // Mostrem la fiança pagada com a informació destacada dins d'una superfície amb un color diferent
                         Text(
                             text = "Deposit: ${reserva.fiancaPagada}€",
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -145,9 +212,9 @@ fun ReservesDetallContent(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-
-            // --------------------------- DATES RESERVA ---------------------------
+            // --------------------------- DATES DE LA RESERVA ---------------------------
             Text(
+                // Mostrem les dates de la reserva com a secció destacada
                 text = "Reservation dates",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
@@ -158,10 +225,12 @@ fun ReservesDetallContent(
             Column(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                // Mostrem la data d'inici
                 ReservationCard(
                     label = "Start date",
                     value = reserva.dataInici.toString()
                 )
+                // Mostrem la data de fi
                 ReservationCard(
                     label = "End date",
                     value = reserva.dataFi.toString()
@@ -170,9 +239,9 @@ fun ReservesDetallContent(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-
-            // --------------------------- VEHICLE ---------------------------
+            // --------------------------- RESUM DEL VEHICLE ---------------------------
             Text(
+                // Mostrem un resum del vehicle associat a la reserva com a secció destacada
                 text = "Vehicle",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
@@ -180,28 +249,141 @@ fun ReservesDetallContent(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            ReservationCard(
-                label = "License plate",
-                value = reserva.vehicle?.matricula ?: "---"
+            Surface(
+                shape = RoundedCornerShape(15.dp),
+                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.1f),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    // Mostrem la matrícula
+                    Text(
+                        text = vehicle.matricula,
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.Bold
+                    )
+                    // Mostrem el nom del vehicle
+                    Text(
+                        text = vehicle.nom,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // --------------------------- INFORMACIÓ ECONÒMICA DEL VEHICLE ---------------------------
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(15.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)
+                )
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column {
+                        // Mostrem el preu per hora del vehicle
+                        Text(
+                            text = "Price per hour",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Text(
+                            text = "${vehicle.preuHora}€",
+                            fontSize = 32.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer
+                    ) {
+                        // Mostrem la fiança estàndard del vehicle
+                        Text(
+                            text = "Standard deposit: ${vehicle.fiancaEstandard}€",
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            // --------------------------- ESPECIFICACIONS DEL VEHICLE ---------------------------
+            Text(
+                text = "Specifications",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold
             )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // Mostrem les especificacions del vehicle en una columna amb espai entre cada targeta de detall
+            Column(
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                DetailCard("Brand", vehicle.marca)
+                DetailCard("Model", vehicle.model)
+                DetailCard("Name", vehicle.nom)
+                DetailCard("Vehicle type", vehicle.tipusVehicle.toString())
+                DetailCard("Engine", vehicle.motor)
+                DetailCard("Power", vehicle.potencia)
+                DetailCard("Color", vehicle.color)
+                DetailCard("Status", vehicle.estatVehicle.toString())
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            // --------------------------- CONDICIONS DE LLOGUER ---------------------------
+            Text(
+                // Mostrem les condicions de lloguer del vehicle com a secció destacada
+                text = "Rental limits",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // Mostrem les condicions de lloguer del vehicle en una columna amb espai entre cada targeta de detall
+            Column(
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                DetailCard("Minimum days", "${vehicle.minDiesLloguer} days")
+                DetailCard("Maximum days", "${vehicle.maxDiesLloguer} days")
+                DetailCard("Kilometer limit", "${vehicle.limitQuilometratge} km/day")
+            }
         }
     }
 }
 
-
 /**
- * RESERVATION CARD COMPONENT
- * Component reutilitzable per mostrar una parella etiqueta-valor.
+ * TARGETA DE RESERVA
+ * Component reutilitzable per mostrar una parella etiqueta-valor
+ * relacionada amb les dades pròpies de la reserva.
  *
- * @param label El text de l'etiqueta
- * @param value El text del valor
+ * @param label Text de l'etiqueta
+ * @param value Text del valor
  */
 @Composable
 fun ReservationCard(
     label: String,
     value: String
 ) {
-
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
@@ -209,19 +391,62 @@ fun ReservationCard(
             containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
         )
     ) {
-
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-
+            // Etiqueta del camp
             Text(
                 text = label,
                 style = MaterialTheme.typography.bodyLarge
             )
 
+            // Valor del camp
+            Text(
+                text = value,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold
+            )
+        }
+    }
+}
+
+/**
+ * TARGETA DE DETALL
+ * Component reutilitzable per mostrar una parella etiqueta-valor
+ * per a les dades del vehicle.
+ *
+ * @param label Text de l'etiqueta
+ * @param value Text del valor
+ */
+@Composable
+fun DetailCard(
+    label: String,
+    value: String
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+        )
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            // Etiqueta descriptiva
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            // Valor de la propietat
             Text(
                 text = value,
                 style = MaterialTheme.typography.bodyLarge,
