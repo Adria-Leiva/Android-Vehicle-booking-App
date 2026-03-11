@@ -313,7 +313,7 @@ fun ReservesDetallContent(
                     ) {
                         // Mostrem la fiança estàndard del vehicle
                         Text(
-                            text = "Standard deposit: ${vehicle.fiancaEstandard}€",
+                            text = "Deposit: ${vehicle.fiancaEstandard}€",
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.SemiBold
@@ -337,8 +337,6 @@ fun ReservesDetallContent(
             Column(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                DetailCard("Brand", vehicle.marca)
-                DetailCard("Model", vehicle.model)
                 DetailCard("Name", vehicle.nom)
                 DetailCard("Vehicle type", vehicle.tipusVehicle.toString())
                 DetailCard("Engine", vehicle.motor)

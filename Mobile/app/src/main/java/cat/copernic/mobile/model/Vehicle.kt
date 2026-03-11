@@ -3,34 +3,30 @@ package cat.copernic.mobile.model
 import java.math.BigDecimal
 
 /**
- * VEHICLE ENTITY FOR THE DOMAIN LAYER.
- * This is a pure Kotlin data class that matches the backend Vehicle entity structure.
+ * ENTITAT VEHICLE PER A LA CAPA DE DOMINI.
+ * Aquesta és una classe de dades Kotlin pura que coincideix amb l'estructura de l'entitat Vehicle del backend.
  *
- * @param matricula Unique vehicle license plate
- * @param nom Name of vehicle
- * @param tipusVehicle Type of vehicle from backend enum
- * @param estatVehicle Current status from backend enum
- * @param marca Vehicle brand
- * @param model Vehicle model
- * @param motor Engine type or specifications
- * @param potencia Power output in CV
- * @param color Vehicle color
- * @param limitQuilometratge Maximum allowed kilometers per rental
- * @param preuHora Rental price per hour in euros
- * @param fiancaEstandard Standard deposit amount in euros
- * @param minDiesLloguer Minimum rental days allowed
- * @param maxDiesLloguer Maximum rental days allowed
- * @param comentarisPrivats Internal private comments
- * @param rutaDocumentacioPrivada Path to private documentation files
- * @param foto encoded string of the vehicle's photo
+ * @param matricula Placa de matrícula única del vehicle
+ * @param nom Nom del vehicle
+ * @param tipusVehicle Tipus de vehicle de l'enumeració del backend
+ * @param estatVehicle Estat actual de l'enumeració del backend
+ * @param motor Tipus o especificacions del motor
+ * @param potencia Potència en CV
+ * @param color Color del vehicle
+ * @param limitQuilometratge Quilometratge màxim permès per lloguer
+ * @param preuHora Preu de lloguer per hora en euros
+ * @param fiancaEstandard Import estàndard de la fiança en euros
+ * @param minDiesLloguer Nombre mínim de dies de lloguer permès
+ * @param maxDiesLloguer Nombre màxim de dies de lloguer permès
+ * @param comentarisPrivats Comentaris privats interns
+ * @param rutaDocumentacioPrivada Ruta cap als fitxers de documentació privada
+ * @param foto cadena codificada de la foto del vehicle
  */
 data class Vehicle(
     val matricula: String,
     val nom: String,
     val tipusVehicle: TipusVehicle = TipusVehicle.COTXE,
     val estatVehicle: EstatVehicle = EstatVehicle.ALTA,
-    val marca: String = "",
-    val model: String = "",
     val motor: String = "",
     val potencia: String = "",
     val color: String = "",
