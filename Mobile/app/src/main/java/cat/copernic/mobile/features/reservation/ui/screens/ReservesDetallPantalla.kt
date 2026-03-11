@@ -365,6 +365,27 @@ fun ReservesDetallContent(
                 DetailCard("Maximum days", "${vehicle.maxDiesLloguer} days")
                 DetailCard("Kilometer limit", "${vehicle.limitQuilometratge} km/day")
             }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // --------------------------- BOTÓ D'ANUL·LAR ---------------------------
+            Button(
+                onClick = { /* TODO: Implementar lògica d'anul·lació */ },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp),
+                shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError
+                )
+            ) {
+                Text(
+                    text = "Cancel Reservation",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
         }
     }
 }

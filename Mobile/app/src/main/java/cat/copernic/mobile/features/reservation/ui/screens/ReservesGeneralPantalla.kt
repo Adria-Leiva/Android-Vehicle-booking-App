@@ -10,6 +10,7 @@ import androidx.compose.ui.unit.dp
 import cat.copernic.mobile.model.Reserva
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
@@ -179,9 +180,10 @@ fun ItemReserva(
             // Botó per anar a la pantalla de detall de la reserva
             Button(
                 onClick = onViewDetails,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(15.dp)
             ) {
-                Text("View details")
+                Text("View Details")
             }
         }
     }
