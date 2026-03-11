@@ -103,24 +103,34 @@ class ReservaViewModel(private val repository: ReservaRepository): ViewModel() {
             hideCancelDialog()
 
             try {
+                // Comprovar dates per determinar si es pot cancel·lar i el reembors
                 val avui = LocalDate.now()
                 val dataInici = LocalDate.parse(reserva.dataInici)
                 val dataFi = LocalDate.parse(reserva.dataFi)
 
                 when {
+                    // Si la reserva ja ha finalitzat, no es pot cancel·lar
                     avui.isAfter(dataFi) -> {
                         cancelMessage = "No es pot anul·lar una reserva finalitzada"
                     }
+
+                    // Si la reserva ja ha començat, no es pot cancel·lar
                     avui >= dataInici && avui <= dataFi -> {
                         cancelMessage = "No es pot anul·lar una reserva iniciada"
                     }
+
+                    // Cancel·lació fora de termini (més de 7 dies abans de l'inici)
                     else -> {
-                        // Cridar a l'API per cancel·lar
-                        val dies = ChronoUnit.DAYS.between(avui, dataInici)
+                        // Calcular dies de diferència
+                        val dies = ChronoUnit.DAYS.between(avui, dataInici) 
+
+                        repository.deleteReserva(reserva.idReserva!!)
 
                         if (dies >= 7) {
-                            cancelMessage = "Reserva anul·lada. Se't retornaran ${reserva.importTotal}€"
+                            // Si es cancel·la amb més de 7 dies d'antelació, es reemborsa el total
+                            cancelMessage = "Reserva anul·lada. Se't retornaran ${reserva.importTotal}€" 
                         } else {
+                            // Si es cancel·la amb menys de 7 dies d'antelació, no hi ha reembors
                             cancelMessage = "Reserva anul·lada sense reembors (fora de termini)"
                         }
 

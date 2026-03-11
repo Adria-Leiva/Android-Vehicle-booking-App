@@ -28,4 +28,14 @@ class ReservaRepository(
             Result.failure(e)
         }
     }
+
+    // Eliminar una reserva
+    suspend fun deleteReserva(idReserva: Long): Result<Unit> {
+        return try {
+            api.deleteReserva(idReserva)
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
 }
