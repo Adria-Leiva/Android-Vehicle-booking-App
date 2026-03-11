@@ -1,5 +1,6 @@
 package cat.copernic.mobile.core.components
 
+import android.se.omapi.Session
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Login
 import androidx.compose.material.icons.filled.CalendarToday
@@ -9,6 +10,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import cat.copernic.mobile.core.navigation.AppRoutes
+import cat.copernic.mobile.core.session.SessionManager
 
 /**
  * ------------------- BOTTOM NAVIGATION BAR -------------------

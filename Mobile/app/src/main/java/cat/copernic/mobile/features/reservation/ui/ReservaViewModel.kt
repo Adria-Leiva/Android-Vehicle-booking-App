@@ -10,18 +10,12 @@ import cat.copernic.mobile.features.reservation.data.ReservaRepository
 import kotlinx.coroutines.launch
 
 class ReservaViewModel(private val repository: ReservaRepository):ViewModel() {
-    // Estado de la lista
-    //var reservesList: List<Reserva> by mutableStateOf(listOf())
+
     var reservesList by mutableStateOf(listOf<Reserva>())
-    //var isLoading: Boolean by mutableStateOf(false)
+
     var isLoading by mutableStateOf(false)
 
-    /*val logging = HttpLoggingInterceptor().apply {
-        level = HttpLoggingInterceptor.Level.BODY // Esto muestra TODO el JSON en consola
-    }
-    val client = OkHttpClient.Builder()
-        .addInterceptor(logging)
-        .build()*/
+
     init {
         fetchReservesByEmail()
     }
@@ -52,5 +46,10 @@ class ReservaViewModel(private val repository: ReservaRepository):ViewModel() {
                 isLoading = false
             }
         }
+    }
+
+    fun clearData() {
+        reservesList = emptyList()
+        isLoading = false
     }
 }

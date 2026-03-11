@@ -33,6 +33,20 @@ class LoginViewModel(
     private val _isLoggedIn = MutableStateFlow(false) // Private mutable state
     val isLoggedIn: StateFlow<Boolean> = _isLoggedIn.asStateFlow() // Public read-only state
 
+    init {
+        // Al arrancar, comprobamos si hay algo en el SessionManager
+        val savedEmail = sessionManager.fetchEmail()
+        val savedToken = sessionManager.fetchAuthToken()
+
+        if (!savedEmail.isNullOrBlank() && !savedToken.isNullOrBlank()) {
+            // Si hay datos, actualizamos el estado inmediatamente
+            loggedUserEmail.value = savedEmail
+            _isLoggedIn.value = true
+        } else {
+            // Si no hay datos, nos aseguramos de que todo esté limpio
+            _isLoggedIn.value = false
+        }
+    }
     // Función de login simple (sin tokens)
     fun login(email: String, password: String) {
         viewModelScope.launch {
