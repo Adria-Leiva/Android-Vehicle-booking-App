@@ -1,8 +1,14 @@
 package cat.copernic.mobile.features.reservation.api
 
+
+import cat.copernic.mobile.features.reservation.data.ReservaResponseDTO
 import cat.copernic.mobile.model.Reserva
+import retrofit2.Response
+import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.POST
 import retrofit2.http.Path
+
 
 interface ReservaApiService {
     //indicar el GET en la ruta endpoint del controller
@@ -11,4 +17,9 @@ interface ReservaApiService {
 
     @GET("api/reserves/all")
     suspend fun getReserves(): List<Reserva>
+
+    @POST("api/reserves/ferReserva")
+    suspend fun createReserva(
+        @Body request: Map<String,String>
+    ): Response<ReservaResponseDTO>
 }

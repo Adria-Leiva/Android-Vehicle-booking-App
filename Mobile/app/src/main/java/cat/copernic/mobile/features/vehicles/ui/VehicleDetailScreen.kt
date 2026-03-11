@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cat.copernic.mobile.R
+import cat.copernic.mobile.core.navigation.AppRoutes
 import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 import cat.copernic.mobile.model.Vehicle
 
@@ -43,7 +44,10 @@ fun VehicleDetailScreen(
     vehicleId: String,
     onBackPressed: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: VehicleViewModel = viewModel()
+    viewModel: VehicleViewModel = viewModel(),
+    isLoggedIn: Boolean,
+    onNavigateToLogin: () -> Unit,
+    onFerReserva: () -> Unit
 ) {
     // Collect UI state from ViewModel
     val uiState by viewModel.uiState.collectAsState()
@@ -117,7 +121,10 @@ fun VehicleDetailScreen(
             uiState.vehicle != null -> {
                 VehicleDetailContent(
                     vehicle = uiState.vehicle!!,
-                    modifier = Modifier.padding(paddingValues)
+                    modifier = Modifier.padding(paddingValues),
+                    isLoggedIn = isLoggedIn,
+                    onNavigateToLogin =onNavigateToLogin,
+                    onFerReserva = onFerReserva
                 )
             }
         }
@@ -134,8 +141,14 @@ fun VehicleDetailScreen(
 @Composable
 fun VehicleDetailContent(
     vehicle: Vehicle,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onNavigateToLogin: () -> Unit,
+    onFerReserva: () -> Unit,
+    isLoggedIn: Boolean
 ) {
+
+    // Estado local per controlar la visibilitat del AlertDialog
+    var showDialog by remember { mutableStateOf(false) }
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -310,7 +323,13 @@ fun VehicleDetailContent(
 
             // Book button
             Button(
-                onClick = { /* Navigate to booking creation */ },
+                onClick = { /* Verifiquem que l'usuari ha fet previament el login */
+                    if (isLoggedIn) {
+                        showDialog = true // Obrim el AlertDialog per demanar confirmació per fer reserva
+                    } else {
+                        onNavigateToLogin() // Redirigim al login si no esta registrat
+                    }
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp),
@@ -326,6 +345,29 @@ fun VehicleDetailContent(
                 )
             }
         }
+        if (showDialog) {
+            AlertDialog(
+                onDismissRequest = { showDialog = false },
+                title = { Text(text = "Confirm Reservation") },
+                text = { Text(text = "Do you want to book ${vehicle.model}?") },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            showDialog = false
+                            onFerReserva() // Fer la reserva
+                        }
+                    ) {
+                        Text("Confirm")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showDialog = false }) {
+                        Text("Cancel")
+                    }
+                }
+            )
+        }
+
     }
 }
 

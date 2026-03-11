@@ -120,7 +120,14 @@ fun AppNavGraph(
                 VehicleDetailScreen(
                     vehicleId = id,
                     viewModel = vehicleViewModel,
-                    onBackPressed = { navController.popBackStack() }
+                    onBackPressed = { navController.popBackStack() },
+                    isLoggedIn = isLoggedIn,
+                    onNavigateToLogin = {
+                        navController.navigate(AppRoutes.LOGIN)
+                    },
+                    onFerReserva={
+                        reservaViewModel.ferReserva(id)
+                    }
                 )
             }
 
