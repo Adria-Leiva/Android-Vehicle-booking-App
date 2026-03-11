@@ -58,8 +58,9 @@ fun VehicleDetailScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = uiState.vehicle?.let { "${it.marca} ${it.model}" } ?: "Vehicle Detail",
-                        fontWeight = FontWeight.SemiBold
+                        text = uiState.vehicle?.nom ?: "Vehicle Details"
+                        // O simplement:
+                        // text = "Vehicle Details"
                     )
                 },
                 navigationIcon = {
