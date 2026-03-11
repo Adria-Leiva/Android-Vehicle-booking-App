@@ -13,9 +13,6 @@ object AppRoutes {
 
     const val RESET_PASSWORD = "reset_password"
 
-    // ------------------- HOME ROUTES -------------------
-    const val HOME = "home"
-
     // ------------------- VEHICLES ROUTES -------------------
     const val VEHICLE_LIST = "vehicles"
     const val VEHICLE_DETAIL = "vehicle/{id}"
