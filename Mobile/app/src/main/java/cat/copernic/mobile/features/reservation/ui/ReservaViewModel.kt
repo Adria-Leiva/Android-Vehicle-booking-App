@@ -97,7 +97,10 @@ class ReservaViewModel(private val repository: ReservaRepository): ViewModel() {
      *
      * @param reserva La reserva a cancel·lar.
      */
-    fun cancelReservation(reserva: Reserva) {
+    fun cancelReservation(
+        reserva: Reserva,
+        onSuccess: () -> Unit
+    ) {
         viewModelScope.launch {
             isLoading = true
             hideCancelDialog()
@@ -115,27 +118,36 @@ class ReservaViewModel(private val repository: ReservaRepository): ViewModel() {
                     }
 
                     // Si la reserva ja ha començat, no es pot cancel·lar
-                    avui >= dataInici && avui <= dataFi -> {
+                    avui in dataInici..dataFi -> {
                         cancelMessage = "No es pot anul·lar una reserva iniciada"
                     }
 
                     // Cancel·lació fora de termini (més de 7 dies abans de l'inici)
                     else -> {
                         // Calcular dies de diferència
-                        val dies = ChronoUnit.DAYS.between(avui, dataInici) 
+                        val dies = ChronoUnit.DAYS.between(avui, dataInici)
 
-                        repository.deleteReserva(reserva.idReserva!!)
+                        val result = repository.deleteReserva(reserva.idReserva!!)
 
-                        if (dies >= 7) {
-                            // Si es cancel·la amb més de 7 dies d'antelació, es reemborsa el total
-                            cancelMessage = "Reserva anul·lada. Se't retornaran ${reserva.importTotal}€" 
-                        } else {
-                            // Si es cancel·la amb menys de 7 dies d'antelació, no hi ha reembors
-                            cancelMessage = "Reserva anul·lada sense reembors (fora de termini)"
+                        if (result.isSuccess) {
+                            if (dies >= 7) {
+                                // Si es cancel·la amb més de 7 dies d'antelació, es reemborsa el total
+                                cancelMessage = "Reserva anul·lada. Se't retornaran ${reserva.importTotal}€"
+                            } else {
+                                // Si es cancel·la amb menys de 7 dies d'antelació, no hi ha reembors
+                                cancelMessage = "Reserva anul·lada sense reembors (fora de termini)"
+                            }
+
+                            // Refrescar llista
+                            fetchReservesByEmail()
+
+                            // Tornar a la pantalla anterior
+                            onSuccess()
                         }
-
-                        // Refrescar llista
-                        fetchReservesByEmail()
+                        else {
+                            // Si hi ha un error en la cancel·lació, mostrar el missatge d'error
+                            cancelMessage = "Error en anul·lar: ${result.exceptionOrNull()?.message}"
+                        }
                     }
                 }
             } catch (e: Exception) {

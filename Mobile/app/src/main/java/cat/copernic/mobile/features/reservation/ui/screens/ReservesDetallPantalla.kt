@@ -76,7 +76,12 @@ fun ReservesDetallPantalla(
             // Diàleg de confirmació
             if (viewModel.showCancelDialog) {
                 CancelConfirmationDialog(
-                    onConfirm = { viewModel.cancelReservation(reserva) },
+                    onConfirm = {
+                        viewModel.cancelReservation(
+                            reserva = reserva,
+                            onSuccess = { onBackPressed() }
+                        )
+                    },
                     onDismiss = { viewModel.hideCancelDialog() }
                 )
             }
