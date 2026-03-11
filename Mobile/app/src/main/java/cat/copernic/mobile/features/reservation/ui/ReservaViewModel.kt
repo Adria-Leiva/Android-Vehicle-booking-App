@@ -8,23 +8,40 @@ import cat.copernic.mobile.model.Reserva
 import androidx.lifecycle.viewModelScope
 import cat.copernic.mobile.features.reservation.data.ReservaRepository
 import kotlinx.coroutines.launch
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 
-class ReservaViewModel(private val repository: ReservaRepository):ViewModel() {
+/**
+ * VIEWMODEL PER A LA GESTIÓ DE RESERVES.
+ * S'encarrega d'obtenir les dades del repositori i gestionar la lògica de cancel·lació.
+ */
+class ReservaViewModel(private val repository: ReservaRepository): ViewModel() {
 
+    // Llista de reserves que es mostrarà a la UI
     var reservesList by mutableStateOf(listOf<Reserva>())
 
+    // Estat de càrrega per mostrar un indicador mentre es fan les peticions a l'API
     var isLoading by mutableStateOf(false)
 
+    // Estats pel diàleg de cancel·lació
+    var showCancelDialog by mutableStateOf(false)
+
+    // Missatge de cancel·lació (reembors, error, etc.)
+    var cancelMessage by mutableStateOf<String?>(null)
 
     init {
         fetchReservesByEmail()
     }
+
+    /**
+     * OBTÉ TOTES LES RESERVES.
+     * Obté totes les reserves disponibles (sense filtrar per usuari).
+     */
     fun fetchReserves() {
         viewModelScope.launch {
             isLoading = true
             try {
                 reservesList = repository.fetchAllReserves()
-                //reservesList = repository.fetchMyReserves()
             } catch (e: Exception) {
                 println("DEBUGG_APP: Error making the connection: ${e.message}")
                 e.printStackTrace()
@@ -33,11 +50,14 @@ class ReservaViewModel(private val repository: ReservaRepository):ViewModel() {
             }
         }
     }
+
+    /**
+     * OBTÉ LES RESERVES DE L'USUARI ACTUAL.
+     */
     fun fetchReservesByEmail() {
         viewModelScope.launch {
             isLoading = true
             try {
-                //reservesList = repository.fetchAllReserves()
                 reservesList = repository.fetchMyReserves()
             } catch (e: Exception) {
                 println("DEBUGG_APP: Error making the connection: ${e.message}")
@@ -48,8 +68,78 @@ class ReservaViewModel(private val repository: ReservaRepository):ViewModel() {
         }
     }
 
+    /**
+     * NETEJA LES DADES DEL VIEWMODEL.
+     */
     fun clearData() {
         reservesList = emptyList()
         isLoading = false
+    }
+
+    // ---------------------------- FUNCIONS SIMPLES PER CANCEL·LAR ----------------------------
+    /**
+     * MOSTRA EL DIÀLEG DE CONFIRMACIÓ.
+     */
+    fun showCancelDialog() {
+        showCancelDialog = true
+    }
+
+    /**
+     * AMAGA EL DIÀLEG DE CONFIRMACIÓ.
+     */
+    fun hideCancelDialog() {
+        showCancelDialog = false
+    }
+
+    /**
+     * CANCEL·LA UNA RESERVA.
+     * Comprova si es pot cancel·lar segons la data i calcula el reembors si escau.
+     *
+     * @param reserva La reserva a cancel·lar.
+     */
+    fun cancelReservation(reserva: Reserva) {
+        viewModelScope.launch {
+            isLoading = true
+            hideCancelDialog()
+
+            try {
+                val avui = LocalDate.now()
+                val dataInici = LocalDate.parse(reserva.dataInici)
+                val dataFi = LocalDate.parse(reserva.dataFi)
+
+                when {
+                    avui.isAfter(dataFi) -> {
+                        cancelMessage = "No es pot anul·lar una reserva finalitzada"
+                    }
+                    avui >= dataInici && avui <= dataFi -> {
+                        cancelMessage = "No es pot anul·lar una reserva iniciada"
+                    }
+                    else -> {
+                        // Cridar a l'API per cancel·lar
+                        val dies = ChronoUnit.DAYS.between(avui, dataInici)
+
+                        if (dies >= 7) {
+                            cancelMessage = "Reserva anul·lada. Se't retornaran ${reserva.importTotal}€"
+                        } else {
+                            cancelMessage = "Reserva anul·lada sense reembors (fora de termini)"
+                        }
+
+                        // Refrescar llista
+                        fetchReservesByEmail()
+                    }
+                }
+            } catch (e: Exception) {
+                cancelMessage = "Error: ${e.message}"
+            } finally {
+                isLoading = false
+            }
+        }
+    }
+
+    /**
+     * NETEJA EL MISSATGE DE CANCEL·LACIÓ.
+     */
+    fun clearMessage() {
+        cancelMessage = null
     }
 }

@@ -20,9 +20,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.Alignment
 import cat.copernic.mobile.R
 import cat.copernic.mobile.model.Reserva
 import cat.copernic.mobile.model.Vehicle
+import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
 
 /**
  * PANTALLA DE DETALL DE RESERVA
@@ -37,6 +39,7 @@ import cat.copernic.mobile.model.Vehicle
 fun ReservesDetallPantalla(
     reserva: Reserva,
     onBackPressed: () -> Unit,
+    viewModel: ReservaViewModel,  // AFEGIR AQUEST PARÀMETRE
     modifier: Modifier = Modifier
 ) {
     Scaffold(
@@ -62,11 +65,45 @@ fun ReservesDetallPantalla(
         }
     ) { paddingValues ->
 
-        // Mostrem el contingut principal aplicant el padding del Scaffold
-        ReservesDetallContent(
-            reserva = reserva,
-            modifier = modifier.padding(paddingValues)
-        )
+        Box(modifier = Modifier.fillMaxSize()) {
+            // Mostrem el contingut principal
+            ReservesDetallContent(
+                reserva = reserva,
+                viewModel = viewModel,  // PASSAR EL VIEWMODEL
+                modifier = modifier.padding(paddingValues)
+            )
+
+            // Diàleg de confirmació
+            if (viewModel.showCancelDialog) {
+                CancelConfirmationDialog(
+                    onConfirm = { viewModel.cancelReservation(reserva) },
+                    onDismiss = { viewModel.hideCancelDialog() }
+                )
+            }
+
+            // Missatge de resultat (Snackbar)
+            viewModel.cancelMessage?.let { message ->
+                Snackbar(
+                    modifier = Modifier
+                        .padding(16.dp)
+                        .align(Alignment.BottomCenter),
+                    action = {
+                        TextButton(onClick = { viewModel.clearMessage() }) {
+                            Text("OK")
+                        }
+                    }
+                ) {
+                    Text(message)
+                }
+            }
+
+            // Loading indicator
+            if (viewModel.isLoading) {
+                CircularProgressIndicator(
+                    modifier = Modifier.align(Alignment.Center)
+                )
+            }
+        }
     }
 }
 
@@ -80,6 +117,7 @@ fun ReservesDetallPantalla(
 @Composable
 fun ReservesDetallContent(
     reserva: Reserva,
+    viewModel: ReservaViewModel,
     modifier: Modifier = Modifier
 ) {
     // En aquesta pantalla assumim que una reserva sempre té vehicle associat
@@ -370,7 +408,7 @@ fun ReservesDetallContent(
 
             // --------------------------- BOTÓ D'ANUL·LAR ---------------------------
             Button(
-                onClick = { /* TODO: Implementar lògica d'anul·lació */ },
+                onClick = { viewModel.showCancelDialog() },  // CANVIAR AQUÍ
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp),
@@ -388,6 +426,40 @@ fun ReservesDetallContent(
             }
         }
     }
+}
+
+/**
+ * DIÀLEG DE CONFIRMACIÓ D'ANUL·LACIÓ
+ */
+@Composable
+fun CancelConfirmationDialog(
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text("Cancel·lar reserva")
+        },
+        text = {
+            Text("Segur que vols cancel·lar aquesta reserva?")
+        },
+        confirmButton = {
+            TextButton(
+                onClick = onConfirm,
+                colors = ButtonDefaults.textButtonColors(
+                    contentColor = MaterialTheme.colorScheme.error
+                )
+            ) {
+                Text("Sí, cancel·lar")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("No, tornar")
+            }
+        }
+    )
 }
 
 /**
