@@ -90,9 +90,9 @@ fun AppNavGraph(
             }
 
             // ------------------- FORGOT PASSWORD SCREEN -------------------
-            // Pantalla de recuperació de contrasenya
             composable(AppRoutes.FORGOT_PASSWORD) {
                 ForgotPasswordScreen(
+                    navController = navController,   // Pasamos navController para navegación interna
                     onBackToLogin = { navController.popBackStack() }
                 )
             }
@@ -156,11 +156,22 @@ fun AppNavGraph(
             }
 
             // ------------------- PROFILE SECTION -------------------
-            // Pantalla d'edició del perfil de l'usuari
             composable(AppRoutes.EDIT_PROFILE) {
                 EditProfileScreen(
                     navController = navController,
-                    editProfileViewModel = editProfileViewModel
+                    editProfileViewModel = editProfileViewModel,
+                    loginViewModel = loginViewModel,
+                    onLogoutSuccess = {
+
+                        loginViewModel.logout()
+                        //Eliminem les reserves guardades en ram
+                        //de l'anterior logged user
+                        reservaViewModel.clearData()
+
+                        navController.navigate(AppRoutes.LOGIN) {
+                            popUpTo(0) { inclusive = true }
+                        }
+                    }
                 )
             }
         }
