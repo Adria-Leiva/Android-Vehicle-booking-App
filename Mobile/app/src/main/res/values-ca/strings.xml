@@ -5,13 +5,13 @@
     <string name="documentation_section_title">Documentació i Foto de Perfil</string>
 
     <string name="label_full_name">Nom Complet*</string>
-    <string name="label_dni">DNI</string>
+    <string name="label_dni">DNI*</string>
     <string name="label_doc_expiry">Data Caducitat Document*</string>
     <string name="label_license_type">Tipus de Llicència*</string>
     <string name="label_license_expiry">Data Caducitat Llicència*</string>
     <string name="label_card_number">Número de Targeta (16 dígits)*</string>
     <string name="label_address">Adreça*</string>
-    <string name="label_email">Correu electrònic</string>
+    <string name="label_email">Correu electrònic*</string>
     <string name="label_new_password">Nova Contrasenya (buit per no canviar)</string>
 
     <string name="photo_label_dni">DNI</string>
@@ -52,11 +52,188 @@
     <string name="btn_send_code">Enviar Codi</string>
 
     <string name="btn_next">Següent</string>
-    <string name="btn_password">Contrasenya</string>
+    <string name="btn_password">Contrasenya*</string>
     <string name="error_loading_profile">No s\'ha pogut carregar el perfil del servidor</string>
     <string name="error_updating_profile">Error al actualitzar el perfil</string>
     <string name="error_register_failed">Error en el registre</string>
     <string name="error_generic">S\'ha produït un error inesperat</string>
     <string name="error_auth_failed">Error d\'autenticació</string>
-
+    <string name="accept">Acceptar</string>
+    <string name="nationality_label">Nacionalitat*</string>
+    <string name="register">Registre </string>
+    <string-array name="countries_array">
+        <item>Afganistan</item>
+        <item>Albània</item>
+        <item>Alemanya</item>
+        <item>Andorra</item>
+        <item>Angola</item>
+        <item>Antiga i Barbuda</item>
+        <item>Aràbia Saudita</item>
+        <item>Algèria</item>
+        <item>Argentina</item>
+        <item>Armènia</item>
+        <item>Austràlia</item>
+        <item>Àustria</item>
+        <item>Azerbaidjan</item>
+        <item>Bahames</item>
+        <item>Bahrain</item>
+        <item>Bangla Desh</item>
+        <item>Barbados</item>
+        <item>Bèlgica</item>
+        <item>Belize</item>
+        <item>Benín</item>
+        <item>Belarús</item>
+        <item>Myanmar (Birmània)</item>
+        <item>Bolívia</item>
+        <item>Bòsnia i Hercegovina</item>
+        <item>Botswana</item>
+        <item>Brasil</item>
+        <item>Brunei</item>
+        <item>Bulgària</item>
+        <item>Burkina Faso</item>
+        <item>Burundi</item>
+        <item>Bhutan</item>
+        <item>Cap Verd</item>
+        <item>Cambodja</item>
+        <item>Camerun</item>
+        <item>Canadà</item>
+        <item>Xile</item>
+        <item>Xina</item>
+        <item>Colòmbia</item>
+        <item>Costa Rica</item>
+        <item>Croàcia</item>
+        <item>Cuba</item>
+        <item>Dinamarca</item>
+        <item>Equador</item>
+        <item>Egipte</item>
+        <item>El Salvador</item>
+        <item>Emirats Àrabs Units</item>
+        <item>Eslovàquia</item>
+        <item>Eslovènia</item>
+        <item>Espanya</item>
+        <item>Estats Units</item>
+        <item>Estònia</item>
+        <item>Etiòpia</item>
+        <item>Filipines</item>
+        <item>Finlàndia</item>
+        <item>França</item>
+        <item>Gabon</item>
+        <item>Gàmbia</item>
+        <item>Geòrgia</item>
+        <item>Ghana</item>
+        <item>Grècia</item>
+        <item>Guatemala</item>
+        <item>Guinea</item>
+        <item>Guinea Bissau</item>
+        <item>Guinea Equatorial</item>
+        <item>Guyana</item>
+        <item>Haití</item>
+        <item>Hondures</item>
+        <item>Hongria</item>
+        <item>Índia</item>
+        <item>Indonèsia</item>
+        <item>Iraq</item>
+        <item>Iran</item>
+        <item>Irlanda</item>
+        <item>Islàndia</item>
+        <item>Israel</item>
+        <item>Itàlia</item>
+        <item>Jamaica</item>
+        <item>Japó</item>
+        <item>Jordània</item>
+        <item>Kazakhstan</item>
+        <item>Kenya</item>
+        <item>Kirguizistan</item>
+        <item>Kiribati</item>
+        <item>Kuwait</item>
+        <item>Laos</item>
+        <item>Lesotho</item>
+        <item>Letònia</item>
+        <item>Líban</item>
+        <item>Libèria</item>
+        <item>Líbia</item>
+        <item>Liechtenstein</item>
+        <item>Lituània</item>
+        <item>Luxemburg</item>
+        <item>Macedònia del Nord</item>
+        <item>Madagascar</item>
+        <item>Malàisia</item>
+        <item>Malawi</item>
+        <item>Maldives</item>
+        <item>Mali</item>
+        <item>Malta</item>
+        <item>Marroc</item>
+        <item>Maurici</item>
+        <item>Mauritània</item>
+        <item>Mèxic</item>
+        <item>Micronèsia</item>
+        <item>Moldàvia</item>
+        <item>Mònaco</item>
+        <item>Mongòlia</item>
+        <item>Montenegro</item>
+        <item>Moçambic</item>
+        <item>Namíbia</item>
+        <item>Nauru</item>
+        <item>Nepal</item>
+        <item>Nicaragua</item>
+        <item>Níger</item>
+        <item>Nigèria</item>
+        <item>Noruega</item>
+        <item>Nova Zelanda</item>
+        <item>Oman</item>
+        <item>Països Baixos</item>
+        <item>Pakistan</item>
+        <item>Palau</item>
+        <item>Panamà</item>
+        <item>Papua Nova Guinea</item>
+        <item>Paraguai</item>
+        <item>Perú</item>
+        <item>Polònia</item>
+        <item>Portugal</item>
+        <item>Qatar</item>
+        <item>Regne Unit</item>
+        <item>Romania</item>
+        <item>Rússia</item>
+        <item>Ruanda</item>
+        <item>Saint Christopher i Nevis</item>
+        <item>San Marino</item>
+        <item>Saint Vincent i les Grenadines</item>
+        <item>Saint Lucia</item>
+        <item>São Tomé i Príncipe</item>
+        <item>Senegal</item>
+        <item>Sèrbia</item>
+        <item>Seychelles</item>
+        <item>Sierra Leone</item>
+        <item>Singapur</item>
+        <item>Síria</item>
+        <item>Somàlia</item>
+        <item>Sud-àfrica</item>
+        <item>Sudan</item>
+        <item>Sudan del Sud</item>
+        <item>Suècia</item>
+        <item>Suïssa</item>
+        <item>Surinam</item>
+        <item>Tailàndia</item>
+        <item>Tanzània</item>
+        <item>Tadjikistan</item>
+        <item>Timor Oriental</item>
+        <item>Togo</item>
+        <item>Tonga</item>
+        <item>Trinitat i Tobago</item>
+        <item>Tunísia</item>
+        <item>Turkmenistan</item>
+        <item>Turquia</item>
+        <item>Tuvalu</item>
+        <item>Ucraïna</item>
+        <item>Uganda</item>
+        <item>Uruguai</item>
+        <item>Uzbekistan</item>
+        <item>Vanuatu</item>
+        <item>Veneçuela</item>
+        <item>Vietnam</item>
+        <item>Iemen</item>
+        <item>Djibouti</item>
+        <item>Zàmbia</item>
+        <item>Zimbàbue</item>
+    </string-array>
 </resources>
