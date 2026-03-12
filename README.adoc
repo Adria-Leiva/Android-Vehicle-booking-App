@@ -1,4 +1,5 @@
 = Documentació Tècnica – Aplicació mobile amb API Rest
+
 Adrià Leiva Amposta (Lider)
 Ángel Jurado Herruzo
 Rubén López Cordoba
