@@ -6,19 +6,25 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import cat.copernic.mobile.core.components.BottomNavigationBar
+import cat.copernic.mobile.core.network.RetrofitInstance
+import cat.copernic.mobile.core.session.SessionManager
 import cat.copernic.mobile.features.auth.ui.LoginScreen
 import cat.copernic.mobile.features.auth.ui.ForgotPasswordScreen
 import cat.copernic.mobile.features.auth.ui.LoginViewModel
 import cat.copernic.mobile.features.auth.ui.RegisterScreen
 import cat.copernic.mobile.features.auth.ui.RegisterViewModel
+import cat.copernic.mobile.features.auth.ui.ResetPasswordScreen
 import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 import cat.copernic.mobile.features.profile.ui.EditProfileScreen
 import cat.copernic.mobile.features.profile.ui.EditProfileViewModel
 import cat.copernic.mobile.features.profile.ui.LogoutScreen
+import cat.copernic.mobile.features.reservation.api.ReservaApiService
+import cat.copernic.mobile.features.reservation.data.ReservaRepository
 import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
 import cat.copernic.mobile.features.reservation.ui.screens.LlistatReservesScreen
 import cat.copernic.mobile.features.reservation.ui.screens.ReservesDetallPantalla
@@ -97,6 +103,17 @@ fun AppNavGraph(
                 )
             }
 
+
+            composable(AppRoutes.RESET_PASSWORD) {
+                ResetPasswordScreen(
+                    onNavigateBack = { navController.popBackStack() },
+                    onSuccess = {
+                        navController.navigate(AppRoutes.LOGIN) {
+                            popUpTo(AppRoutes.LOGIN) { inclusive = true }
+                        }
+                    }
+                )
+            }
             // ------------------- LOGOUT SCREEN -------------------
             // Pantalla de confirmació de tancament de sessió
             composable(AppRoutes.LOGOUT) {
@@ -145,12 +162,13 @@ fun AppNavGraph(
             }
 
             // ------------------- RESERVATION DETAIL SCREEN -------------------
-            // Mostra el detall de la reserva seleccionada
             composable(AppRoutes.RESERVATION_DETAIL) {
+
                 selectedReserva?.let { reserva ->
                     ReservesDetallPantalla(
                         reserva = reserva,
-                        onBackPressed = { navController.popBackStack() }
+                        onBackPressed = { navController.popBackStack() },
+                        viewModel = reservaViewModel
                     )
                 }
             }

@@ -20,16 +20,20 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.Alignment
 import cat.copernic.mobile.R
 import cat.copernic.mobile.model.Reserva
 import cat.copernic.mobile.model.Vehicle
+import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 
 /**
  * PANTALLA DE DETALL DE RESERVA
  * Mostra la informació detallada d'una reserva i del vehicle associat.
  *
  * @param reserva Reserva que es vol mostrar
- * @param onBackPressed Acció quan l'usuari prem el botó de tornar enrere
+ * @param onBackPressed Quan l'usuari prem el botó de tornar enrere
  * @param modifier Modificador opcional de la UI
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -37,6 +41,7 @@ import cat.copernic.mobile.model.Vehicle
 fun ReservesDetallPantalla(
     reserva: Reserva,
     onBackPressed: () -> Unit,
+    viewModel: ReservaViewModel,
     modifier: Modifier = Modifier
 ) {
     Scaffold(
@@ -62,11 +67,51 @@ fun ReservesDetallPantalla(
         }
     ) { paddingValues ->
 
-        // Mostrem el contingut principal aplicant el padding del Scaffold
-        ReservesDetallContent(
-            reserva = reserva,
-            modifier = modifier.padding(paddingValues)
-        )
+        Box(modifier = Modifier.fillMaxSize()) {
+            // Mostrem el contingut principal
+            ReservesDetallContent(
+                reserva = reserva,
+                viewModel = viewModel,
+                modifier = modifier.padding(paddingValues)
+            )
+
+            // Diàleg de confirmació
+            if (viewModel.showCancelDialog) {
+                CancelConfirmationDialog(
+                    reserva = reserva,
+                    onConfirm = {
+                        viewModel.cancelReservation(
+                            reserva = reserva,
+                            onSuccess = { onBackPressed() }
+                        )
+                    },
+                    onDismiss = { viewModel.hideCancelDialog() }
+                )
+            }
+
+            // Missatge de resultat (Snackbar)
+            viewModel.cancelMessage?.let { message ->
+                Snackbar(
+                    modifier = Modifier
+                        .padding(16.dp)
+                        .align(Alignment.BottomCenter),
+                    action = {
+                        TextButton(onClick = { viewModel.clearMessage() }) {
+                            Text("OK")
+                        }
+                    }
+                ) {
+                    Text(message)
+                }
+            }
+
+            // Loading indicator
+            if (viewModel.isLoading) {
+                CircularProgressIndicator(
+                    modifier = Modifier.align(Alignment.Center)
+                )
+            }
+        }
     }
 }
 
@@ -80,6 +125,7 @@ fun ReservesDetallPantalla(
 @Composable
 fun ReservesDetallContent(
     reserva: Reserva,
+    viewModel: ReservaViewModel,
     modifier: Modifier = Modifier
 ) {
     // En aquesta pantalla assumim que una reserva sempre té vehicle associat
@@ -365,10 +411,73 @@ fun ReservesDetallContent(
                 DetailCard("Maximum days", "${vehicle.maxDiesLloguer} days")
                 DetailCard("Kilometer limit", "${vehicle.limitQuilometratge} km/day")
             }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // --------------------------- BOTÓ D'ANUL·LAR ---------------------------
+            Button(
+                onClick = { viewModel.showCancelDialog() },  // CANVIAR AQUÍ
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp),
+                shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError
+                )
+            ) {
+                Text(
+                    text = "Cancel Reservation",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
         }
     }
 }
 
+/**
+ * DIÀLEG DE CONFIRMACIÓ D'ANUL·LACIÓ
+ */
+@Composable
+fun CancelConfirmationDialog(
+    reserva: Reserva, // Añadimos la reserva para calcular la fecha
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    // Lógica visual: Si faltan menos de 7 días, avisamos al usuario
+    val fechaInicio = LocalDate.parse(reserva.dataInici.toString())
+    val diasRestantes = ChronoUnit.DAYS.between(LocalDate.now(), fechaInicio)
+    val avisReembors = if (diasRestantes < 7) {
+        "Attention: Cancellation is within 7 days of the start date. According to our policy, no refund will be provided."
+    } else {
+        "The total amount of the reservation will be refunded."
+    }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Cancel reservation") },
+        text = {
+            Column {
+                Text("Are you sure you want to cancel this reservation?")
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = avisReembors,
+                    color = if (diasRestantes < 7) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onConfirm) {
+                Text("Yes, cancel", color = MaterialTheme.colorScheme.error)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("No, go back.") }
+        }
+    )
+}
 /**
  * TARGETA DE RESERVA
  * Component reutilitzable per mostrar una parella etiqueta-valor

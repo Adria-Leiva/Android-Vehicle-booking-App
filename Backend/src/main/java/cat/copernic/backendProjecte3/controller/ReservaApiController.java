@@ -8,7 +8,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import cat.copernic.backendProjecte3.entities.Reserva;
+import cat.copernic.backendProjecte3.exceptions.AccesDenegatException;
+import cat.copernic.backendProjecte3.exceptions.ReservaNoTrobadaException;
 import cat.copernic.backendProjecte3.service.ReservaService;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -21,12 +25,14 @@ public class ReservaApiController {
     @Autowired
     private ReservaService reservaService;
 
+    // MÈTODE PER OBTENIR TOTES LES RESERVES
     @GetMapping("/all")
     public ResponseEntity<List<Reserva>> findAll() {
         List<Reserva> reserves = reservaService.obtenirTotes();
         return ResponseEntity.ok(reserves);
     }
 
+    // MÈTODE PER OBTENIR LES RESERVES D'UN USUARI PER EMAIL
     @GetMapping("/user/{email}")
     public ResponseEntity<List<Reserva>> getReservesByUserEmail(@PathVariable String email) {
         List<Reserva> reserves = reservaService.obtenirPerClient(email);
@@ -37,6 +43,19 @@ public class ReservaApiController {
         return ResponseEntity.ok(reserves);
     }
     
-
-    
+    // MÈTODE PER ELIMINAR UNA RESERVA
+    // MODIFICAR EL MÉTODO DELETE
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> eliminarReserva(@PathVariable Long id, @RequestParam String userName) {
+        try {
+            reservaService.anularReserva(id, userName);
+            return ResponseEntity.ok("Reserva anul·lada amb èxit");
+        } catch (ReservaNoTrobadaException e) {
+            return ResponseEntity.status(404).body("Reserva no trobada");
+        } catch (AccesDenegatException e) {
+            return ResponseEntity.status(403).body("No tens permís");
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().body("Error: " + e.getMessage());
+        }
+    }
 }

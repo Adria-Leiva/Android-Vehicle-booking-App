@@ -10,6 +10,7 @@ import androidx.compose.ui.unit.dp
 import cat.copernic.mobile.model.Reserva
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
@@ -26,7 +27,6 @@ import cat.copernic.mobile.core.session.SessionManager
 import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
 import cat.copernic.mobile.model.Vehicle
 import java.time.LocalDate
-import java.util.Date
 
 
 @Composable
@@ -179,9 +179,10 @@ fun ItemReserva(
             // Botó per anar a la pantalla de detall de la reserva
             Button(
                 onClick = onViewDetails,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(15.dp)
             ) {
-                Text("View details")
+                Text("View Details")
             }
         }
     }
@@ -212,7 +213,6 @@ fun LlistatReservesPreview() {
 @Composable
 fun ItemReservaPreview() {
     // Creamos un objeto de reserva ficticio para "rellenar" el diseño
-    val date: Date = Date()
     val reservaDeEjemplo = Reserva(
         idReserva = 99L,
         dataInici = LocalDate.now().toString(),
