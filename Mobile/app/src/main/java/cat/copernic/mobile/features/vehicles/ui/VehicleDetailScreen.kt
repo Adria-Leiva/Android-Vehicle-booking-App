@@ -9,6 +9,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
@@ -16,17 +17,22 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cat.copernic.mobile.R
+import cat.copernic.mobile.core.session.SessionManager
+import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
 import cat.copernic.mobile.core.navigation.AppRoutes
 import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 import cat.copernic.mobile.model.Vehicle
+import java.time.LocalDate
 
 /**
  * VEHICLE DETAIL SCREEN
@@ -46,15 +52,37 @@ fun VehicleDetailScreen(
     modifier: Modifier = Modifier,
     viewModel: VehicleViewModel = viewModel(),
     isLoggedIn: Boolean,
+    reservaViewModel: ReservaViewModel,
     onNavigateToLogin: () -> Unit,
-    onFerReserva: () -> Unit
+    startDate: String,
+    endDate: String
 ) {
     // Collect UI state from ViewModel
     val uiState by viewModel.uiState.collectAsState()
+    val reservationId = reservaViewModel.reservationId
+
+    // Convertimos los strings de vuelta a LocalDate para el ViewModel
+    val sDate = LocalDate.parse(startDate)
+    val eDate = LocalDate.parse(endDate)
+    val context = LocalContext.current
+    val sessionManager = remember { SessionManager(context) }
+
+    // Recuperamos los datos de la sesión
+    val userEmail = sessionManager.fetchEmail() ?: ""
 
     // Load vehicle details when screen appears
     LaunchedEffect(vehicleId) {
         viewModel.loadVehicleById(vehicleId)
+    }
+
+    if (reservationId != null) {
+        SuccessBookingDialog(
+            reservationId = reservationId,
+            onConfirm = {
+                reservaViewModel.resetReservaId() // 1. Quita el diálogo de la pantalla
+                onBackPressed()                 // 2. Saca al usuario de la pantalla de detalle
+            }
+        )
     }
 
     Scaffold(
@@ -123,8 +151,19 @@ fun VehicleDetailScreen(
                     vehicle = uiState.vehicle!!,
                     modifier = Modifier.padding(paddingValues),
                     isLoggedIn = isLoggedIn,
-                    onNavigateToLogin =onNavigateToLogin,
-                    onFerReserva = onFerReserva
+                    onNavigateToLogin = onNavigateToLogin,
+
+                    // 2. Aquí ejecutamos la lógica de reserva del ViewModel
+                    onFerReserva = {
+                        reservaViewModel.ferReserva(
+                            matricula = vehicleId,
+                            emailClient = userEmail,
+                            userName = userEmail, // Si no tienes userName, usamos el email
+                            dataInici = LocalDate.parse(startDate),
+                            dataFi = LocalDate.parse(endDate)
+                        )
+                    }
+
                 )
             }
         }
@@ -142,9 +181,9 @@ fun VehicleDetailScreen(
 fun VehicleDetailContent(
     vehicle: Vehicle,
     modifier: Modifier = Modifier,
-    onNavigateToLogin: () -> Unit,
+    isLoggedIn: Boolean,           // Estado que viene de "arriba"
+    onNavigateToLogin: () -> Unit, // Acción que viene de "arriba"
     onFerReserva: () -> Unit,
-    isLoggedIn: Boolean
 ) {
 
     // Estado local per controlar la visibilitat del AlertDialog
@@ -154,6 +193,8 @@ fun VehicleDetailContent(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
     ) {
+        //variable per controlar si es mostra o no la pantalla de confirmació de la reserva
+        var showDialog by remember { mutableStateOf(false) }
         // --------------------------- VEHICLE IMAGE ---------------------------
         Box(
             modifier = Modifier
@@ -323,11 +364,14 @@ fun VehicleDetailContent(
 
             // Book button
             Button(
-                onClick = { /* Verifiquem que l'usuari ha fet previament el login */
+                onClick = {
+                    // PASO 1: ¿Está logeado?
                     if (isLoggedIn) {
-                        showDialog = true // Obrim el AlertDialog per demanar confirmació per fer reserva
+                        // SÍ: Encendemos el interruptor del diálogo
+                        showDialog = true
                     } else {
-                        onNavigateToLogin() // Redirigim al login si no esta registrat
+                        // NO: Ejecutamos la función para ir a la pantalla de login
+                        onNavigateToLogin()
                     }
                 },
                 modifier = Modifier
@@ -347,14 +391,14 @@ fun VehicleDetailContent(
         }
         if (showDialog) {
             AlertDialog(
-                onDismissRequest = { showDialog = false },
+                onDismissRequest = { showDialog = false }, // Se cierra si tocan fuera
                 title = { Text(text = "Confirm Reservation") },
-                text = { Text(text = "Do you want to book ${vehicle.model}?") },
+                text = { Text(text = "Do you want to confirm the reservation?") },
                 confirmButton = {
                     TextButton(
                         onClick = {
-                            showDialog = false
-                            onFerReserva() // Fer la reserva
+                            showDialog = false // Cerramos el diálogo
+                            onFerReserva()      // Lanzamos la acción de reservar
                         }
                     ) {
                         Text("Confirm")
@@ -367,8 +411,8 @@ fun VehicleDetailContent(
                 }
             )
         }
-
     }
+
 }
 
 /**
@@ -410,4 +454,61 @@ fun DetailCard(
             )
         }
     }
+}
+
+/**
+ * SuccessBookingDialog
+ * La UI de l'AlertDialog que apareix per demanar a l'usuari que confirmi la reserva
+ */
+@Composable
+fun SuccessBookingDialog(
+    reservationId: Long,
+    onConfirm: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onConfirm,
+        icon = {
+            Icon(
+                imageVector = Icons.Default.CheckCircle,
+                contentDescription = null,
+                tint = Color(0xFF4CAF50), // Un verde de "éxito"
+                modifier = Modifier.size(48.dp)
+            )
+        },
+        title = {
+            Text(text = "Reserva Confirmada", fontWeight = FontWeight.Bold)
+        },
+        text = {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = "Tu reserva se ha creado correctamente.",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    text = "Número de reserva:",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
+                    text = "#$reservationId",
+                    fontSize = 28.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = onConfirm,
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.medium
+            ) {
+                Text("Entendido")
+            }
+        }
+    )
 }

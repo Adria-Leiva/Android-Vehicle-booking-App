@@ -32,19 +32,23 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import cat.copernic.mobile.core.navigation.AppRoutes
+import cat.copernic.mobile.features.auth.ui.LoginViewModel
 import cat.copernic.mobile.features.auth.ui.NacionalitatDropdown
 import cat.copernic.mobile.features.auth.ui.ShowDatePicker
 import java.io.File
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import kotlin.math.log
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun EditProfileScreen(
-    navController: NavController,
-    editProfileViewModel: EditProfileViewModel
+    navController: NavHostController,
+    editProfileViewModel: EditProfileViewModel,
+    loginViewModel: LoginViewModel,
+    onLogoutSuccess: () -> Unit // <--- Callback para avisar al NavGraph del correcte logout
 ) {
     val scrollState = rememberScrollState()
     val context = LocalContext.current
@@ -99,7 +103,7 @@ fun EditProfileScreen(
                 dataCaducitatLlicencia = try { LocalDate.parse(user.dataCaducitatLlicencia) } catch (_: Exception) { null }
             }
             is EditProfileState.Success -> {
-                navController.navigate(AppRoutes.HOME) {
+                navController.navigate(AppRoutes.VEHICLE_LIST) {
                     popUpTo(AppRoutes.EDIT_PROFILE) { inclusive = true }
                 }
             }
@@ -128,7 +132,7 @@ fun EditProfileScreen(
         OutlinedTextField(value = nom, onValueChange = { nom = it }, label = { Text("Nombre Completo*") }, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
 
-        OutlinedTextField(value = dni, onValueChange = { dni = it }, label = { Text("Número de Identificación*") }, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(value = dni, onValueChange = { dni = it }, readOnly = true, enabled = false, label = { Text("Número de Identificación*") }, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
 
         OutlinedTextField(
@@ -230,6 +234,8 @@ fun EditProfileScreen(
             onClick = {
                 // Pasamos el bloque de navegación como el parámetro 'onLogoutSuccess'
                 editProfileViewModel.logout {
+                    onLogoutSuccess()
+                    loginViewModel.logout()
                     navController.navigate(AppRoutes.LOGIN) {
                         popUpTo(0) { inclusive = true }
                     }

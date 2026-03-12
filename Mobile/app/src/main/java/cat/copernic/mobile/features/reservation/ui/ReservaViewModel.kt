@@ -8,30 +8,22 @@ import androidx.lifecycle.ViewModel
 import cat.copernic.mobile.model.Reserva
 import androidx.lifecycle.viewModelScope
 import cat.copernic.mobile.features.reservation.data.ReservaRepository
+import cat.copernic.mobile.features.reservation.data.ReservaRequestDTO
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 
 class ReservaViewModel(private val repository: ReservaRepository):ViewModel() {
-    // Estado de la lista
-    //var reservesList: List<Reserva> by mutableStateOf(listOf())
+
     var reservesList by mutableStateOf(listOf<Reserva>())
-    //var isLoading: Boolean by mutableStateOf(false)
+
     var isLoading by mutableStateOf(false)
 
-    // 1. Declaramos la variable privada (con el guion bajo) que se puede modificar
-    private val _reservationId = MutableStateFlow<Long?>(null)
+    var reservationId by mutableStateOf<Long?>(null)
+        private set
 
-    // 2. Exponemos una versión pública que solo se puede leer (sin el guion bajo)
-    val reservationId: StateFlow<Long?> = _reservationId.asStateFlow()
-
-
-    // Controlem l'estat del boto per tal d'evitar que un usuari
-    //presioni el boto varies vegades provocant multiples reserves en
-    //el mateix moment
-    private val _carregantReserva = MutableStateFlow(false)
-    val carregantReserva = _carregantReserva.asStateFlow()
 
     init {
         fetchReservesByEmail()
@@ -65,16 +57,47 @@ class ReservaViewModel(private val repository: ReservaRepository):ViewModel() {
         }
     }
 
-    fun ferReserva(vehicleId: String){
-        viewModelScope.launch {
-            val resultado = repository.postReserva(vehicleId)
+    fun clearData() {
+        reservesList = emptyList()
+        isLoading = false
+    }
 
-            if (resultado != null) {
-                // ¡Éxito! El ID de Spring Boot ya está aquí
-                _reservationId.value = resultado.idReserva
-            } else {
-                // Error: podrías disparar un estado de error para mostrar un Toast
+    fun ferReserva(
+        matricula: String,
+        emailClient: String,
+        userName: String,
+        dataInici: LocalDate,
+        dataFi: LocalDate
+    ) {
+        viewModelScope.launch {
+            isLoading = true
+            try {
+                val request = ReservaRequestDTO(
+                    emailClient = emailClient,
+                    matricula = matricula,
+                    inici = dataInici.toString(), // Convierte a "YYYY-MM-DD"
+                    fi = dataFi.toString(),       // Convierte a "YYYY-MM-DD"
+                    userName = userName
+                )
+
+                val resultat = repository.postReserva(request)
+
+                if (resultat != null && resultat.idReserva != null) {
+                    reservationId = resultat.idReserva
+                } else {
+                    // Aquí podrías gestionar un mensaje de error para la UI
+                    println("DEBUG_APP: La respuesta del servidor fue nula o sin ID")
+                }
+            } catch (e: Exception) {
+                println("Error en ViewModelReserva ferReserva(): ${e.message}")
+            } finally {
+                isLoading = false
             }
         }
+    }
+
+    // Función necesaria para "cerrar" el diálogo de éxito
+    fun resetReservaId() {
+        reservationId = null
     }
 }

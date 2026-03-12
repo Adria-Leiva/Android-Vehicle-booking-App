@@ -5,17 +5,21 @@ import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.navArgument
 import cat.copernic.mobile.core.components.BottomNavigationBar
 import cat.copernic.mobile.features.auth.ui.LoginScreen
 import cat.copernic.mobile.features.auth.ui.ForgotPasswordScreen
 import cat.copernic.mobile.features.auth.ui.LoginViewModel
 import cat.copernic.mobile.features.auth.ui.RegisterScreen
 import cat.copernic.mobile.features.auth.ui.RegisterViewModel
+import cat.copernic.mobile.features.auth.ui.ResetPasswordScreen
 import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 import cat.copernic.mobile.features.profile.ui.EditProfileScreen
 import cat.copernic.mobile.features.profile.ui.EditProfileViewModel
@@ -46,11 +50,13 @@ fun AppNavGraph(
     reservaViewModel: ReservaViewModel,
     isLoggedIn: Boolean
 ) {
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
     Scaffold(
         bottomBar = {
             BottomNavigationBar(
                 navController = navController,
-                currentRoute = null,
+                currentRoute = currentRoute,
                 isLoggedIn = isLoggedIn
             )
         }
@@ -84,10 +90,18 @@ fun AppNavGraph(
             }
 
             // ------------------- FORGOT PASSWORD SCREEN -------------------
-            // Password recovery screen. Returns to LOGIN when finished.
             composable(AppRoutes.FORGOT_PASSWORD) {
                 ForgotPasswordScreen(
+                    navController = navController,   // Pasamos navController para navegación interna
                     onBackToLogin = { navController.popBackStack() }
+                )
+            }
+
+
+            // ------------------- RESET PASSWORD SCREEN -------------------
+            composable(AppRoutes.RESET_PASSWORD) {
+                ResetPasswordScreen(
+                    onBackToLogin = { navController.navigate(AppRoutes.LOGIN) { popUpTo(0) } }
                 )
             }
 
@@ -115,19 +129,26 @@ fun AppNavGraph(
 
             // ------------------- VEHICLE DETAIL SCREEN -------------------
             // Shows detailed information about a specific vehicle
-            composable(AppRoutes.VEHICLE_DETAIL) { backStackEntry ->
+            composable(route = AppRoutes.VEHICLE_DETAIL,
+                arguments = listOf(
+                    navArgument("id") { type = NavType.StringType },
+                    navArgument("start") { type = NavType.StringType },
+                    navArgument("end") { type = NavType.StringType }
+                )
+            )
+            { backStackEntry ->
                 val id = backStackEntry.arguments?.getString("id") ?: ""
+                val diaStart = backStackEntry.arguments?.getString("start") ?: ""
+                val diaEnd = backStackEntry.arguments?.getString("end") ?: ""
                 VehicleDetailScreen(
                     vehicleId = id,
                     viewModel = vehicleViewModel,
                     onBackPressed = { navController.popBackStack() },
                     isLoggedIn = isLoggedIn,
-                    onNavigateToLogin = {
-                        navController.navigate(AppRoutes.LOGIN)
-                    },
-                    onFerReserva={
-                        reservaViewModel.ferReserva(id)
-                    }
+                    reservaViewModel = reservaViewModel,
+                    onNavigateToLogin = {navController.navigate(AppRoutes.LOGIN)},
+                    startDate = diaStart,
+                    endDate = diaEnd
                 )
             }
 
@@ -146,7 +167,19 @@ fun AppNavGraph(
             composable(AppRoutes.EDIT_PROFILE) {
                 EditProfileScreen(
                     navController = navController,
-                    editProfileViewModel = editProfileViewModel
+                    editProfileViewModel = editProfileViewModel,
+                    loginViewModel = loginViewModel,
+                    onLogoutSuccess = {
+
+                        loginViewModel.logout()
+                        //Eliminem les reserves guardades en ram
+                        //de l'anterior logged user
+                        reservaViewModel.clearData()
+
+                        navController.navigate(AppRoutes.LOGIN) {
+                            popUpTo(0) { inclusive = true }
+                        }
+                    }
                 )
             }
 
