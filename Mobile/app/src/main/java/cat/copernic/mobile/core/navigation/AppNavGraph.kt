@@ -18,6 +18,7 @@ import cat.copernic.mobile.features.auth.ui.ForgotPasswordScreen
 import cat.copernic.mobile.features.auth.ui.LoginViewModel
 import cat.copernic.mobile.features.auth.ui.RegisterScreen
 import cat.copernic.mobile.features.auth.ui.RegisterViewModel
+import cat.copernic.mobile.features.auth.ui.ResetPasswordScreen
 import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 import cat.copernic.mobile.features.profile.ui.EditProfileScreen
 import cat.copernic.mobile.features.profile.ui.EditProfileViewModel
@@ -102,6 +103,17 @@ fun AppNavGraph(
                 )
             }
 
+
+            composable(AppRoutes.RESET_PASSWORD) {
+                ResetPasswordScreen(
+                    onNavigateBack = { navController.popBackStack() },
+                    onSuccess = {
+                        navController.navigate(AppRoutes.LOGIN) {
+                            popUpTo(AppRoutes.LOGIN) { inclusive = true }
+                        }
+                    }
+                )
+            }
             // ------------------- LOGOUT SCREEN -------------------
             // Pantalla de confirmació de tancament de sessió
             composable(AppRoutes.LOGOUT) {
@@ -151,25 +163,12 @@ fun AppNavGraph(
 
             // ------------------- RESERVATION DETAIL SCREEN -------------------
             composable(AppRoutes.RESERVATION_DETAIL) {
-                val context = LocalContext.current
-
-                // Agafem el sessionManager de RetrofitInstance
-                val session = remember { RetrofitInstance.sessionManager }
-
-                // Agafem el reservaService directament
-                val api = remember { RetrofitInstance.reservaService }
-
-                // Creem el repository amb els dos paràmetres
-                val repository = remember { ReservaRepository(api, session) }
-
-                // Creem el ViewModel
-                val viewModel = remember { ReservaViewModel(repository) }
 
                 selectedReserva?.let { reserva ->
                     ReservesDetallPantalla(
                         reserva = reserva,
                         onBackPressed = { navController.popBackStack() },
-                        viewModel = viewModel
+                        viewModel = reservaViewModel
                     )
                 }
             }

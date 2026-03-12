@@ -17,8 +17,14 @@ class ReservaRepository(
     // Eliminar una reserva
     suspend fun deleteReserva(idReserva: Long): Result<Unit> {
         return try {
-            api.deleteReserva(idReserva)
-            Result.success(Unit)
+            val email = session.fetchEmail() ?: throw Exception("User not logged in")
+            val response = api.deleteReserva(idReserva, email)
+
+            if (response.isSuccessful) {
+                Result.success(Unit)
+            } else {
+                Result.failure(Exception("Error al eliminar: ${response.code()}"))
+            }
         } catch (e: Exception) {
             Result.failure(e)
         }

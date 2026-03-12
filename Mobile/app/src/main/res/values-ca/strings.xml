@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LibertWay </string>
+    <string name="edit_profile_title">Editar Perfil</string>
+    <string name="documentation_section_title">Documentació i Foto de Perfil</string>
+
+    <string name="label_full_name">Nom Complet*</string>
+    <string name="label_dni">DNI</string>
+    <string name="label_doc_expiry">Data Caducitat Document*</string>
+    <string name="label_license_type">Tipus de Llicència*</string>
+    <string name="label_license_expiry">Data Caducitat Llicència*</string>
+    <string name="label_card_number">Número de Targeta (16 dígits)*</string>
+    <string name="label_address">Adreça*</string>
+    <string name="label_email">Correu electrònic</string>
+    <string name="label_new_password">Nova Contrasenya (buit per no canviar)</string>
+
+    <string name="photo_label_dni">DNI</string>
+    <string name="photo_label_license">Llicència</string>
+    <string name="photo_label_profile">Perfil</string>
+
+    <string name="btn_save_changes">Guardar Canvis</string>
+    <string name="btn_log_out">Tancar Sessió</string>
+
+    <string name="error_card_length">La targeta ha de tenir 16 dígits</string>
+    <string name="error_uri_to_file">Error en convertir URI a Fitxer</string>
+    <string name="do_you_want_to_log_out">Estàs segur que vols tancar la sessió?</string>
+    <string name="yes_logout">Sí, tanca la sessió</string>
+    <string name="cancel">Cancel·la</string>
+    <string name="msg_password_updated">Contrasenya actualitzada correctament</string>
+    <string name="msg_password_change_error">Error en canviar la contrasenya</string>
+    <string name="msg_connection_error">Error de connexió: %s</string>
+
+
+    <string name="reset_password_title">Restablir Contrasenya</string>
+    <string name="label_recovery_code">Codi de Recuperació</string>
+    <string name="btn_change_password">Canviar Contrasenya</string>
+    <string name="btn_back">Enrere</string>
+    <string name="label_new_password1">Nova Contrasenya</string>
+    <string name="label_email1">Correu electrònic</string>
+
+    <string name="login_title">Iniciar Sessió</string>
+    <string name="btn_login">Entrar</string>
+    <string name="forgot_password">Has oblidat la teva contrasenya?</string>
+    <string name="register_prompt">No tens compte? Registra’t aquí</string>
+
+    <string name="error_email_empty">Si us plau, introdueix el teu correu</string>
+    <string name="msg_recovery_code_sent">Codi de recuperació enviat</string>
+    <string name="msg_error_sending_email">Error en enviar el correu</string>
+
+    <string name="recover_password_title">Recuperar Contrasenya</string>
+
+    <string name="btn_send_code">Enviar Codi</string>
+
+    <string name="btn_next">Següent</string>
+    <string name="btn_password">Contrasenya</string>
+    <string name="error_loading_profile">No s\'ha pogut carregar el perfil del servidor</string>
+    <string name="error_updating_profile">Error al actualitzar el perfil</string>
+    <string name="error_register_failed">Error en el registre</string>
+    <string name="error_generic">S\'ha produït un error inesperat</string>
+    <string name="error_auth_failed">Error d\'autenticació</string>
+
+</resources>

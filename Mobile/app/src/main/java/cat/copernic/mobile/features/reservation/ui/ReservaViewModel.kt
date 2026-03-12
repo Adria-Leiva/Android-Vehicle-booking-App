@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import cat.copernic.mobile.model.Reserva
 import androidx.lifecycle.viewModelScope
 import cat.copernic.mobile.features.reservation.data.ReservaRepository
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -119,9 +120,11 @@ class ReservaViewModel(private val repository: ReservaRepository): ViewModel() {
                                 // Si es cancel·la amb menys de 7 dies d'antelació, no hi ha reembors
                                 "Reservation cancelled without refund (out of time)"
                             }
-
+                            reservesList = reservesList.filter { it.idReserva != reserva.idReserva }
                             // Refrescar llista
                             fetchReservesByEmail()
+
+                            delay(1000)
 
                             // Tornar a la pantalla anterior
                             onSuccess()

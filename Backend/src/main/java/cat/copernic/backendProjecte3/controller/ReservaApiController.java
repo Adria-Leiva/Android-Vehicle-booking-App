@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import cat.copernic.backendProjecte3.entities.Reserva;
+import cat.copernic.backendProjecte3.exceptions.AccesDenegatException;
+import cat.copernic.backendProjecte3.exceptions.ReservaNoTrobadaException;
 import cat.copernic.backendProjecte3.service.ReservaService;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -42,13 +44,18 @@ public class ReservaApiController {
     }
     
     // MÈTODE PER ELIMINAR UNA RESERVA
+    // MODIFICAR EL MÉTODO DELETE
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminarReserva(@PathVariable Long id) {
+    public ResponseEntity<String> eliminarReserva(@PathVariable Long id, @RequestParam String userName) {
         try {
-            reservaService.eliminarReserva(id);
-            return ResponseEntity.ok().build();
+            reservaService.anularReserva(id, userName);
+            return ResponseEntity.ok("Reserva anul·lada amb èxit");
+        } catch (ReservaNoTrobadaException e) {
+            return ResponseEntity.status(404).body("Reserva no trobada");
+        } catch (AccesDenegatException e) {
+            return ResponseEntity.status(403).body("No tens permís");
         } catch (Exception e) {
-            return ResponseEntity.notFound().build();
+            return ResponseEntity.internalServerError().body("Error: " + e.getMessage());
         }
     }
 }
