@@ -8,9 +8,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.navArgument
 import cat.copernic.mobile.core.components.BottomNavigationBar
 import cat.copernic.mobile.features.auth.ui.LoginScreen
 import cat.copernic.mobile.features.auth.ui.ForgotPasswordScreen
@@ -127,15 +129,26 @@ fun AppNavGraph(
 
             // ------------------- VEHICLE DETAIL SCREEN -------------------
             // Shows detailed information about a specific vehicle
-            composable(AppRoutes.VEHICLE_DETAIL) { backStackEntry ->
+            composable(route = AppRoutes.VEHICLE_DETAIL,
+                arguments = listOf(
+                    navArgument("id") { type = NavType.StringType },
+                    navArgument("start") { type = NavType.StringType },
+                    navArgument("end") { type = NavType.StringType }
+                )
+            )
+            { backStackEntry ->
                 val id = backStackEntry.arguments?.getString("id") ?: ""
+                val diaStart = backStackEntry.arguments?.getString("start") ?: ""
+                val diaEnd = backStackEntry.arguments?.getString("end") ?: ""
                 VehicleDetailScreen(
                     vehicleId = id,
                     viewModel = vehicleViewModel,
                     onBackPressed = { navController.popBackStack() },
                     isLoggedIn = isLoggedIn,
                     reservaViewModel = reservaViewModel,
-                    onNavigateToLogin = {navController.navigate(AppRoutes.LOGIN)}
+                    onNavigateToLogin = {navController.navigate(AppRoutes.LOGIN)},
+                    startDate = diaStart,
+                    endDate = diaEnd
                 )
             }
 

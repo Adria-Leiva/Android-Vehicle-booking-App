@@ -17,20 +17,21 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cat.copernic.mobile.R
+import cat.copernic.mobile.core.session.SessionManager
 import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
 import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 import cat.copernic.mobile.model.Vehicle
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.Color
+import java.time.LocalDate
 
 /**
  * VEHICLE DETAIL SCREEN
@@ -51,11 +52,22 @@ fun VehicleDetailScreen(
     viewModel: VehicleViewModel = viewModel(),
     isLoggedIn: Boolean,
     reservaViewModel: ReservaViewModel,
-    onNavigateToLogin: () -> Unit
+    onNavigateToLogin: () -> Unit,
+    startDate: String,
+    endDate: String
 ) {
     // Collect UI state from ViewModel
     val uiState by viewModel.uiState.collectAsState()
     val reservationId = reservaViewModel.reservationId
+
+    // Convertimos los strings de vuelta a LocalDate para el ViewModel
+    val sDate = LocalDate.parse(startDate)
+    val eDate = LocalDate.parse(endDate)
+    val context = LocalContext.current
+    val sessionManager = remember { SessionManager(context) }
+
+    // Recuperamos los datos de la sesión
+    val userEmail = sessionManager.fetchEmail() ?: ""
 
     // Load vehicle details when screen appears
     LaunchedEffect(vehicleId) {
@@ -142,7 +154,13 @@ fun VehicleDetailScreen(
 
                     // 2. Aquí ejecutamos la lógica de reserva del ViewModel
                     onFerReserva = {
-                        reservaViewModel.ferReserva(vehicleId)
+                        reservaViewModel.ferReserva(
+                            matricula = vehicleId,
+                            emailClient = userEmail,
+                            userName = userEmail, // Si no tienes userName, usamos el email
+                            dataInici = LocalDate.parse(startDate),
+                            dataFi = LocalDate.parse(endDate)
+                        )
                     }
 
                 )

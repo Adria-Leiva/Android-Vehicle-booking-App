@@ -7,7 +7,9 @@ import androidx.lifecycle.ViewModel
 import cat.copernic.mobile.model.Reserva
 import androidx.lifecycle.viewModelScope
 import cat.copernic.mobile.features.reservation.data.ReservaRepository
+import cat.copernic.mobile.features.reservation.data.ReservaRequestDTO
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 
 class ReservaViewModel(private val repository: ReservaRepository):ViewModel() {
 
@@ -56,8 +58,38 @@ class ReservaViewModel(private val repository: ReservaRepository):ViewModel() {
         isLoading = false
     }
 
-    fun ferReserva(idVehicle: String){
+    fun ferReserva(
+        matricula: String,
+        emailClient: String,
+        userName: String,
+        dataInici: LocalDate,
+        dataFi: LocalDate
+    ) {
+        viewModelScope.launch {
+            isLoading = true
+            try {
+                val request = ReservaRequestDTO(
+                    emailClient = emailClient,
+                    matricula = matricula,
+                    inici = dataInici.toString(), // Convierte a "YYYY-MM-DD"
+                    fi = dataFi.toString(),       // Convierte a "YYYY-MM-DD"
+                    userName = userName
+                )
 
+                val resultat = repository.postReserva(request)
+
+                if (resultat != null && resultat.idReserva != null) {
+                    reservationId = resultat.idReserva
+                } else {
+                    // Aquí podrías gestionar un mensaje de error para la UI
+                    println("DEBUG_APP: La respuesta del servidor fue nula o sin ID")
+                }
+            } catch (e: Exception) {
+                println("Error en ViewModelReserva ferReserva(): ${e.message}")
+            } finally {
+                isLoading = false
+            }
+        }
     }
 
     // Función necesaria para "cerrar" el diálogo de éxito
