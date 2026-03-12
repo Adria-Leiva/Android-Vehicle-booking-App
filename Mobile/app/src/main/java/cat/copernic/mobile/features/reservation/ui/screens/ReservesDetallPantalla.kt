@@ -449,9 +449,9 @@ fun CancelConfirmationDialog(
     val fechaInicio = LocalDate.parse(reserva.dataInici.toString())
     val diasRestantes = ChronoUnit.DAYS.between(LocalDate.now(), fechaInicio)
     val avisReembors = if (diasRestantes < 7) {
-        "Atenció: Falten menys de 7 dies. No es realitzarà cap devolució de l'import."
+        "Attention: Cancellation is within 7 days of the start date. According to our policy, no refund will be provided."
     } else {
-        "Es retornarà l'import total de la reserva."
+        "The total amount of the reservation will be refunded."
     }
 
     AlertDialog(
