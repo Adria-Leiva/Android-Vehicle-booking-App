@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Mobile</string>
+    <string name="app_name">LibertWay </string>
 
         <string name="edit_profile_title">Editar Perfil</string>
         <string name="documentation_section_title">Documentación y Foto de Perfil</string>
