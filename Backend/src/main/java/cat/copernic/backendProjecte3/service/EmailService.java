@@ -18,6 +18,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class EmailService {
 
+    // Creació del logger que farà servir la classe
+    private static final Logger logger = Logger.getLogger(EmailService.class.getName());
+
     /**
      * Component de Spring per enviar correus electrònics.
      * Es configura mitjançant la propietat de l'aplicació.
@@ -37,7 +40,7 @@ public class EmailService {
         logger.info("Intentant enviar email a: " + to + " amb assumpte: " + subject);
 
         SimpleMailMessage message = new SimpleMailMessage();
-        message.setTo(tzo);
+        message.setTo(to);
         message.setSubject(subject);
         message.setText(text);
 
