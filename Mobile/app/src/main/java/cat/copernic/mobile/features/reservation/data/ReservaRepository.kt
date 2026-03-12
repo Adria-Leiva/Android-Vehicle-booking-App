@@ -14,21 +14,6 @@ class ReservaRepository(
         return if (email != null) api.getReservesByEmail(email) else emptyList()
     }
 
-    // Obtenir totes les reserves
-    suspend fun fetchAllReserves(): List<Reserva>{
-        return api.getReserves()
-    }
-
-    // Actualitzar una reserva
-    suspend fun updateReserva(reserva: Reserva): Result<Reserva> {
-        return try {
-            val updated = api.updateReserva(reserva.idReserva!!, reserva)
-            Result.success(updated)
-        } catch (e: Exception) {
-            Result.failure(e)
-        }
-    }
-
     // Eliminar una reserva
     suspend fun deleteReserva(idReserva: Long): Result<Unit> {
         return try {

@@ -34,24 +34,6 @@ class ReservaViewModel(private val repository: ReservaRepository): ViewModel() {
     }
 
     /**
-     * OBTÉ TOTES LES RESERVES.
-     * Obté totes les reserves disponibles (sense filtrar per usuari).
-     */
-    fun fetchReserves() {
-        viewModelScope.launch {
-            isLoading = true
-            try {
-                reservesList = repository.fetchAllReserves()
-            } catch (e: Exception) {
-                println("DEBUGG_APP: Error making the connection: ${e.message}")
-                e.printStackTrace()
-            } finally {
-                isLoading = false
-            }
-        }
-    }
-
-    /**
      * OBTÉ LES RESERVES DE L'USUARI ACTUAL.
      */
     fun fetchReservesByEmail() {

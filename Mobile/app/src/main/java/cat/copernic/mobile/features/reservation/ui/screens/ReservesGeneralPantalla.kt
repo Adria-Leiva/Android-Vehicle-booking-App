@@ -27,7 +27,6 @@ import cat.copernic.mobile.core.session.SessionManager
 import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
 import cat.copernic.mobile.model.Vehicle
 import java.time.LocalDate
-import java.util.Date
 
 
 @Composable
@@ -214,7 +213,6 @@ fun LlistatReservesPreview() {
 @Composable
 fun ItemReservaPreview() {
     // Creamos un objeto de reserva ficticio para "rellenar" el diseño
-    val date: Date = Date()
     val reservaDeEjemplo = Reserva(
         idReserva = 99L,
         dataInici = LocalDate.now().toString(),
