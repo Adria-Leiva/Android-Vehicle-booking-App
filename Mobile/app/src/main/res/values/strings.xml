@@ -1,3 +1,65 @@
 <resources>
-    <string name="app_name">Mobile</string>
+    <string name="app_name">LibertWay </string>
+
+        <string name="edit_profile_title">Edit Profile</string>
+        <string name="documentation_section_title">Documentation and Profile Picture</string>
+
+        <string name="label_full_name">Full Name*</string>
+        <string name="label_dni">DNI</string>
+        <string name="label_doc_expiry">Document Expiry Date*</string>
+        <string name="label_license_type">License Type*</string>
+        <string name="label_license_expiry">Licence Expiry Date*</string>
+        <string name="label_card_number">Card Number (16 digits)*</string>
+        <string name="label_address">Address*</string>
+        <string name="label_email">Email</string>
+        <string name="label_new_password">New Password (leave blank to keep unchanged)</string>
+
+        <string name="photo_label_dni">DNI</string>
+        <string name="photo_label_license">License</string>
+        <string name="photo_label_profile">Profile</string>
+
+        <string name="btn_save_changes">Save Changes</string>
+        <string name="btn_log_out">Log Out</string>
+
+        <string name="error_card_length">Card number must be 16 digits</string>
+        <string name="error_uri_to_file">Error converting URI to File</string>
+
+    <string name="do_you_want_to_log_out">¿Do you want to log out?</string>
+    <string name="yes_logout">Yes, Logout</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="msg_password_updated">Password updated successfully</string>
+    <string name="msg_password_change_error">Error changing password</string>
+    <string name="msg_connection_error">Connection error: %s</string>
+
+
+    <string name="reset_password_title">Reset Password</string>
+    <string name="label_recovery_code">Recovery Code</string>
+    <string name="btn_change_password">Change Password</string>
+    <string name="btn_back">Back</string>
+    <string name="label_new_password1">New Password</string>
+    <string name="label_email1">Email</string>
+
+    <string name="login_title">Login</string>
+    <string name="btn_login">Login</string>
+    <string name="forgot_password">Forgot your password?</string>
+    <string name="register_prompt">Don’t have an account? Register here</string>
+
+
+    <string name="error_email_empty">Please enter your email</string>
+    <string name="msg_recovery_code_sent">Recovery code sent</string>
+    <string name="msg_error_sending_email">Error sending email</string>
+    <string name="recover_password_title">Recover Password</string>
+
+    <string name="btn_send_code">Send Code</string>
+
+    <string name="btn_next">Next</string>
+
+    <string name="btn_password">Password</string>
+    <string name="error_loading_profile">Could not load profile from server</string>
+    <string name="error_updating_profile">Failed to update profile</string>
+    <string name="error_register_failed">Registration failed</string>
+    <string name="error_generic">An unexpected error occurred</string>
+    <string name="error_auth_failed">Authentication error</string>
+
 </resources>

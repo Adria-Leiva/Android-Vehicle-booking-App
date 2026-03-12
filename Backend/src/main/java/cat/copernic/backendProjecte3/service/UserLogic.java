@@ -20,13 +20,13 @@ public class UserLogic {
     @Autowired
     UsuariRepository usuariRepository;
 
-    // --- NUEVO MÉTODO: Necesario para que el Controller encuentre al usuario ---
+  
     public Optional<Usuari> buscarUsuarioPorEmail(String email) {
         return usuariRepository.findByEmail(email);
     }
 
 public Optional<UserRole> login(String email, String rawPassword) throws AccesDenegatException {
-    System.out.println("Intentando login para: " + email);
+    
     
     Usuari user = usuariRepository.findByEmail(email)
             .orElseThrow(() -> {
@@ -34,9 +34,7 @@ public Optional<UserRole> login(String email, String rawPassword) throws AccesDe
                 return new AccesDenegatException("Usuari no existeix");
             });
 
-    System.out.println("Usuario encontrado. Password en BD: " + user.getPassword());
-    System.out.println("Password recibida (raw): " + rawPassword);
-
+    
     if (PasswordHasher.check(rawPassword, user.getPassword())) {
         System.out.println("LOGIN OK");
         return Optional.of(user.getRol());
