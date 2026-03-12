@@ -29,6 +29,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import cat.copernic.mobile.R
 import cat.copernic.mobile.core.session.SessionManager
 import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
+import cat.copernic.mobile.core.navigation.AppRoutes
 import cat.copernic.mobile.features.vehicles.ui.viewmodel.VehicleViewModel
 import cat.copernic.mobile.model.Vehicle
 import java.time.LocalDate
@@ -184,6 +185,9 @@ fun VehicleDetailContent(
     onNavigateToLogin: () -> Unit, // Acción que viene de "arriba"
     onFerReserva: () -> Unit,
 ) {
+
+    // Estado local per controlar la visibilitat del AlertDialog
+    var showDialog by remember { mutableStateOf(false) }
     Column(
         modifier = modifier
             .fillMaxSize()

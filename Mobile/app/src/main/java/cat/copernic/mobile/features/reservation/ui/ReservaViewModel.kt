@@ -1,5 +1,6 @@
 package cat.copernic.mobile.features.reservation.ui
 
+import android.R
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -8,6 +9,9 @@ import cat.copernic.mobile.model.Reserva
 import androidx.lifecycle.viewModelScope
 import cat.copernic.mobile.features.reservation.data.ReservaRepository
 import cat.copernic.mobile.features.reservation.data.ReservaRequestDTO
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
