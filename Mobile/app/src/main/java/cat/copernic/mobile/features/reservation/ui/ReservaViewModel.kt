@@ -114,12 +114,12 @@ class ReservaViewModel(private val repository: ReservaRepository): ViewModel() {
                 when {
                     // Si la reserva ja ha finalitzat, no es pot cancel·lar
                     avui.isAfter(dataFi) -> {
-                        cancelMessage = "No es pot anul·lar una reserva finalitzada"
+                        cancelMessage = "Cannot cancel a completed reservation"
                     }
 
                     // Si la reserva ja ha començat, no es pot cancel·lar
                     avui in dataInici..dataFi -> {
-                        cancelMessage = "No es pot anul·lar una reserva iniciada"
+                        cancelMessage = "Cannot cancel a reservation that has already been started"
                     }
 
                     // Cancel·lació fora de termini (més de 7 dies abans de l'inici)
@@ -130,12 +130,12 @@ class ReservaViewModel(private val repository: ReservaRepository): ViewModel() {
                         val result = repository.deleteReserva(reserva.idReserva!!)
 
                         if (result.isSuccess) {
-                            if (dies >= 7) {
+                            cancelMessage = if (dies >= 7) {
                                 // Si es cancel·la amb més de 7 dies d'antelació, es reemborsa el total
-                                cancelMessage = "Reserva anul·lada. Se't retornaran ${reserva.importTotal}€"
+                                "Booking cancelled. You will be refunded ${reserva.importTotal}€"
                             } else {
                                 // Si es cancel·la amb menys de 7 dies d'antelació, no hi ha reembors
-                                cancelMessage = "Reserva anul·lada sense reembors (fora de termini)"
+                                "Reservation cancelled without refund (out of time)"
                             }
 
                             // Refrescar llista
@@ -146,7 +146,7 @@ class ReservaViewModel(private val repository: ReservaRepository): ViewModel() {
                         }
                         else {
                             // Si hi ha un error en la cancel·lació, mostrar el missatge d'error
-                            cancelMessage = "Error en anul·lar: ${result.exceptionOrNull()?.message}"
+                            cancelMessage = "Error canceling: ${result.exceptionOrNull()?.message}"
                         }
                     }
                 }

@@ -39,7 +39,7 @@ import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
 fun ReservesDetallPantalla(
     reserva: Reserva,
     onBackPressed: () -> Unit,
-    viewModel: ReservaViewModel,  // AFEGIR AQUEST PARÀMETRE
+    viewModel: ReservaViewModel,
     modifier: Modifier = Modifier
 ) {
     Scaffold(
@@ -69,7 +69,7 @@ fun ReservesDetallPantalla(
             // Mostrem el contingut principal
             ReservesDetallContent(
                 reserva = reserva,
-                viewModel = viewModel,  // PASSAR EL VIEWMODEL
+                viewModel = viewModel,
                 modifier = modifier.padding(paddingValues)
             )
 
@@ -444,10 +444,10 @@ fun CancelConfirmationDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text("Cancel·lar reserva")
+            Text("Cancel reservation")
         },
         text = {
-            Text("Segur que vols cancel·lar aquesta reserva?")
+            Text("Are you sure you want to cancel this reservation?")
         },
         confirmButton = {
             TextButton(
@@ -456,12 +456,12 @@ fun CancelConfirmationDialog(
                     contentColor = MaterialTheme.colorScheme.error
                 )
             ) {
-                Text("Sí, cancel·lar")
+                Text("Yes, cancel")
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("No, tornar")
+                Text("No, go back.")
             }
         }
     )
