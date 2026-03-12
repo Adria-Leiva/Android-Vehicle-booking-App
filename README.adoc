@@ -1,9 +1,9 @@
-= Documentació Tècnica – Aplicació mobile amb API Rest
+= Documentació Tècnica – Aplicació mobile amb API Rest 12-03-2026
 
-Adrià Leiva Amposta (Lider)
-Ángel Jurado Herruzo
+Adrià Leiva Amposta (Lider),
+Ángel Jurado Herruzo,
 Rubén López Cordoba
-2026-03-12
+
 
 == 1. Introducció
 Aquest document descriu la implementació del projecte Aplicació mobile amb API per a la reserva de vehicles, detallant l’arquitectura, les tecnologies utilitzades, els requisits funcionals i no funcionals implementats, així com incidències, desviacions i propostes de millora.  
