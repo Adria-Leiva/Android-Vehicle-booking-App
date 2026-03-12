@@ -58,7 +58,7 @@ class LoginViewModel(
                 loginState.value = LoginState.Success
                 _isLoggedIn.value = true
             } catch (e: Exception) {
-                loginState.value = LoginState.Error(e.message ?: "Error desconocido")
+                loginState.value = LoginState.Error("Usuari o contrasenya incorrectes")
             }
         }
     }
