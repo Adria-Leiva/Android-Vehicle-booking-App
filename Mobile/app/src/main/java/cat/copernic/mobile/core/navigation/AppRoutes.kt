@@ -13,9 +13,6 @@ object AppRoutes {
 
     const val RESET_PASSWORD = "reset_password"
 
-    // ------------------- HOME ROUTES -------------------
-    const val HOME = "home"
-
     // ------------------- VEHICLES ROUTES -------------------
     const val VEHICLE_LIST = "vehicles"
     // Aquesta ruta va bé (previ a implementar fer reserva)
@@ -29,6 +26,7 @@ object AppRoutes {
 
     // ------------------- RESERVATIONS ROUTES -------------------
     const val RESERVATIONS = "reservations"
+    const val RESERVATION_DETAIL = "reservation_detail" // Ruta per anar al detall de la reserva
 
     // ------------------- PROFILE ROUTES -------------------
     const val EDIT_PROFILE = "edit_profile"

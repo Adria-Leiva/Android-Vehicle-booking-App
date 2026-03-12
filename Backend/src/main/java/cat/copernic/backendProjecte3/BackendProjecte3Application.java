@@ -50,7 +50,7 @@ public class BackendProjecte3Application implements CommandLineRunner{
      */
     @Override
     public void run(String... args) throws Exception {
-        System.out.println("Inserint dades de prova...");
+        /*System.out.println("Inserint dades de prova...");
 
         try {            
             Client clientVip = crearClientExemple();
@@ -64,7 +64,7 @@ public class BackendProjecte3Application implements CommandLineRunner{
             System.out.println("Dades inserides correctament.");
         } catch (Exception e) {
             System.err.println("ERROR inserint dades de prova: " + e.getMessage());
-        }
+        }*/
     }
 
     private Client crearClientExemple() {
@@ -103,7 +103,7 @@ private Client crearClientExemple2() {
 }
 
     
-    private Vehicle crearVehicleExemple() {
+    /*private Vehicle crearVehicleExemple() {
         Vehicle v = new Vehicle();
         v.setMatricula("9988GTI");
         v.setTipusVehicle(TipusVehicle.COTXE);
@@ -111,7 +111,7 @@ private Client crearClientExemple2() {
         v.setPreuHora(new BigDecimal("25.00"));
         v.setFiancaEstandard(new BigDecimal("400.00"));
         return vehicleRepo.save(v);
-    }
+    }*/
 
     private void crearReservaExemple(Client c, Vehicle v) {
         Reserva r = new Reserva();

@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LibertWay </string>
+
+        <string name="edit_profile_title">Editar Perfil</string>
+        <string name="documentation_section_title">Documentación y Foto de Perfil</string>
+
+        <string name="label_full_name">Nombre Completo*</string>
+        <string name="label_dni">DNI*</string>
+        <string name="label_doc_expiry">Fecha Caducidad Documento*</string>
+        <string name="label_license_type">Tipo de Licencia*</string>
+        <string name="label_license_expiry">Fecha Caducidad Licencia*</string>
+        <string name="label_card_number">Número de Tarjeta (16 dígitos)*</string>
+        <string name="label_address">Dirección*</string>
+        <string name="label_email">Correo electrónico*</string>
+        <string name="label_new_password">Nueva Contraseña (vacío para no cambiar)</string>
+
+        <string name="photo_label_dni">DNI</string>
+        <string name="photo_label_license">Licencia</string>
+        <string name="photo_label_profile">Perfil</string>
+
+        <string name="btn_save_changes">Guardar Cambios</string>
+        <string name="btn_log_out">Cerrar Sesión</string>
+
+        <string name="error_card_length">La tarjeta debe tener 16 dígitos</string>
+        <string name="error_uri_to_file">Error al convertir URI a Archivo</string>
+    <string name="do_you_want_to_log_out">¿Estás seguro de que quieres cerrar la sesión?</string>
+    <string name="yes_logout">Sí, cerrar sesión</string>
+    <string name="cancel">Cancelar</string>
+
+    <string name="msg_password_updated">Contraseña actualizada correctamente</string>
+    <string name="msg_password_change_error">Error al cambiar contraseña</string>
+    <string name="msg_connection_error">Error de conexión: %s</string>
+
+    <string name="reset_password_title">Restablecer Contraseña</string>
+    <string name="label_recovery_code">Código de Recuperación</string>
+    <string name="btn_change_password">Cambiar Contraseña</string>
+    <string name="btn_back">Volver</string>
+    <string name="label_new_password1">Nueva Contraseña</string>
+    <string name="label_email1">Correo electrónico</string>
+
+    <string name="login_title">Iniciar Sesión</string>
+    <string name="btn_login">Entrar</string>
+    <string name="forgot_password">¿Olvidaste tu contraseña?</string>
+    <string name="register_prompt">¿No tienes cuenta? Regístrate aquí</string>
+
+    <string name="error_email_empty">Por favor, ingresa tu email</string>
+    <string name="msg_recovery_code_sent">Código de recuperación enviado</string>
+    <string name="msg_error_sending_email">Error al enviar el email</string>
+
+    <string name="recover_password_title">Recuperar Contraseña</string>
+
+    <string name="btn_send_code">Enviar Código</string>
+
+    <string name="btn_next">Siguiente</string>
+    <string name="btn_password">Contraseña*</string>
+
+    <string name="error_loading_profile">No se pudo cargar el perfil del servidor</string>
+    <string name="error_updating_profile">Error al actualizar el perfil</string>
+    <string name="error_register_failed">Error en el registro</string>
+    <string name="error_generic">Ha ocurrido un error inesperado</string>
+    <string name="error_auth_failed">Error de autenticación</string>
+    <string name="accept">Aceptar</string>
+    <string name="nationality_label">Nacionalidad*</string>
+    <string name="register">Registro </string>
+    <string-array name="countries_array">
+        <item>Afganistán</item>
+        <item>Albania</item>
+        <item>Alemania</item>
+        <item>Andorra</item>
+        <item>Angola</item>
+        <item>Antigua y Barbuda</item>
+        <item>Arabia Saudita</item>
+        <item>Argelia</item>
+        <item>Argentina</item>
+        <item>Armenia</item>
+        <item>Australia</item>
+        <item>Austria</item>
+        <item>Azerbaiyán</item>
+        <item>Bahamas</item>
+        <item>Baréin</item>
+        <item>Bangladesh</item>
+        <item>Barbados</item>
+        <item>Bélgica</item>
+        <item>Belice</item>
+        <item>Benín</item>
+        <item>Bielorrusia</item>
+        <item>Birmania</item>
+        <item>Bolivia</item>
+        <item>Bosnia y Herzegovina</item>
+        <item>Botsuana</item>
+        <item>Brasil</item>
+        <item>Brunéi</item>
+        <item>Bulgaria</item>
+        <item>Burkina Faso</item>
+        <item>Burundi</item>
+        <item>Bután</item>
+        <item>Cabo Verde</item>
+        <item>Camboya</item>
+        <item>Camerún</item>
+        <item>Canadá</item>
+        <item>Chile</item>
+        <item>China</item>
+        <item>Colombia</item>
+        <item>Costa Rica</item>
+        <item>Croacia</item>
+        <item>Cuba</item>
+        <item>Dinamarca</item>
+        <item>Ecuador</item>
+        <item>Egipto</item>
+        <item>El Salvador</item>
+        <item>Emiratos Árabes Unidos</item>
+        <item>Eslovaquia</item>
+        <item>Eslovenia</item>
+        <item>España</item>
+        <item>Estados Unidos</item>
+        <item>Estonia</item>
+        <item>Etiopía</item>
+        <item>Filipinas</item>
+        <item>Finlandia</item>
+        <item>Francia</item>
+        <item>Gabón</item>
+        <item>Gambia</item>
+        <item>Georgia</item>
+        <item>Ghana</item>
+        <item>Grecia</item>
+        <item>Guatemala</item>
+        <item>Guinea</item>
+        <item>Guinea-Bisáu</item>
+        <item>Guinea Ecuatorial</item>
+        <item>Guyana</item>
+        <item>Haití</item>
+        <item>Honduras</item>
+        <item>Hungría</item>
+        <item>India</item>
+        <item>Indonesia</item>
+        <item>Irak</item>
+        <item>Irán</item>
+        <item>Irlanda</item>
+        <item>Islandia</item>
+        <item>Israel</item>
+        <item>Italia</item>
+        <item>Jamaica</item>
+        <item>Japón</item>
+        <item>Jordania</item>
+        <item>Kazajistán</item>
+        <item>Kenia</item>
+        <item>Kirguistán</item>
+        <item>Kiribati</item>
+        <item>Kuwait</item>
+        <item>Laos</item>
+        <item>Lesoto</item>
+        <item>Letonia</item>
+        <item>Líbano</item>
+        <item>Liberia</item>
+        <item>Libia</item>
+        <item>Liechtenstein</item>
+        <item>Lituania</item>
+        <item>Luxemburgo</item>
+        <item>Macedonia del Norte</item>
+        <item>Madagascar</item>
+        <item>Malasia</item>
+        <item>Malaui</item>
+        <item>Maldivas</item>
+        <item>Malí</item>
+        <item>Malta</item>
+        <item>Marruecos</item>
+        <item>Mauricio</item>
+        <item>Mauritania</item>
+        <item>México</item>
+        <item>Micronesia</item>
+        <item>Moldavia</item>
+        <item>Mónaco</item>
+        <item>Mongolia</item>
+        <item>Montenegro</item>
+        <item>Mozambique</item>
+        <item>Namibia</item>
+        <item>Nauru</item>
+        <item>Nepal</item>
+        <item>Nicaragua</item>
+        <item>Níger</item>
+        <item>Nigeria</item>
+        <item>Noruega</item>
+        <item>Nueva Zelanda</item>
+        <item>Omán</item>
+        <item>Países Bajos</item>
+        <item>Pakistán</item>
+        <item>Palaos</item>
+        <item>Panamá</item>
+        <item>Papúa Nueva Guinea</item>
+        <item>Paraguay</item>
+        <item>Perú</item>
+        <item>Polonia</item>
+        <item>Portugal</item>
+        <item>Qatar</item>
+        <item>Reino Unido</item>
+        <item>Rumania</item>
+        <item>Rusia</item>
+        <item>Ruanda</item>
+        <item>San Cristóbal y Nieves</item>
+        <item>San Marino</item>
+        <item>San Vicente y las Granadinas</item>
+        <item>Santa Lucía</item>
+        <item>Santo Tomé y Príncipe</item>
+        <item>Senegal</item>
+        <item>Serbia</item>
+        <item>Seychelles</item>
+        <item>Sierra Leona</item>
+        <item>Singapur</item>
+        <item>Siria</item>
+        <item>Somalia</item>
+        <item>Sudáfrica</item>
+        <item>Sudán</item>
+        <item>Sudán del Sur</item>
+        <item>Suecia</item>
+        <item>Suiza</item>
+        <item>Surinam</item>
+        <item>Tailandia</item>
+        <item>Tanzania</item>
+        <item>Tayikistán</item>
+        <item>Timor Oriental</item>
+        <item>Togo</item>
+        <item>Tonga</item>
+        <item>Trinidad y Tobago</item>
+        <item>Túnez</item>
+        <item>Turkmenistán</item>
+        <item>Turquía</item>
+        <item>Tuvalu</item>
+        <item>Ucrania</item>
+        <item>Uganda</item>
+        <item>Uruguay</item>
+        <item>Uzbekistán</item>
+        <item>Vanuatu</item>
+        <item>Venezuela</item>
+        <item>Vietnam</item>
+        <item>Yemen</item>
+        <item>Yibuti</item>
+        <item>Zambia</item>
+        <item>Zimbabue</item>
+    </string-array>
+</resources>

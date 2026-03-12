@@ -10,6 +10,7 @@ import androidx.compose.ui.unit.dp
 import cat.copernic.mobile.model.Reserva
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
@@ -22,18 +23,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.lifecycle.viewmodel.compose.viewModel
 import cat.copernic.mobile.core.session.SessionManager
 import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
 import cat.copernic.mobile.model.Vehicle
-import java.math.BigDecimal
 import java.time.LocalDate
-import java.time.ZoneId
-import java.util.Date
 
 
 @Composable
-fun LlistatReservesScreen(viewModel: ReservaViewModel) {
+fun LlistatReservesScreen(
+    viewModel: ReservaViewModel,
+    onNavigateToReservaDetail: (Reserva) -> Unit
+) {
 
     //Obtenim el context actual de la aplicacio
     val context = LocalContext.current
@@ -54,14 +54,19 @@ fun LlistatReservesScreen(viewModel: ReservaViewModel) {
         }
     }
 
-    LlistatReservesContent(viewModel.reservesList,viewModel.isLoading)
+    LlistatReservesContent(
+        llistaReserves = viewModel.reservesList,
+        isLoading = viewModel.isLoading,
+        onNavigateToReservaDetail = onNavigateToReservaDetail
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LlistatReservesContent(
     llistaReserves: List<Reserva>,
-    isLoading: Boolean
+    isLoading: Boolean,
+    onNavigateToReservaDetail: (Reserva) -> Unit
 ) {
     var isAscending by remember { mutableStateOf(true) }
 
@@ -108,7 +113,13 @@ fun LlistatReservesContent(
             else -> {
                 LazyColumn(modifier = Modifier.fillMaxSize().padding(paddingValues)) {
                     items(llistaOrdenada) { reserva ->
-                        ItemReserva(reserva = reserva)
+                        ItemReserva(
+                            reserva = reserva,
+                            onViewDetails = {
+                                // Naveguem a la pantalla de detall passant la reserva seleccionada
+                                onNavigateToReservaDetail(reserva)
+                            }
+                        )
                     }
                 }
             }
@@ -119,7 +130,10 @@ fun LlistatReservesContent(
 
 
 @Composable
-fun ItemReserva(reserva: Reserva) {
+fun ItemReserva(
+    reserva: Reserva,
+    onViewDetails: () -> Unit
+) {
 
     Card(
         modifier = Modifier
@@ -158,7 +172,60 @@ fun ItemReserva(reserva: Reserva) {
             )
             Text(
                 text = "Deposit: ${reserva.fiancaPagada} €",
-                )
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // Botó per anar a la pantalla de detall de la reserva
+            Button(
+                onClick = onViewDetails,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(15.dp)
+            ) {
+                Text("View Details")
+            }
         }
+    }
+}
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun LlistatReservesPreview() {
+    // Creamos una lista "Mocada" (falsa) para la vista previa
+    val datosFalsos = listOf(
+        Reserva(idReserva = 1L, importTotal = 100.0, vehicle = Vehicle(matricula = "1234-ABC",nom="Toyota")),
+        Reserva(idReserva = 2L, importTotal = 250.0, vehicle = Vehicle(matricula = "5678-DEF",nom="Skoda"))
+    )
+
+
+    MaterialTheme {
+        // Llamamos directamente al contenido pasándole los datos falsos e isLoading = false
+        LlistatReservesContent(
+            llistaReserves = datosFalsos,
+            isLoading = false,
+            onNavigateToReservaDetail = {}
+        )
+    }
+}
+
+
+@Preview(showBackground = true, name = "Vista Previa Tarjeta")
+@Composable
+fun ItemReservaPreview() {
+    // Creamos un objeto de reserva ficticio para "rellenar" el diseño
+    val reservaDeEjemplo = Reserva(
+        idReserva = 99L,
+        dataInici = LocalDate.now().toString(),
+        dataFi = LocalDate.now().plusDays(2).toString(),
+        importTotal = 120.00,
+        vehicle = Vehicle(matricula = "1234-BBB", color = "Negre", nom = "BMW")
+    )
+
+    MaterialTheme {
+        // Llamamos a la función pasándole el objeto de ejemplo
+        ItemReserva(
+            reserva = reservaDeEjemplo,
+            onViewDetails = {}
+        )
     }
 }

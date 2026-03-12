@@ -196,7 +196,7 @@ public ResponseEntity<?> recoverPassword(@RequestBody Map<String, String> reques
             client.setNacionalitat(nacionalitat);
 
             if (password != null && !password.trim().isEmpty() && !password.equals("null")) {
-                client.setPassword(password);
+                 client.setPassword(PasswordHasher.encode(password));
             }
 
             if (fotoDocument != null && !fotoDocument.isEmpty()) client.setFotoDocument(fotoDocument.getBytes());
@@ -209,6 +209,58 @@ public ResponseEntity<?> recoverPassword(@RequestBody Map<String, String> reques
         } catch (Exception e) {
             e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of("message", "Error: " + e.getMessage()));
+        }
+    }
+    // =================== REGISTER ===================
+    @PostMapping(value = "/register", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<?> register(
+            @RequestPart("email") String email,
+            @RequestPart("nomComplet") String nomComplet,
+            @RequestPart("dni") String dni,
+            @RequestPart("password") String password,
+            @RequestPart("tipusLlicencia") String tipusLlicencia,
+            @RequestPart("dataCaducitatDocument") String dataCaducitatDocumentStr,
+            @RequestPart("dataCaducitatLlicencia") String dataCaducitatLlicenciaStr,
+            @RequestPart("numeroTargetaCredit") String numeroTargetaCredit,
+            @RequestPart("adreca") String adreca,
+            @RequestPart("nacionalitat") String nacionalitat,
+            @RequestPart(value = "fotoDocument", required = false) MultipartFile fotoDocument,
+            @RequestPart(value = "fotoLlicencia", required = false) MultipartFile fotoLlicencia,
+            @RequestPart(value = "fotoUsuari", required = false) MultipartFile fotoUsuari
+    ) {
+        try {
+            // Verificar si el usuario ya existe
+            if (userLogic.buscarUsuarioPorEmail(email).isPresent()) {
+                return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", "El email ya está registrado"));
+            }
+
+            // Crear instancia de Client
+            Client client = new Client();
+            client.setEmail(email.trim().toLowerCase());
+            client.setNomComplet(nomComplet);
+            client.setDni(dni);
+            client.setPassword(PasswordHasher.encode(password)); // ¡Hashear siempre!
+            client.setTipusLlicencia(tipusLlicencia);
+            client.setDataCaducitatDocument(LocalDate.parse(dataCaducitatDocumentStr));
+            client.setDataCaducitatLlicencia(LocalDate.parse(dataCaducitatLlicenciaStr));
+            client.setNumeroTargetaCredit(numeroTargetaCredit);
+            client.setAdreca(adreca);
+            client.setNacionalitat(nacionalitat);
+            client.setRol(UserRole.CLIENT); // Rol por defecto
+
+            // Procesar imágenes si vienen
+            if (fotoDocument != null && !fotoDocument.isEmpty()) client.setFotoDocument(fotoDocument.getBytes());
+            if (fotoLlicencia != null && !fotoLlicencia.isEmpty()) client.setFotoLlicencia(fotoLlicencia.getBytes());
+            if (fotoUsuari != null && !fotoUsuari.isEmpty()) client.setFotoUsuari(fotoUsuari.getBytes());
+
+            userLogic.saveClient(client);
+
+            return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("message", "Usuario registrado correctamente"));
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("message", "Error en el registro: " + e.getMessage()));
         }
     }
 }

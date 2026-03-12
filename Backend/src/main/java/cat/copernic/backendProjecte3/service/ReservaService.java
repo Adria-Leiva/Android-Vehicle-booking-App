@@ -33,6 +33,8 @@ public class ReservaService {
 
     @Autowired
     private ReservaRepository reservaRepo;
+@Autowired
+    private EmailService emailService;
 
     @Autowired
     private VehicleRepository vehicleRepo;
@@ -151,14 +153,47 @@ public class ReservaService {
     @Transactional
     public void anularReserva(Long idReserva, String userName) throws ReservaNoTrobadaException, AccesDenegatException {
         
-        //control de ROL
+        // 1. Control de ROL
         UserRole rol = userLogic.getRole(userName).orElseThrow();
         if (rol != UserRole.CLIENT && rol != UserRole.AGENT && rol != UserRole.ADMIN) {
             throw new AccesDenegatException("Rol no vàlid");
         }
         
+        // 2. Obtener la reserva
         Reserva reserva = obtenirPerId(idReserva);
+        LocalDate hoy = LocalDate.now();
+        LocalDate fechaInicio = reserva.getDataInici();
         
+        // 3. Calcular diferencia de días
+        long diasDiferencia = ChronoUnit.DAYS.between(hoy, fechaInicio);
+        
+        BigDecimal importeADevolver = BigDecimal.ZERO;
+        String mensajeEmail;
+
+        if (diasDiferencia >= 7) {
+            // Devolución total (Importe + Fianza)
+            importeADevolver = reserva.getImportTotal().add(reserva.getFiancaPagada());
+            mensajeEmail = "Your reservation has been successfully cancelled. " +
+                           "The total amount of the reservation will be refunded: " + importeADevolver + "€.";
+        } else {
+            // No hay devolución
+            mensajeEmail = "Your reservation has been cancelled. " +
+                           "According to our policy (cancellation with less than 7 days notice), no refund will be issued.";
+        }
+
+        // 4. Eliminar la reserva de la base de datos
         reservaRepo.delete(reserva);
+
+        // 5. Enviar el email al cliente
+        try {
+            emailService.sendEmail(
+                reserva.getClient().getEmail(), 
+                "Reservation Cancellation #" + idReserva, 
+                mensajeEmail
+            );
+        } catch (Exception e) {
+            // Opcional: Loguear error pero no detener la ejecución si falla el email
+            System.err.println("Error enviant l'email: " + e.getMessage());
+        }
     }
 }

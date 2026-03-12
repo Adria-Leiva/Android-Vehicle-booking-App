@@ -16,8 +16,6 @@ data class VehicleDto(
     val nom: String?,
     val tipusVehicle: TipusVehicle?,       // backend enum converted to kotlin enum
     val estatVehicle: EstatVehicle?,       // backend enum converted to kotlin enum
-    val marca: String?,
-    val model: String?,
     val motor: String?,
     val potencia: String?,
     val color: String?,
@@ -43,8 +41,6 @@ data class VehicleDto(
             nom = this.nom ?: "",
             tipusVehicle = this.tipusVehicle ?: TipusVehicle.COTXE,
             estatVehicle = this.estatVehicle ?: EstatVehicle.ALTA,
-            marca = this.marca ?: "",
-            model = this.model ?: "",
             motor = this.motor ?: "",
             potencia = this.potencia ?: "",
             color = this.color ?: "",

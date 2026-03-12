@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cat.copernic.backendProjecte3.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,15 +8,31 @@ import org.springframework.stereotype.Service;
 import cat.copernic.backendProjecte3.entities.Reserva;
 
 /**
- *
+ * Servei per a l'enviament de correus electrònics.
+ * <p>
+ * Aquesta classe utilitza {@link JavaMailSender} per enviar correus bàsics i correus de recuperació de contrasenya.
+ * Proporciona mètodes genèrics per a l'enviament de missatges i mètodes específics segons les necessitats de l'aplicació.
+ * </p>
+ * 
  * @author rbn31
  */
 @Service
 public class EmailService {
 
+    /**
+     * Component de Spring per enviar correus electrònics.
+     * Es configura mitjançant la propietat de l'aplicació.
+     */
     @Autowired
     private JavaMailSender mailSender;
 
+    /**
+     * Envia un correu electrònic simple.
+     *
+     * @param to      Adreça de correu del destinatari.
+     * @param subject Assumpte del correu.
+     * @param text    Contingut del missatge.
+     */
     public void sendEmail(String to, String subject, String text) {
         SimpleMailMessage message = new SimpleMailMessage();
         message.setTo(to);
@@ -28,10 +40,19 @@ public class EmailService {
         message.setText(text);
         mailSender.send(message);
     }
- // Método específico para recuperación de contraseña
+
+    /**
+     * Envia un correu electrònic específic per a la recuperació de contrasenya.
+     * <p>
+     * El missatge conté un codi que l'usuari ha d'utilitzar per restablir la seva contrasenya.
+     * </p>
+     *
+     * @param to   Adreça de correu del destinatari.
+     * @param code Codi de recuperació generat pel sistema.
+     */
     public void sendRecoveryEmail(String to, String code) {
-        String subject = "Recuperación de contraseña";
-        String text = "Tu código de recuperación es: " + code;
+        String subject = "Password Recovery ";
+        String text = "Your recovery code is: " + code;
         sendEmail(to, subject, text);
     }
 
