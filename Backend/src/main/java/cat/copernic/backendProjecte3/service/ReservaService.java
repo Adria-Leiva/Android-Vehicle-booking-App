@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cat.copernic.backendProjecte3.service;
 
 import cat.copernic.backendProjecte3.entities.Client;
@@ -21,6 +17,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.logging.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -31,9 +28,13 @@ import org.springframework.stereotype.Service;
 @Service
 public class ReservaService {
 
+    // Creació del logger que farà servir la classe
+    private static final Logger logger = Logger.getLogger(ReservaService.class.getName());
+
     @Autowired
     private ReservaRepository reservaRepo;
-@Autowired
+
+    @Autowired
     private EmailService emailService;
 
     @Autowired
@@ -47,62 +48,70 @@ public class ReservaService {
 
 
     public List<Reserva> obtenirTotes() {
+        logger.info("Recuperant totes les reserves");
         return reservaRepo.findAll();
     }
 
     public Reserva obtenirPerId(Long id) throws ReservaNoTrobadaException {
+
+        logger.info("Buscant reserva amb id: " + id);
+
         return reservaRepo.findById(id)
-                .orElseThrow(() -> new ReservaNoTrobadaException("Reserva no trobada: " + id));
+                .orElseThrow(() -> {
+                    logger.warning("Reserva no trobada amb id: " + id);
+                    return new ReservaNoTrobadaException("Reserva no trobada: " + id);
+                });
     }
 
     public List<Reserva> obtenirPerClient(String email) {
+
+        logger.info("Recuperant reserves del client amb email: " + email);
+
         return reservaRepo.findByClient_Email(email);
     }
 
     @Transactional
     public void eliminarReserva(Long id) {
+
+        logger.info("Eliminant reserva amb id: " + id);
+
         reservaRepo.deleteById(id);
+
+        logger.info("Reserva eliminada correctament amb id: " + id);
     }
     
     //TODO: recuperar totes les reserves
-
     //TODO: recuperar una reserva
-    
     //TODO: consultar en un rang de dates els vehicles no reservats
-    
     //TODO: lliurar vehicle
 
-    /***
-     * Crea una reserva entre dies dates pel client i vehicle solicitat
-     * @param emailClient
-     * @param matricula
-     * @param inici
-     * @param fi
-     * @param userName
-     * @return 
-     * @throws cat.copernic.backendProjecte3.exceptions.ReservaDatesNoValidsException les dates no son vàlides
-     * @throws cat.copernic.backendProjecte3.exceptions.VehicleNoDisponibleException el vehicle està de baixa
-     */
+
     @Transactional
     public Reserva crearReserva(String emailClient, String matricula, LocalDate inici, LocalDate fi, String userName) throws ReservaDatesNoValidsException, VehicleNoDisponibleException, AccesDenegatException {
         
+        logger.info("Intentant crear reserva per client: " + emailClient + " vehicle: " + matricula);
+
         //control de ROL
         UserRole rol = userLogic.getRole(userName).orElseThrow();
         if (rol != UserRole.CLIENT && rol != UserRole.AGENT && rol != UserRole.ADMIN) {
+            logger.warning("Accés denegat per usuari: " + userName);
             throw new AccesDenegatException("Rol no vàlid");
         }
         
         //Validacio dates
         if (inici.isAfter(fi)) {
+            logger.warning("Dates de reserva no vàlides: inici posterior a fi");
             throw new ReservaDatesNoValidsException("La data d'inici abans que data final!!");
         }
         if (inici.isBefore(LocalDate.now())) {
+            logger.warning("Intent de crear reserva en el passat");
             throw new ReservaDatesNoValidsException("Reserva en el passat!!");
         }
 
         // Validació disponibilitat
         List<Reserva> reserves = reservaRepo.findReservasSolapadas(matricula, inici, fi);
         if (!reserves.isEmpty()) {
+            logger.warning("Vehicle no disponible en les dates sol·licitades: " + matricula);
             throw new ReservaDatesNoValidsException("Vehicle no disponible en aquestes dates");
         }
 
@@ -110,8 +119,10 @@ public class ReservaService {
         Client client = clientRepo.findById(emailClient).orElseThrow(() -> new RuntimeException("Client no trobat"));
         Vehicle vehicle = vehicleRepo.findById(matricula).orElseThrow(() -> new RuntimeException("Vehicle no trobat"));
         
-        if (vehicle.getEstatVehicle().equals(EstatVehicle.BAIXA))
+        if (vehicle.getEstatVehicle().equals(EstatVehicle.BAIXA)) {
+            logger.warning("Intent de reservar vehicle fora de servei: " + matricula);
             throw new VehicleNoDisponibleException("El vehicle està fora de servei");
+        }
 
         // creem reserva
         Reserva reserva = new Reserva();
@@ -122,7 +133,6 @@ public class ReservaService {
 
         // calculem dies entre dates
         long dies = ChronoUnit.DAYS.between(inici, fi);
-        // menys d'un dia és un dia sencer
         dies = (dies == 0?1:dies);
         
         // el preu hora per 24 hores i pels dies de llogier
@@ -131,16 +141,23 @@ public class ReservaService {
         reserva.setImportTotal(importTotal);
         reserva.setFiancaPagada(vehicle.getFiancaEstandard());
 
-        return reservaRepo.save(reserva);
+        Reserva saved = reservaRepo.save(reserva);
+
+        logger.info("Reserva creada correctament amb id: " + saved);
+
+        return saved;
     }
 
 
     @Transactional
     public void anularReserva(Long idReserva, String userName) throws ReservaNoTrobadaException, AccesDenegatException {
         
+        logger.info("Intentant anul·lar reserva amb id: " + idReserva);
+
         // 1. Control de ROL
         UserRole rol = userLogic.getRole(userName).orElseThrow();
         if (rol != UserRole.CLIENT && rol != UserRole.AGENT && rol != UserRole.ADMIN) {
+            logger.warning("Accés denegat per anul·lar reserva per usuari: " + userName);
             throw new AccesDenegatException("Rol no vàlid");
         }
         
@@ -156,18 +173,18 @@ public class ReservaService {
         String mensajeEmail;
 
         if (diasDiferencia >= 7) {
-            // Devolución total (Importe + Fianza)
             importeADevolver = reserva.getImportTotal().add(reserva.getFiancaPagada());
             mensajeEmail = "Your reservation has been successfully cancelled. " +
                            "The total amount of the reservation will be refunded: " + importeADevolver + "€.";
         } else {
-            // No hay devolución
             mensajeEmail = "Your reservation has been cancelled. " +
                            "According to our policy (cancellation with less than 7 days notice), no refund will be issued.";
         }
 
         // 4. Eliminar la reserva de la base de datos
         reservaRepo.delete(reserva);
+
+        logger.info("Reserva anul·lada correctament amb id: " + idReserva);
 
         // 5. Enviar el email al cliente
         try {
@@ -176,8 +193,11 @@ public class ReservaService {
                 "Reservation Cancellation #" + idReserva, 
                 mensajeEmail
             );
+
+            logger.info("Email de cancel·lació enviat al client: " + reserva.getClient().getEmail());
+
         } catch (Exception e) {
-            // Opcional: Loguear error pero no detener la ejecución si falla el email
+            logger.warning("Error enviant email de cancel·lació: " + e.getMessage());
             System.err.println("Error enviant l'email: " + e.getMessage());
         }
     }
