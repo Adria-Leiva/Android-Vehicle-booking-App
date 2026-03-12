@@ -1,2 +1,57 @@
-EXEMPLE
-prova token
+= Documentació Tècnica – Aplicació mobile amb API Rest
+Adrià Leiva Amposta (Lider)
+Ángel Jurado Herruzo
+Rubén López Cordoba
+2026-03-12
+
+== 1. Introducció
+Aquest document descriu la implementació del projecte Aplicació mobile amb API per a la reserva de vehicles, detallant l’arquitectura, les tecnologies utilitzades, els requisits funcionals i no funcionals implementats, així com incidències, desviacions i propostes de millora.  
+
+== 2. Justificació de decisions de disseny o implementació no especificades als requeriments
+* Components UI modulars i reutilitzables: botons, targetes i formularis per assegurar coherència visual.
+* network_security_config.xml serveix per controlar com l’aplicació gestiona el tràfic de xarxa i la seguretat de connexions, ho hem de canviar també per poder fer les connexions al servidor.
+
+
+== 3. Llista final de requeriments implementats
+
+[cols="1,1,2,1", options="header"]
+|===
+|Àrea | Codi | Descripció | Estat
+
+|Autenticació | RF01 | Login | ✅ Implementat
+|Autenticació | RF02 | Registre client anònim | ✅ Implementat
+|Autenticació | RF03 | Recuperar contrasenya | ✅ Implementat
+|Autenticació | RF04 | Editar perfil usuari | ✅ Implementat
+|Autenticació | RF05 | Logout | ✅ Implementat
+
+|Reserva | RF50 | Alta de reserva | ✅ Implementat
+|Reserva | RF51 | Llistat de reserves | ✅ Implementat
+|Reserva | RF52 | Ordenar reserves per data | ✅ Implementat
+|Reserva | RF53 | Veure detall reserva | ✅ Implementat
+|Reserva | RF55 | Anul·lar reserva abans d’inici | ✅ Implementat
+
+|Vehicles | RF90 | Llistar vehicles | ✅ Implementat
+|Vehicles | RF91 | Veure detall vehicle | ✅ Implementat
+|Vehicles | RF92 | Ordenar vehicles per preu | ✅ Implementat
+|Vehicles | RF56 | Consultar disponibilitat per rang de dates | ✅ Implementat
+
+|Backend / Logs | RN08 | Sistema de logs en fitxers | ✅ Implementat
+|Backend / Logs | RN09 | Gestió d’excepcions localitzades | ✅ Implementat
+
+|Frontend / UI | RN24-RN30 | UI Material Design, Bottom Navigation, Internacionalització, components reutilitzables | ✅ Implementat
+|Arquitectura | RN20-RN23 | Feature Layer + Clean Architecture + MVVM + StateFlow | ✅ Implementat
+|===
+
+== 5. Incidències trobades durant el desenvolupament
+* Problemes inicials amb l'estructura del projecte.
+* Errors en càrrega d’imatges i fotos dels registres i editar perfils.
+* Adaptació de la navegació Bottom Navigation per les pantalles.
+
+== 6. Conclusió
+El projecte ha assolit amb la gran majoria d'objectius establerts: Hem tingut dificultats però a mesura que han anat pasant les setmanes hem anat fen una bona app dins d'Android, completament funcional amb les funcionalitats demanades per aquest projecte.
+
+Aprenentatges obtinguts:
+* Aprendre el Funcionament de Android Studio i Kotlin.
+* Integració de backend i client mòbil amb REST.
+* Bones pràctiques de codi, control de versions i documentació tècnica.
+* Millora en gestió d’errors, logs i internacionalització.
