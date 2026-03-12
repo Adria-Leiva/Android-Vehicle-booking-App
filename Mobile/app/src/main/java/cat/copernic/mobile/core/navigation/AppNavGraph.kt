@@ -8,8 +8,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
 import cat.copernic.mobile.core.components.BottomNavigationBar
 import cat.copernic.mobile.core.network.RetrofitInstance
 import cat.copernic.mobile.core.session.SessionManager
@@ -136,13 +138,27 @@ fun AppNavGraph(
             }
 
             // ------------------- VEHICLE DETAIL SCREEN -------------------
-            // Mostra el detall d'un vehicle concret
-            composable(AppRoutes.VEHICLE_DETAIL) { backStackEntry ->
+            // Shows detailed information about a specific vehicle
+            composable(route = AppRoutes.VEHICLE_DETAIL,
+                arguments = listOf(
+                    navArgument("id") { type = NavType.StringType },
+                    navArgument("start") { type = NavType.StringType },
+                    navArgument("end") { type = NavType.StringType }
+                )
+            )
+            { backStackEntry ->
                 val id = backStackEntry.arguments?.getString("id") ?: ""
+                val diaStart = backStackEntry.arguments?.getString("start") ?: ""
+                val diaEnd = backStackEntry.arguments?.getString("end") ?: ""
                 VehicleDetailScreen(
                     vehicleId = id,
                     viewModel = vehicleViewModel,
-                    onBackPressed = { navController.popBackStack() }
+                    onBackPressed = { navController.popBackStack() },
+                    isLoggedIn = isLoggedIn,
+                    reservaViewModel = reservaViewModel,
+                    onNavigateToLogin = {navController.navigate(AppRoutes.LOGIN)},
+                    startDate = diaStart,
+                    endDate = diaEnd
                 )
             }
 

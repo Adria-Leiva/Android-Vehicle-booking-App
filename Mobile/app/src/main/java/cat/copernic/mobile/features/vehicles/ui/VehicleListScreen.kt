@@ -197,9 +197,15 @@ fun VehicleListScreen(
                     ) {
                         // Display each vehicle as a card
                         items(sortedVehicles) { vehicle ->
+                           /* Aquest bloc funciona correctament
                             VehicleCard(
                                 vehicle = vehicle,
                                 onClick = { onVehicleClick(vehicle.matricula) }  // Navigate to details
+                            )*/
+
+                            VehicleCard(
+                                vehicle = vehicle,
+                                onClick = { onVehicleClick("${vehicle.matricula}/${startDate}/${endDate}") }  // Navigate to details
                             )
                         }
                     }
