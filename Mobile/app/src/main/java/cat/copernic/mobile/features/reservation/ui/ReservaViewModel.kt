@@ -15,6 +15,9 @@ class ReservaViewModel(private val repository: ReservaRepository):ViewModel() {
 
     var isLoading by mutableStateOf(false)
 
+    var reservationId by mutableStateOf<Long?>(null)
+        private set
+
 
     init {
         fetchReservesByEmail()
@@ -51,5 +54,14 @@ class ReservaViewModel(private val repository: ReservaRepository):ViewModel() {
     fun clearData() {
         reservesList = emptyList()
         isLoading = false
+    }
+
+    fun ferReserva(idVehicle: String){
+
+    }
+
+    // Función necesaria para "cerrar" el diálogo de éxito
+    fun resetReservaId() {
+        reservationId = null
     }
 }
