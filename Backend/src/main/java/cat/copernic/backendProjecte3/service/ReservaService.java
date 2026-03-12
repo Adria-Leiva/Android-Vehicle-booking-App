@@ -158,12 +158,12 @@ public class ReservaService {
         if (diasDiferencia >= 7) {
             // Devolución total (Importe + Fianza)
             importeADevolver = reserva.getImportTotal().add(reserva.getFiancaPagada());
-            mensajeEmail = "La seva reserva ha estat anul·lada correctament. " +
-                           "Se li retornarà l'import total de: " + importeADevolver + "€.";
+            mensajeEmail = "Your reservation has been successfully cancelled. " +
+                           "The total amount of the reservation will be refunded: " + importeADevolver + "€.";
         } else {
             // No hay devolución
-            mensajeEmail = "La seva reserva ha estat anul·lada. " +
-                           "Segons la nostra política (anul·lació amb menys de 7 dies), no es realitzarà cap devolució.";
+            mensajeEmail = "Your reservation has been cancelled. " +
+                           "According to our policy (cancellation with less than 7 days notice), no refund will be issued.";
         }
 
         // 4. Eliminar la reserva de la base de datos
@@ -173,7 +173,7 @@ public class ReservaService {
         try {
             emailService.sendEmail(
                 reserva.getClient().getEmail(), 
-                "Anul·lació de Reserva #" + idReserva, 
+                "Reservation Cancellation #" + idReserva, 
                 mensajeEmail
             );
         } catch (Exception e) {
