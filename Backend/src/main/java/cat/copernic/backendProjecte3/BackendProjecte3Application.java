@@ -10,8 +10,14 @@ import cat.copernic.backendProjecte3.enums.UserRole;
 import cat.copernic.backendProjecte3.repository.ClientRepository;
 import cat.copernic.backendProjecte3.repository.ReservaRepository;
 import cat.copernic.backendProjecte3.repository.VehicleRepository;
+
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.logging.FileHandler;
+import java.util.logging.Logger;
+import java.util.logging.SimpleFormatter;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -30,14 +36,37 @@ public class BackendProjecte3Application implements CommandLineRunner{
     @Autowired
     private ReservaRepository reservaRepo;
 
-    /***
-     * Inici aplicació Java.
+    /**
+     * INICI D'APLICACIÓ 
+     * En aquest punt encara SpringBoot no està "actiu"
      * 
-     * En aquest punt SpringBoot encara no és "actiu"
      * @param args 
      */
     public static void main(String[] args) {
-            SpringApplication.run(BackendProjecte3Application.class, args);
+        configurarLogger(); // Configurar logger abans de arrancar SpringBoot
+        SpringApplication.run(BackendProjecte3Application.class, args); // Arrancar Spring
+    }
+
+    /**
+     * CONFIGURACIÓ DEL LOGGER
+     * Aquest mètode configura un FileHandler per al logger de Java, que escriurà els logs en un fitxer "backend.log" dins d'una carpeta "logs".
+     */
+    private static void configurarLogger() {
+        try {
+            // Crear un FileHandler que escrigui en "logs/backend.log"
+            FileHandler fh = new FileHandler("logs/backend.log", 1024 * 1024, 5, true);
+
+            // Configurar el format del log
+            fh.setFormatter(new SimpleFormatter());
+
+            // Afegir el FileHandler al logger global
+            Logger.getLogger("").addHandler(fh);
+            Logger.getLogger(BackendProjecte3Application.class.getName()).info("Logger configurado correctamente");
+        } 
+        catch (IOException e) {
+            // Si hi ha un error configurant el logger, escriure un missatge d'error a la consola
+            System.err.println("No se pudo configurar el logger: " + e);
+        }
     }
         
     /***
