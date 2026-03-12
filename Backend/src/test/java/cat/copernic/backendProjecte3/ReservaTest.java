@@ -18,7 +18,6 @@ import cat.copernic.backendProjecte3.repository.ClientRepository;
 import cat.copernic.backendProjecte3.repository.ReservaRepository;
 import cat.copernic.backendProjecte3.repository.VehicleRepository;
 import cat.copernic.backendProjecte3.service.ReservaService;
-import cat.copernic.backendProjecte3.service.UserLogic;
 import jakarta.transaction.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -47,10 +46,6 @@ public class ReservaTest {
     @Autowired private ReservaRepository reservaRepo;
     @Autowired private ClientRepository clientRepo;
     @Autowired private VehicleRepository vehicleRepo;
-   
-    
-    // Components per fer el Login REAL
-    @Autowired private UserLogic userLogic;
 
     private Client clientTest;
     private Vehicle vehicleTest;

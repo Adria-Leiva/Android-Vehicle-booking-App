@@ -178,7 +178,7 @@ class ReservaViewModel(private val repository: ReservaRepository): ViewModel() {
 
                 val resultat = repository.postReserva(request)
 
-                if (resultat != null && resultat.idReserva != null) {
+                if (resultat != null) {
                     reservationId = resultat.idReserva
                 } else {
                     // Aquí podrías gestionar un mensaje de error para la UI

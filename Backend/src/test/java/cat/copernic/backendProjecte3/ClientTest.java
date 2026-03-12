@@ -6,7 +6,6 @@ package cat.copernic.backendProjecte3;
 
 import cat.copernic.backendProjecte3.config.PasswordHasher;
 import cat.copernic.backendProjecte3.entities.Client;
-import cat.copernic.backendProjecte3.enums.Reputacio;
 import cat.copernic.backendProjecte3.enums.UserRole;
 import cat.copernic.backendProjecte3.exceptions.ErrorAltaException;
 import cat.copernic.backendProjecte3.repository.ClientRepository;
