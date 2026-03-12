@@ -33,8 +33,7 @@ public class ReservaService {
 
     @Autowired
     private ReservaRepository reservaRepo;
-@Autowired
-    private EmailService emailService;
+
 
     @Autowired
     private VehicleRepository vehicleRepo;
