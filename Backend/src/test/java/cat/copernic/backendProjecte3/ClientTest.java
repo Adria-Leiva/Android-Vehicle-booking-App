@@ -6,7 +6,6 @@ package cat.copernic.backendProjecte3;
 
 import cat.copernic.backendProjecte3.config.PasswordHasher;
 import cat.copernic.backendProjecte3.entities.Client;
-import cat.copernic.backendProjecte3.enums.Reputacio;
 import cat.copernic.backendProjecte3.enums.UserRole;
 import cat.copernic.backendProjecte3.exceptions.ErrorAltaException;
 import cat.copernic.backendProjecte3.repository.ClientRepository;
@@ -51,9 +50,8 @@ public class ClientTest {
         client.setEmail("nou.client@test.com"); 
         client.setDni("12345678Z");
         client.setAdreca("Carrer de l'Exemple, 123"); // Sense relació amb Localització
-        client.setCarnetConduir("B");
+        client.setTipusLlicencia("B");
         client.setNumeroTargetaCredit("1111-2222-3333-4444");
-        client.setReputacio(Reputacio.NORMAL);
         client.setRol(UserRole.CLIENT);
 
         String passwordEnClar = "secret123";
@@ -66,11 +64,11 @@ public class ClientTest {
         
         //verificacions
         assertNotNull(clientDesat);
-        assertEquals("nou.client@test.com", clientDesat.getUsername());
+        assertEquals("nou.client@test.com", clientDesat.getEmail());
         assertTrue(PasswordHasher.check("secret123", clientDesat.getPassword())); //password ha d'estar xifrat
         assertEquals("12345678Z", clientDesat.getDni());
         assertEquals("Carrer de l'Exemple, 123", clientDesat.getAdreca());
-        assertEquals(Reputacio.NORMAL, clientDesat.getReputacio());
+        
     }
 
     /**

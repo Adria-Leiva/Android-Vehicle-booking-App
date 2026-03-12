@@ -68,7 +68,7 @@ public class LoginTest {
     public void testLoginCorrecte() {
         
         assertDoesNotThrow(() -> {
-             userLogic.login(clientTest.getUsername(), PASSWORD_RAW);
+             userLogic.login(clientTest.getEmail(), PASSWORD_RAW);
         });
         
     }

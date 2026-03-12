@@ -18,7 +18,6 @@ import cat.copernic.backendProjecte3.repository.ClientRepository;
 import cat.copernic.backendProjecte3.repository.ReservaRepository;
 import cat.copernic.backendProjecte3.repository.VehicleRepository;
 import cat.copernic.backendProjecte3.service.ReservaService;
-import cat.copernic.backendProjecte3.service.UserLogic;
 import jakarta.transaction.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -47,10 +46,6 @@ public class ReservaTest {
     @Autowired private ReservaRepository reservaRepo;
     @Autowired private ClientRepository clientRepo;
     @Autowired private VehicleRepository vehicleRepo;
-   
-    
-    // Components per fer el Login REAL
-    @Autowired private UserLogic userLogic;
 
     private Client clientTest;
     private Vehicle vehicleTest;
@@ -158,7 +153,7 @@ public class ReservaTest {
                 vehicleTest.getMatricula(), 
                 LocalDate.now().plusDays(1), 
                 LocalDate.now().plusDays(3),
-                clientTest.getUsername()
+                clientTest.getEmail()
             );
         });
     }
@@ -192,7 +187,7 @@ public class ReservaTest {
                 vehicleTest.getMatricula(), 
                 LocalDate.now().plusDays(1), 
                 LocalDate.now().plusDays(3),
-                clientTest.getUsername()
+                clientTest.getEmail()
             );
         });
     }
@@ -225,7 +220,7 @@ public class ReservaTest {
                 vehicleTest.getMatricula(), 
                 LocalDate.now().plusDays(1), 
                 LocalDate.now().plusDays(3),
-                clientTest.getUsername()
+                clientTest.getEmail()
             );
         });
     }
@@ -242,11 +237,11 @@ public class ReservaTest {
                 vehicleTest.getMatricula(), 
                 LocalDate.now().plusDays(1), 
                 LocalDate.now().plusDays(3),
-                clientTest.getUsername()
+                clientTest.getEmail()
             );
             
             assertNotNull(resultat);
-            assertEquals(EMAIL_LOGIN, resultat.getClient().getUsername());
+            assertEquals(EMAIL_LOGIN, resultat.getClient().getEmail());
         
         });
 
@@ -263,7 +258,7 @@ public class ReservaTest {
                 vehicleTest.getMatricula(), 
                 LocalDate.now().plusDays(1), 
                 LocalDate.now().plusDays(3),
-                clientTest.getUsername()
+                clientTest.getEmail()
         );});
     } 
     
@@ -279,7 +274,7 @@ public class ReservaTest {
                 vehicleTest.getMatricula(), 
                 LocalDate.now().plusDays(1), 
                 LocalDate.now().plusDays(3),
-                clientTest.getUsername()
+                clientTest.getEmail()
             );
         });
     }
@@ -297,7 +292,7 @@ public class ReservaTest {
                 vehicleTest.getMatricula(), 
                 reservaTest.getDataFi().minusDays(1), 
                 reservaTest.getDataFi().plusDays(10),
-                clientTest.getUsername()
+                clientTest.getEmail()
         );});
     }
 }

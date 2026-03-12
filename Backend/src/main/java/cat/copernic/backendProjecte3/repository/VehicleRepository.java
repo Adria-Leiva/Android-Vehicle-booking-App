@@ -41,4 +41,33 @@ public interface VehicleRepository extends JpaRepository<Vehicle, String> {
             @Param("tipus") TipusVehicle tipus,
             @Param("codiPostal") String codiPostal
     );
+
+    /**
+     * CERCA VEHICLES DISPONIBLES NOMÉS PER RANG DE DATES.
+     * Retorna vehicles en estat ALTA que no tenen reserves que es solapin amb el període.
+     * 
+     * @param inici Data d'inici del període
+     * @param fi Data de fi del període
+     * @return Llista de vehicles disponibles
+     */
+    @Query("SELECT v FROM Vehicle v WHERE " +
+           "v.estatVehicle = 'ALTA' " +
+           "AND NOT EXISTS (" +
+           "   SELECT r FROM Reserva r " +
+           "   WHERE r.vehicle = v " +
+           "   AND r.dataInici <= :fi " +    
+           "   AND r.dataFi >= :inici" +
+           ")")
+    List<Vehicle> findAvailableVehicles(
+            @Param("inici") LocalDate inici,
+            @Param("fi") LocalDate fi
+    );
+
+    /**
+     * Filtra els vehicles per estat = 'ALTA' directament a la base de dades.
+     * @return Llista de vehicles actius
+     */
+    @Query("SELECT v FROM Vehicle v WHERE v.estatVehicle = 'ALTA'")     
+    List<Vehicle> findAllActive();
 }
+

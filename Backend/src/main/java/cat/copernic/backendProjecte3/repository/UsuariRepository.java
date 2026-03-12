@@ -18,4 +18,7 @@ public interface UsuariRepository extends JpaRepository<Usuari, String> {
     
     // Método para buscar cualquier usuario por email
     Optional<Usuari> findByEmail(String email);
+    
+    // Buscar un usuario por código de recuperación
+    Optional<Usuari> findByResetCode(String resetCode);
 }

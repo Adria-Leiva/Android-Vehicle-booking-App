@@ -4,120 +4,103 @@
  */
 package cat.copernic.backendProjecte3.entities;
 
-import cat.copernic.backendProjecte3.enums.Reputacio;
 import jakarta.persistence.*;
-import java.util.ArrayList;
-import java.util.List;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import java.time.LocalDate;
 import java.util.Objects;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name = "client")
 @PrimaryKeyJoinColumn(name = "client_email")
-public class Client extends Usuari{
+public class Client extends Usuari {
 
-    // --- Datos Personales ---
-    
-    @Column(nullable = false, length = 20)
+    @NotBlank(message = "DNI obligatorio")
+    @Pattern(regexp = "^[0-9]{8}[A-Z]$", message = "DNI no válido. Debe tener 8 números y 1 letra mayúscula.")
+    @Column(nullable = false, length = 9)
     private String dni;
 
+    @NotBlank(message = "Dirección obligatoria")
     private String adreca;
 
-    private String carnetConduir;
+    @NotBlank(message = "Tipo de licencia obligatorio")
+    private String tipusLlicencia;
 
+    @NotBlank(message = "Número de tarjeta de crédito obligatorio")
     private String numeroTargetaCredit;
 
-    @Enumerated(EnumType.STRING)
-    @Column(columnDefinition = "VARCHAR(20) DEFAULT 'NORMAL'")
-    private Reputacio reputacio;
-    
-    @OneToMany(
-        mappedBy = "client", 
-        cascade = CascadeType.ALL
-    )
-    private List<Reserva> reservas = new ArrayList<>();
+    @NotBlank(message = "Nacionalidad obligatoria")
+    private String nacionalitat;
+
+    @NotNull(message = "Fecha de caducidad del documento obligatoria")
+    private LocalDate dataCaducitatDocument;
+
+    @NotNull(message = "Fecha de caducidad de la licencia obligatoria")
+    private LocalDate dataCaducitatLlicencia;
+
+    @Lob
+    private byte[] fotoDocument;   // opcional
+
+    @Lob
+    private byte[] fotoLlicencia;  // opcional
+
+    @Lob
+    private byte[] fotoUsuari;     // opcional
 
     public Client() { super(); }
 
-    public String getDni() {
-        return dni;
-    }
+    // Getters y setters...
+    public String getDni() { return dni; }
+    public void setDni(String dni) { this.dni = dni; }
 
-    public void setDni(String dni) {
-        this.dni = dni;
-    }
+    public String getAdreca() { return adreca; }
+    public void setAdreca(String adreca) { this.adreca = adreca; }
 
-    public String getAdreca() {
-        return adreca;
-    }
+    public String getNumeroTargetaCredit() { return numeroTargetaCredit; }
+    public void setNumeroTargetaCredit(String numeroTargetaCredit) { this.numeroTargetaCredit = numeroTargetaCredit; }
 
-    public void setAdreca(String adreca) {
-        this.adreca = adreca;
-    }
+    public String getNacionalitat() { return nacionalitat; }
+    public void setNacionalitat(String nacionalitat) { this.nacionalitat = nacionalitat; }
 
-    public String getCarnetConduir() {
-        return carnetConduir;
-    }
+    public String getTipusLlicencia() { return tipusLlicencia; }
+    public void setTipusLlicencia(String tipusLlicencia) { this.tipusLlicencia = tipusLlicencia; }
 
-    public void setCarnetConduir(String carnetConduir) {
-        this.carnetConduir = carnetConduir;
-    }
+    public LocalDate getDataCaducitatDocument() { return dataCaducitatDocument; }
+    public void setDataCaducitatDocument(LocalDate dataCaducitatDocument) { this.dataCaducitatDocument = dataCaducitatDocument; }
 
-    public String getNumeroTargetaCredit() {
-        return numeroTargetaCredit;
-    }
+    public LocalDate getDataCaducitatLlicencia() { return dataCaducitatLlicencia; }
+    public void setDataCaducitatLlicencia(LocalDate dataCaducitatLlicencia) { this.dataCaducitatLlicencia = dataCaducitatLlicencia; }
 
-    public void setNumeroTargetaCredit(String numeroTargetaCredit) {
-        this.numeroTargetaCredit = numeroTargetaCredit;
-    }
+    public byte[] getFotoDocument() { return fotoDocument; }
+    public void setFotoDocument(byte[] fotoDocument) { this.fotoDocument = fotoDocument; }
 
-    public Reputacio getReputacio() {
-        return reputacio;
-    }
+    public byte[] getFotoLlicencia() { return fotoLlicencia; }
+    public void setFotoLlicencia(byte[] fotoLlicencia) { this.fotoLlicencia = fotoLlicencia; }
 
-    public void setReputacio(Reputacio reputacio) {
-        this.reputacio = reputacio;
-    }
+    public byte[] getFotoUsuari() { return fotoUsuari; }
+    public void setFotoUsuari(byte[] fotoUsuari) { this.fotoUsuari = fotoUsuari; }
 
-    public List<Reserva> getReservas() {
-        return reservas;
-    }
-
-    public void setReservas(List<Reserva> reservas) {
-        this.reservas = reservas;
-    }
-
+    // --- hashCode, equals, toString ---
     @Override
-    public int hashCode() {
-        int hash = 7;
-        hash = 97 * hash + Objects.hashCode(this.dni);
-        return hash;
-    }
+    public int hashCode() { return Objects.hash(dni); }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final Client other = (Client) obj;
-        return Objects.equals(this.dni, other.dni);
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Client other = (Client) obj;
+        return Objects.equals(dni, other.dni);
     }
 
+    
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("Client{");
         sb.append("dni=").append(dni);
         sb.append(", adreca=").append(adreca);
-        sb.append(", carnetConduir=").append(carnetConduir);
         sb.append(", numeroTargetaCredit=").append(numeroTargetaCredit);
-        sb.append(", reputacio=").append(reputacio);
-        sb.append(", reservas=").append(reservas);
         sb.append('}');
         return sb.toString();
     }
