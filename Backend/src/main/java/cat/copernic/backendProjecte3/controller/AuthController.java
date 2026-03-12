@@ -196,7 +196,7 @@ public ResponseEntity<?> recoverPassword(@RequestBody Map<String, String> reques
             client.setNacionalitat(nacionalitat);
 
             if (password != null && !password.trim().isEmpty() && !password.equals("null")) {
-                client.setPassword(password);
+                 client.setPassword(PasswordHasher.encode(password));
             }
 
             if (fotoDocument != null && !fotoDocument.isEmpty()) client.setFotoDocument(fotoDocument.getBytes());
