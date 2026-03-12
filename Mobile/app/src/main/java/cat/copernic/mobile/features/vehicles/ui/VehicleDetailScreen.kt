@@ -476,7 +476,7 @@ fun SuccessBookingDialog(
             )
         },
         title = {
-            Text(text = "Reserva Confirmada", fontWeight = FontWeight.Bold)
+            Text(text = "Confirm Reservation", fontWeight = FontWeight.Bold)
         },
         text = {
             Column(
@@ -484,12 +484,12 @@ fun SuccessBookingDialog(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "Tu reserva se ha creado correctamente.",
+                    text = "Your reservation has been procesed, you recived an email with the information.",
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
-                    text = "Número de reserva:",
+                    text = "Reservation number:",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -507,7 +507,7 @@ fun SuccessBookingDialog(
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.medium
             ) {
-                Text("Entendido")
+                Text("Okay")
             }
         }
     )
