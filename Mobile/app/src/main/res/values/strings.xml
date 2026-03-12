@@ -56,7 +56,7 @@
 
     <string name="btn_next">Next</string>
 
-    <string name="btn_password">Password</string>
+    <string name="btn_password">Password*</string>
     <string name="error_loading_profile">Could not load profile from server</string>
     <string name="error_updating_profile">Failed to update profile</string>
     <string name="error_register_failed">Registration failed</string>

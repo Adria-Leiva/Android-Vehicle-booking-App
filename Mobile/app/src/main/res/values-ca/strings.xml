@@ -52,7 +52,7 @@
     <string name="btn_send_code">Enviar Codi</string>
 
     <string name="btn_next">Següent</string>
-    <string name="btn_password">Contrasenya</string>
+    <string name="btn_password">Contrasenya*</string>
     <string name="error_loading_profile">No s\'ha pogut carregar el perfil del servidor</string>
     <string name="error_updating_profile">Error al actualitzar el perfil</string>
     <string name="error_register_failed">Error en el registre</string>

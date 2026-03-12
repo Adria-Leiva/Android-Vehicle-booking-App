@@ -53,7 +53,7 @@
     <string name="btn_send_code">Enviar Código</string>
 
     <string name="btn_next">Siguiente</string>
-    <string name="btn_password">Contraseña</string>
+    <string name="btn_password">Contraseña*</string>
 
     <string name="error_loading_profile">No se pudo cargar el perfil del servidor</string>
     <string name="error_updating_profile">Error al actualizar el perfil</string>
