@@ -58,5 +58,5 @@ Aprenentatges obtinguts:
 * Millora en gestió d’errors, logs i internacionalització.
 
 == VIDEO DEMO DE L'APLICACIÓ LibertWay
-[![Demo Video](https://img.youtube.com/vi/1uW_0iPqSjg/0.jpg)](https://youtu.be/1uW_0iPqSjg)
+[Demo Video](https://youtu.be/1uW_0iPqSjg)
 
