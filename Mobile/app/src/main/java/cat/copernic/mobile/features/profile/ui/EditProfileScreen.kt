@@ -43,18 +43,6 @@ import java.io.File
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
-/**
- * Pantalla d'edició del perfil de l'usuari.
- *
- * Permet als clients modificar la seva informació personal, actualitzar documents de
- * verificació (DNI, Llicència) i gestionar la seva sessió. La pantalla carrega
- * automàticament les dades de l'usuari actual en iniciar-se.
- *
- * @param navController Controlador per a la navegació entre pantalles.
- * @param editProfileViewModel ViewModel per a la gestió de les dades del perfil.
- * @param loginViewModel ViewModel d'autenticació per gestionar el tancament de sessió.
- * @param onLogoutSuccess Callback que s'executa quan el tancament de sessió és correcte.
- */
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun EditProfileScreen(
@@ -67,10 +55,7 @@ fun EditProfileScreen(
     val context = LocalContext.current
     val dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
 
-    // Missatges de validació des de recursos
-    val cardErrorMsg = stringResource(R.string.error_card_length)
-
-    // --- Estats dels camps del formulari ---
+    // --- Estats del formulari ---
     var nom by remember { mutableStateOf("") }
     var dni by remember { mutableStateOf("") }
     var dataCaducitatDocument by remember { mutableStateOf<LocalDate?>(null) }
@@ -83,12 +68,11 @@ fun EditProfileScreen(
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
 
-    // --- Estats de les imatges ---
+    // --- Imatges ---
     var fotoDocUri by remember { mutableStateOf<android.net.Uri?>(null) }
     var fotoLlicenciaUri by remember { mutableStateOf<android.net.Uri?>(null) }
     var fotoUsuariUri by remember { mutableStateOf<android.net.Uri?>(null) }
 
-    // Launchers per a la selecció de fitxers multimèdia
     val launcherDoc = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { fotoDocUri = it }
     val launcherLlicencia = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { fotoLlicenciaUri = it }
     val launcherUsuari = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { fotoUsuariUri = it }
@@ -98,16 +82,10 @@ fun EditProfileScreen(
 
     val state by editProfileViewModel.state.collectAsStateWithLifecycle()
 
-    /**
-     * Càrrega inicial de les dades de l'usuari en entrar a la pantalla.
-     */
     LaunchedEffect(Unit) {
         editProfileViewModel.getCurrentUser()
     }
 
-    /**
-     * Gestió dels canvis d'estat: omplir el formulari o navegar en cas d'èxit.
-     */
     LaunchedEffect(state) {
         when (val currentState = state) {
             is EditProfileState.UserLoaded -> {
@@ -149,7 +127,7 @@ fun EditProfileScreen(
 
         Spacer(Modifier.height(16.dp))
 
-        // Nom: Validació per permetre només lletres
+        // Nom complet
         OutlinedTextField(
             value = nom,
             onValueChange = { if (it.all { c -> c.isLetter() || c.isWhitespace() }) nom = it },
@@ -158,7 +136,7 @@ fun EditProfileScreen(
         )
         Spacer(Modifier.height(8.dp))
 
-        // DNI: Camp de només lectura (clau primària/identificador fix)
+        // DNI (Només lectura)
         OutlinedTextField(
             value = dni,
             onValueChange = { },
@@ -169,7 +147,7 @@ fun EditProfileScreen(
         )
         Spacer(Modifier.height(8.dp))
 
-        // Data Document
+        // Caducitat Document
         OutlinedTextField(
             value = dataCaducitatDocument?.format(dateFormatter) ?: "",
             onValueChange = {},
@@ -180,10 +158,11 @@ fun EditProfileScreen(
         )
         Spacer(Modifier.height(8.dp))
 
+        // Tipus Llicència
         LlicenciaDropdown(seleccionada = tipusLlicencia, onLlicenciaSelected = { tipusLlicencia = it })
         Spacer(Modifier.height(8.dp))
 
-        // Data Llicència
+        // Caducitat Llicència
         OutlinedTextField(
             value = dataCaducitatLlicencia?.format(dateFormatter) ?: "",
             onValueChange = {},
@@ -194,7 +173,7 @@ fun EditProfileScreen(
         )
         Spacer(Modifier.height(8.dp))
 
-        // Targeta de crèdit
+        // Targeta Crèdit
         OutlinedTextField(
             value = numeroTargetaCredit,
             onValueChange = { if (it.all { c -> c.isDigit() } && it.length <= 16) numeroTargetaCredit = it },
@@ -204,6 +183,7 @@ fun EditProfileScreen(
         )
         Spacer(Modifier.height(8.dp))
 
+        // Adreça
         OutlinedTextField(
             value = adreca,
             onValueChange = { adreca = it },
@@ -212,10 +192,11 @@ fun EditProfileScreen(
         )
         Spacer(Modifier.height(8.dp))
 
+        // Nacionalitat (Reutilitza el component de registre)
         NacionalitatDropdown(nacionalitat = nacionalitat, onNacionalitatSelected = { nacionalitat = it })
         Spacer(Modifier.height(8.dp))
 
-        // Email: Camp de només lectura per seguretat
+        // Email (Només lectura)
         OutlinedTextField(
             value = email,
             onValueChange = { },
@@ -225,6 +206,7 @@ fun EditProfileScreen(
         )
         Spacer(Modifier.height(8.dp))
 
+        // Contrasenya
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
@@ -240,7 +222,7 @@ fun EditProfileScreen(
 
         Spacer(Modifier.height(16.dp))
 
-        // Secció de fotos de documents
+        // Secció de fotos
         Text(stringResource(R.string.documentation_section_title), style = MaterialTheme.typography.titleMedium)
         Row(horizontalArrangement = Arrangement.SpaceEvenly, modifier = Modifier.fillMaxWidth()) {
             PhotoSelector(uri = fotoDocUri, label = stringResource(R.string.photo_label_dni), onSelect = { launcherDoc.launch("image/*") })
@@ -250,13 +232,11 @@ fun EditProfileScreen(
 
         Spacer(Modifier.height(32.dp))
 
-        /**
-         * Botó per desar els canvis. Inclou la validació de la targeta de crèdit.
-         */
+        // Botó Desar
         Button(
             onClick = {
                 if (numeroTargetaCredit.length != 16) {
-                    Toast.makeText(context, cardErrorMsg, Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.error_card_length), Toast.LENGTH_SHORT).show()
                     return@Button
                 }
 
@@ -284,9 +264,7 @@ fun EditProfileScreen(
 
         Spacer(Modifier.height(8.dp))
 
-        /**
-         * Botó per tancar la sessió de l'usuari.
-         */
+        // Botó Logout
         OutlinedButton(
             onClick = {
                 editProfileViewModel.logout {
@@ -305,7 +283,7 @@ fun EditProfileScreen(
             Text(stringResource(R.string.btn_log_out))
         }
 
-        // Diàlegs de selecció de data
+        // Pickers de dates
         if (showDocPicker) {
             ShowDatePicker(
                 onDateSelected = { dataCaducitatDocument = it; showDocPicker = false },
@@ -322,13 +300,10 @@ fun EditProfileScreen(
 }
 
 /**
- * Component desplegable per seleccionar el tipus de llicència de conduir.
+ * Component de selecció de llicència amb internacionalització.
  */
 @Composable
-fun LlicenciaDropdown(
-    seleccionada: String,
-    onLlicenciaSelected: (String) -> Unit
-) {
+fun LlicenciaDropdown(seleccionada: String, onLlicenciaSelected: (String) -> Unit) {
     val opciones = listOf("AM","A1","A2","A","B1","B", "C1", "C", "D1", "D")
     var expanded by remember { mutableStateOf(false) }
 
@@ -338,34 +313,19 @@ fun LlicenciaDropdown(
             onValueChange = {},
             readOnly = true,
             label = { Text(stringResource(R.string.label_license_type)) },
-            trailingIcon = {
-                IconButton(onClick = { expanded = !expanded }) {
-                    Icon(Icons.Default.ArrowDropDown, contentDescription = null)
-                }
-            },
+            trailingIcon = { IconButton(onClick = { expanded = !expanded }) { Icon(Icons.Default.ArrowDropDown, null) } },
             modifier = Modifier.fillMaxWidth()
         )
-
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false },
-            modifier = Modifier.fillMaxWidth()
-        ) {
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }, modifier = Modifier.fillMaxWidth()) {
             opciones.forEach { opcion ->
-                DropdownMenuItem(
-                    text = { Text(opcion) },
-                    onClick = {
-                        onLlicenciaSelected(opcion)
-                        expanded = false
-                    }
-                )
+                DropdownMenuItem(text = { Text(opcion) }, onClick = { onLlicenciaSelected(opcion); expanded = false })
             }
         }
     }
 }
 
 /**
- * Selector de fotos que mostra una miniatura de la imatge seleccionada.
+ * Selector de fotos actualitzat.
  */
 @Composable
 fun PhotoSelector(uri: android.net.Uri?, label: String, onSelect: () -> Unit) {
@@ -379,29 +339,17 @@ fun PhotoSelector(uri: android.net.Uri?, label: String, onSelect: () -> Unit) {
                     val source = android.graphics.ImageDecoder.createSource(context.contentResolver, it)
                     android.graphics.ImageDecoder.decodeBitmap(source)
                 }
-            } catch (_: Exception) {
-                null
-            }
+            } catch (_: Exception) { null }
         }
     }
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(
-            modifier = Modifier
-                .size(90.dp)
-                .clickable { onSelect() }
-                .padding(4.dp),
-            contentAlignment = Alignment.Center
-        ) {
+        Box(modifier = Modifier.size(90.dp).clickable { onSelect() }.padding(4.dp), contentAlignment = Alignment.Center) {
             if (bitmap != null) {
                 Image(bitmap = bitmap.asImageBitmap(), contentDescription = label, modifier = Modifier.fillMaxSize())
             } else {
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceVariant,
-                    modifier = Modifier.fillMaxSize(),
-                    shape = MaterialTheme.shapes.small
-                ) {
-                    Icon(Icons.Default.AddAPhoto, contentDescription = null, modifier = Modifier.padding(24.dp))
+                Surface(color = MaterialTheme.colorScheme.surfaceVariant, modifier = Modifier.fillMaxSize(), shape = MaterialTheme.shapes.small) {
+                    Icon(Icons.Default.AddAPhoto, null, modifier = Modifier.padding(24.dp))
                 }
             }
         }
@@ -410,17 +358,16 @@ fun PhotoSelector(uri: android.net.Uri?, label: String, onSelect: () -> Unit) {
 }
 
 /**
- * Utilitat per convertir una URI de contingut en un fitxer físic accessible pel servidor.
+ * Utilitat per convertir URI a File amb missatge d'error des d'strings.
  */
 fun android.net.Uri.toFile(context: android.content.Context): File? {
-    val errorMsg = context.getString(R.string.error_uri_to_file)
     return try {
         val inputStream = context.contentResolver.openInputStream(this) ?: return null
         val tempFile = File.createTempFile("upload_${System.currentTimeMillis()}", ".jpg", context.cacheDir)
         tempFile.outputStream().use { output -> inputStream.copyTo(output) }
         tempFile
     } catch (e: Exception) {
-        android.util.Log.e("FILE_ERROR", errorMsg, e)
+        android.util.Log.e("FILE_ERROR", context.getString(R.string.error_uri_to_file), e)
         null
     }
 }
