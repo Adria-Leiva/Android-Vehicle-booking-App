@@ -1,6 +1,7 @@
 package cat.copernic.backendProjecte3.controller;
 
 import java.util.List;
+import java.util.logging.Logger;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -22,24 +23,42 @@ import org.springframework.web.bind.annotation.RequestParam;
 @RequestMapping("/api/reserves")
 public class ReservaApiController {
 
+    // Creació del logger que farà servir la classe
+    private static final Logger logger = Logger.getLogger(ReservaApiController.class.getName());
+
     @Autowired
     private ReservaService reservaService;
 
     // MÈTODE PER OBTENIR TOTES LES RESERVES
     @GetMapping("/all")
     public ResponseEntity<List<Reserva>> findAll() {
+
+        logger.info("Peticio rebuda per obtenir totes les reserves");
+
         List<Reserva> reserves = reservaService.obtenirTotes();
+
+        logger.info("Nombre de reserves retornades: " + reserves.size());
+
         return ResponseEntity.ok(reserves);
     }
 
     // MÈTODE PER OBTENIR LES RESERVES D'UN USUARI PER EMAIL
     @GetMapping("/user/{email}")
     public ResponseEntity<List<Reserva>> getReservesByUserEmail(@PathVariable String email) {
+
+        logger.info("Peticio per obtenir reserves del client amb email: " + email);
+
         List<Reserva> reserves = reservaService.obtenirPerClient(email);
         
         if (reserves.isEmpty()) {
+
+            logger.info("No hi ha reserves per l'usuari: " + email);
+
             return ResponseEntity.noContent().build();
         }
+
+        logger.info("Reserves trobades per l'usuari " + email + ": " + reserves.size());
+
         return ResponseEntity.ok(reserves);
     }
     
@@ -47,14 +66,26 @@ public class ReservaApiController {
     // MODIFICAR EL MÉTODO DELETE
     @DeleteMapping("/{id}")
     public ResponseEntity<String> eliminarReserva(@PathVariable Long id, @RequestParam String userName) {
+
+        logger.info("Peticio per anul·lar reserva amb id: " + id + " per usuari: " + userName);
+
         try {
             reservaService.anularReserva(id, userName);
+            logger.info("Reserva anul·lada correctament amb id: " + id);
             return ResponseEntity.ok("Reserva anul·lada amb èxit");
-        } catch (ReservaNoTrobadaException e) {
+
+        } 
+        catch (ReservaNoTrobadaException e) {
+            logger.warning("Intent d'anul·lar reserva inexistent amb id: " + id);
             return ResponseEntity.status(404).body("Reserva no trobada");
-        } catch (AccesDenegatException e) {
+        } 
+        catch (AccesDenegatException e) {
+            logger.warning("Acces denegat per anul·lar reserva amb id: " + id + " usuari: " + userName);
             return ResponseEntity.status(403).body("No tens permís");
-        } catch (Exception e) {
+
+        } 
+        catch (Exception e) {
+            logger.severe("Error inesperat anul·lant reserva amb id " + id + ": " + e.getMessage());
             return ResponseEntity.internalServerError().body("Error: " + e.getMessage());
         }
     }

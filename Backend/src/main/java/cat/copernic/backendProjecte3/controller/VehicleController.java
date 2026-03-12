@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.logging.Logger;
 
 /**
  * CONTROLADOR REST PER A VEHICLES.
@@ -17,62 +18,64 @@ import java.util.List;
 @RequestMapping("/vehicles")    
 public class VehicleController {
 
+    // Creació del logger que farà servir la classe
+    private static final Logger logger = Logger.getLogger(VehicleController.class.getName());
+
     @Autowired
     private VehicleService vehicleService;
 
     /**
      * OBTÉ TOTS ELS VEHICLES ACTIUS.
      * Només retorna vehicles amb estat = ALTA.
-     * 
-     * @return Llista de vehicles actius
      */
     @GetMapping
     public List<Vehicle> getAllVehicles() {
-        return vehicleService.obtenirTotsActius();
+        logger.info("Peticio rebuda per obtenir tots els vehicles actius");
+        List<Vehicle> vehicles = vehicleService.obtenirTotsActius();
+        logger.info("Vehicles actius retornats: " + vehicles.size());
+        return vehicles;
     }
 
     /**
      * OBTÉ ELS VEHICLES DISPONIBLES PER UN RANG DE DATES.
-     * Retorna vehicles en estat ALTA que NO tenen reserves que es solapin amb el període.
-     * 
-     * @param startDate Data d'inici del període (format: YYYY-MM-DD)
-     * @param endDate Data de fi del període (format: YYYY-MM-DD)
-     * @return Llista de vehicles disponibles per les dates especificades
      */
     @GetMapping("/available")
     public List<Vehicle> retrieveAvailableVehicles(@RequestParam LocalDate startDate, @RequestParam LocalDate endDate) {
-        return vehicleService.obtenirDisponiblesPerDates(startDate, endDate);
+        logger.info("Consulta de vehicles disponibles entre " + startDate + " i " + endDate);
+        List<Vehicle> vehicles = vehicleService.obtenirDisponiblesPerDates(startDate, endDate);
+        logger.info("Vehicles disponibles trobats: " + vehicles.size());
+        return vehicles;
     }
 
     /**
      * OBTÉ UN VEHICLE PER LA SEVA MATRÍCULA.
-     * 
-     * @param matricula Matrícula del vehicle
-     * @return Vehicle trobat
      */
     @GetMapping("/{matricula}")
     public Vehicle getVehicleById(@PathVariable String matricula) {
-        return vehicleService.obtenirPerId(matricula);
+        logger.info("Peticio per obtenir vehicle amb matrícula: " + matricula);
+        Vehicle vehicle = vehicleService.obtenirPerId(matricula);
+        logger.info("Vehicle recuperat correctament amb matrícula: " + matricula);
+        return vehicle;
     }
 
     /**
      * CREA UN NOU VEHICLE.
-     * 
-     * @param vehicle Dades del vehicle a crear
-     * @return Vehicle creat
      */
     @PostMapping
     public Vehicle createVehicle(@RequestBody Vehicle vehicle) {
-        return vehicleService.guardarVehicle(vehicle);
+        logger.info("Peticio per crear vehicle amb matrícula: " + vehicle.getMatricula());
+        Vehicle saved = vehicleService.guardarVehicle(vehicle);
+        logger.info("Vehicle creat correctament amb matrícula: " + saved.getMatricula());
+        return saved;
     }
 
     /**
      * ELIMINA UN VEHICLE PER LA SEVA MATRÍCULA.
-     * 
-     * @param matricula Matrícula del vehicle a eliminar
      */
     @DeleteMapping("/{matricula}")
     public void deleteVehicle(@PathVariable String matricula) {
+        logger.info("Peticio per eliminar vehicle amb matrícula: " + matricula);
         vehicleService.eliminarVehicle(matricula);
+        logger.info("Vehicle eliminat correctament amb matrícula: " + matricula);
     }
 }
