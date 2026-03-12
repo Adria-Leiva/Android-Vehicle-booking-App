@@ -5,13 +5,13 @@
         <string name="documentation_section_title">Documentation and Profile Picture</string>
 
         <string name="label_full_name">Full Name*</string>
-        <string name="label_dni">DNI</string>
+        <string name="label_dni">DNI*</string>
         <string name="label_doc_expiry">Document Expiry Date*</string>
         <string name="label_license_type">License Type*</string>
         <string name="label_license_expiry">Licence Expiry Date*</string>
         <string name="label_card_number">Card Number (16 digits)*</string>
         <string name="label_address">Address*</string>
-        <string name="label_email">Email</string>
+        <string name="label_email">Email*</string>
         <string name="label_new_password">New Password (leave blank to keep unchanged)</string>
 
         <string name="photo_label_dni">DNI</string>

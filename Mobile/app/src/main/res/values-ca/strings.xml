@@ -5,13 +5,13 @@
     <string name="documentation_section_title">Documentació i Foto de Perfil</string>
 
     <string name="label_full_name">Nom Complet*</string>
-    <string name="label_dni">DNI</string>
+    <string name="label_dni">DNI*</string>
     <string name="label_doc_expiry">Data Caducitat Document*</string>
     <string name="label_license_type">Tipus de Llicència*</string>
     <string name="label_license_expiry">Data Caducitat Llicència*</string>
     <string name="label_card_number">Número de Targeta (16 dígits)*</string>
     <string name="label_address">Adreça*</string>
-    <string name="label_email">Correu electrònic</string>
+    <string name="label_email">Correu electrònic*</string>
     <string name="label_new_password">Nova Contrasenya (buit per no canviar)</string>
 
     <string name="photo_label_dni">DNI</string>

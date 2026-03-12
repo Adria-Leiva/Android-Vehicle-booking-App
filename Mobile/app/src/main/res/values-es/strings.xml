@@ -6,13 +6,13 @@
         <string name="documentation_section_title">Documentación y Foto de Perfil</string>
 
         <string name="label_full_name">Nombre Completo*</string>
-        <string name="label_dni">DNI</string>
+        <string name="label_dni">DNI*</string>
         <string name="label_doc_expiry">Fecha Caducidad Documento*</string>
         <string name="label_license_type">Tipo de Licencia*</string>
         <string name="label_license_expiry">Fecha Caducidad Licencia*</string>
         <string name="label_card_number">Número de Tarjeta (16 dígitos)*</string>
         <string name="label_address">Dirección*</string>
-        <string name="label_email">Correo electrónico</string>
+        <string name="label_email">Correo electrónico*</string>
         <string name="label_new_password">Nueva Contraseña (vacío para no cambiar)</string>
 
         <string name="photo_label_dni">DNI</string>

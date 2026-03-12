@@ -85,7 +85,7 @@ fun AppNavGraph(
 
             // ------------------- REGISTER SCREEN -------------------
             // Pantalla de registre d'usuaris
-            composable("register") {
+            composable(AppRoutes.REGISTER) {
                 RegisterScreen(
                     navController = navController,
                     viewModel = registerViewModel,
