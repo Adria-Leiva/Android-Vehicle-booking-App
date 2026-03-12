@@ -31,7 +31,7 @@ import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
  * Mostra la informació detallada d'una reserva i del vehicle associat.
  *
  * @param reserva Reserva que es vol mostrar
- * @param onBackPressed Acció quan l'usuari prem el botó de tornar enrere
+ * @param onBackPressed Quan l'usuari prem el botó de tornar enrere
  * @param modifier Modificador opcional de la UI
  */
 @OptIn(ExperimentalMaterial3Api::class)
