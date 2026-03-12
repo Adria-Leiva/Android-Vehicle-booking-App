@@ -29,4 +29,19 @@ class ReservaRepository(
             Result.failure(e)
         }
     }
+
+    suspend fun postReserva(request: ReservaRequestDTO): ReservaResponseDTO? {
+        return try {
+            val response = api.createReserva(request)
+            if (response.isSuccessful) {
+                response.body()
+            } else {
+                println("ERROR API: ${response.errorBody()?.string()}")
+                null
+            }
+        } catch (e: Exception) {
+            println("DEBUG_APP: Error de red: ${e.message}")
+            null
+        }
+    }
 }

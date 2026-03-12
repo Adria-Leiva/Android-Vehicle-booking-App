@@ -166,7 +166,7 @@ fun ItemReserva(
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
 
             Text(
-                text = "Total: ${reserva.importTotal} €",
+                text = "Total: ${reserva.importTotal} € (deposit not included)",
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.tertiary
             )

@@ -6,6 +6,8 @@ import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 
+import cat.copernic.backendProjecte3.entities.Reserva;
+
 /**
  * Servei per a l'enviament de correus electrònics.
  * <p>
@@ -62,5 +64,24 @@ public class EmailService {
         String subject = "Password Recovery ";
         String text = "Your recovery code is: " + code;
         sendEmail(to, subject, text);
+    }
+
+
+    public void enviarConfirmacionReserva(Reserva reserva) {
+        SimpleMailMessage message = new SimpleMailMessage();
+        message.setFrom("no-reply@tudominio.com");
+        message.setTo(reserva.getClient().getEmail()); // El email del cliente
+        message.setSubject("Confirmació de la teva reserva #" + reserva.getIdReserva());
+        
+        String cuerpo = "Hola " + reserva.getClient().getNomComplet() + ",\n\n" +
+                "La teva reserva s'ha realitzat correctament.\n" +
+                "Vehicle: " + reserva.getVehicle().getNom() +  "\n" +
+                "Matrícula: " + reserva.getVehicle().getMatricula() + "\n" +
+                "Dates: del " + reserva.getDataInici() + " al " + reserva.getDataFi() + "\n" +
+                "Import Total: " + reserva.getImportTotal() + "€\n\n" +
+                "Gràcies per confiar en nosaltres!";
+        
+        message.setText(cuerpo);
+        mailSender.send(message);
     }
 }
