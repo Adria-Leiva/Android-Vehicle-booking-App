@@ -5,6 +5,7 @@ import cat.copernic.mobile.model.Reserva
 import retrofit2.http.GET
 import retrofit2.http.DELETE
 import retrofit2.http.Path
+import retrofit2.http.Query
 
 interface ReservaApiService {
     // Obtenir les reserves d'un usuari per email
@@ -17,5 +18,7 @@ interface ReservaApiService {
 
     // Eliminar una reserva
     @DELETE("api/reserves/{id}")
-    suspend fun deleteReserva(@Path("id") idReserva: Long): Response<Unit>
-}
+    suspend fun deleteReserva(
+        @Path("id") idReserva: Long,
+        @Query("userName") email: String
+    ): Response<Unit>}

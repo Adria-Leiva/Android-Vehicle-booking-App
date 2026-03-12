@@ -25,6 +25,8 @@ import cat.copernic.mobile.R
 import cat.copernic.mobile.model.Reserva
 import cat.copernic.mobile.model.Vehicle
 import cat.copernic.mobile.features.reservation.ui.ReservaViewModel
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 
 /**
  * PANTALLA DE DETALL DE RESERVA
@@ -76,6 +78,7 @@ fun ReservesDetallPantalla(
             // Diàleg de confirmació
             if (viewModel.showCancelDialog) {
                 CancelConfirmationDialog(
+                    reserva = reserva,
                     onConfirm = {
                         viewModel.cancelReservation(
                             reserva = reserva,
@@ -438,35 +441,43 @@ fun ReservesDetallContent(
  */
 @Composable
 fun CancelConfirmationDialog(
+    reserva: Reserva, // Añadimos la reserva para calcular la fecha
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    // Lógica visual: Si faltan menos de 7 días, avisamos al usuario
+    val fechaInicio = LocalDate.parse(reserva.dataInici.toString())
+    val diasRestantes = ChronoUnit.DAYS.between(LocalDate.now(), fechaInicio)
+    val avisReembors = if (diasRestantes < 7) {
+        "Atenció: Falten menys de 7 dies. No es realitzarà cap devolució de l'import."
+    } else {
+        "Es retornarà l'import total de la reserva."
+    }
+
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = {
-            Text("Cancel reservation")
-        },
+        title = { Text("Cancel reservation") },
         text = {
-            Text("Are you sure you want to cancel this reservation?")
+            Column {
+                Text("Are you sure you want to cancel this reservation?")
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = avisReembors,
+                    color = if (diasRestantes < 7) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.Bold
+                )
+            }
         },
         confirmButton = {
-            TextButton(
-                onClick = onConfirm,
-                colors = ButtonDefaults.textButtonColors(
-                    contentColor = MaterialTheme.colorScheme.error
-                )
-            ) {
-                Text("Yes, cancel")
+            TextButton(onClick = onConfirm) {
+                Text("Yes, cancel", color = MaterialTheme.colorScheme.error)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("No, go back.")
-            }
+            TextButton(onClick = onDismiss) { Text("No, go back.") }
         }
     )
 }
-
 /**
  * TARGETA DE RESERVA
  * Component reutilitzable per mostrar una parella etiqueta-valor

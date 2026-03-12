@@ -13,7 +13,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
 fun ResetPasswordScreen(
-    onBackToLogin: () -> Unit,
+    onNavigateBack: () -> Unit,
+    onSuccess: () -> Unit,
     viewModel: ResetPasswordViewModel = viewModel()
 ) {
     var email by remember { mutableStateOf("") }
@@ -60,11 +61,13 @@ fun ResetPasswordScreen(
         ) {
             Button(onClick = {
                 viewModel.resetPassword(email, code, newPassword)
+                // cuando sea correcto:
+                onSuccess()
             }) {
                 Text("Change Password")
             }
 
-            OutlinedButton(onClick = onBackToLogin) {
+            OutlinedButton(onClick = onNavigateBack) {
                 Text("Back")
             }
         }
