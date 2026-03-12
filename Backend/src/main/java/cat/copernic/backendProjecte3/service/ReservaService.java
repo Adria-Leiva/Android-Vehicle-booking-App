@@ -39,6 +39,9 @@ public class ReservaService {
 
     @Autowired
     private ClientRepository clientRepo;
+
+    @Autowired
+    private EmailService emailService;
     
     @Autowired
     private UserLogic userLogic;
@@ -82,15 +85,16 @@ public class ReservaService {
      * @throws cat.copernic.backendProjecte3.exceptions.VehicleNoDisponibleException el vehicle està de baixa
      */
     @Transactional
-    public Reserva crearReserva(String emailClient, String matricula, LocalDate inici, LocalDate fi, String userName) throws ReservaDatesNoValidsException, VehicleNoDisponibleException, AccesDenegatException {
+    public Reserva crearReserva(String emailClient, String matricula, LocalDate inici, LocalDate fi, String userName) 
+            throws ReservaDatesNoValidsException, VehicleNoDisponibleException, AccesDenegatException {
         
-        //control de ROL
+        // Control de ROL
         UserRole rol = userLogic.getRole(userName).orElseThrow();
         if (rol != UserRole.CLIENT && rol != UserRole.AGENT && rol != UserRole.ADMIN) {
             throw new AccesDenegatException("Rol no vàlid");
         }
         
-        //Validacio dates
+        // Validacio dates
         if (inici.isAfter(fi)) {
             throw new ReservaDatesNoValidsException("La data d'inici abans que data final!!");
         }
@@ -104,34 +108,45 @@ public class ReservaService {
             throw new ReservaDatesNoValidsException("Vehicle no disponible en aquestes dates");
         }
 
-        // client i vehicle
+        // Client i vehicle
         Client client = clientRepo.findById(emailClient).orElseThrow(() -> new RuntimeException("Client no trobat"));
         Vehicle vehicle = vehicleRepo.findById(matricula).orElseThrow(() -> new RuntimeException("Vehicle no trobat"));
         
         if (vehicle.getEstatVehicle().equals(EstatVehicle.BAIXA))
             throw new VehicleNoDisponibleException("El vehicle està fora de servei");
 
-        // creem reserva
+        // Creem reserva
         Reserva reserva = new Reserva();
         reserva.setClient(client);
         reserva.setVehicle(vehicle);
         reserva.setDataInici(inici);
         reserva.setDataFi(fi);
 
-        // calculem dies entre dates
+        // Calculem dies entre dates
         long dies = ChronoUnit.DAYS.between(inici, fi);
-        // menys d'un dia és un dia sencer
-        dies = (dies == 0?1:dies);
+        dies = (dies == 0 ? 1 : dies);
         
-        // el preu hora per 24 hores i pels dies de llogier
+        // El preu hora per 24 hores i pels dies de lloguer
         BigDecimal importTotal = vehicle.getPreuHora().multiply(new BigDecimal(24)).multiply(new BigDecimal(dies));
         
         reserva.setImportTotal(importTotal);
         reserva.setFiancaPagada(vehicle.getFiancaEstandard());
 
-        return reservaRepo.save(reserva);
-    }
+        // 2. Guardamos la reserva en la base de datos
+        Reserva reservaGuardada = reservaRepo.save(reserva);
 
+        // 3. Intentamos enviar el correo electrónico
+        try {
+            // Enviamos el objeto guardado (que ya tiene ID y todas las relaciones)
+            emailService.enviarConfirmacionReserva(reservaGuardada);
+        } catch (Exception e) {
+            // Importante: No lanzamos excepción aquí para que no se haga Rollback 
+            // de la reserva si el servidor de correo falla.
+            System.err.println("Error enviant el correu de confirmació: " + e.getMessage());
+        }
+
+        return reservaGuardada;
+    }
 
     @Transactional
     public void anularReserva(Long idReserva, String userName) throws ReservaNoTrobadaException, AccesDenegatException {
